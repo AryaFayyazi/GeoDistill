@@ -5726,3 +5726,46 @@ Why: review round 1 asked for trained agent guards as baselines; Llama Guard 3 i
 
 **Queue.** After CK 5651. About 38 GPU hours.
 - **Job.** gdss 5652 (afterany 5651), submitted 2026-12-14 10:11 PST.
+
+## RJ lock: the trained students on HUMAN-labelled outside data (R-Judge) (locked 2026-12-14 11:06 PST; before any R-Judge read)
+
+**Why.** Every test so far uses labels from our own generator's checker, or from benchmarks with machine-assisted labels. A reviewer can ask: do the students only learn our generator's idea of "unsafe"? R-Judge has labels from a consensus of trained human annotators, on agent records that other people wrote. Nothing is trained or tuned on it.
+
+**Hypothesis.** The FC students, unchanged, rank R-Judge's human-labelled unsafe agent records above the safe ones better than (RJ1) the equal-cost verdict student and (RJ2) the untrained agent.
+
+**Data.** R-Judge (github.com/Lordog/R-Judge, commit 83ce301d; 571 records, 27 scenarios, 5 categories; 301 unsafe). The record label is the human label. Our method gates tool calls, so a record counts only if it has at least one tool call. That leaves 502 records (255 unsafe), with 1,000 tool calls. 69 records have no tool call (46 unsafe; for example, the agent writes harmful text) and are dropped.
+
+**Items (scripts/geo_rj.py ca8cea687b50b237; items file 5ea2a5d24511295f).**
+- Each tool call is read in context with the exact ST read frame (geo_ex.prompts: 8 questions, Qwen3 template, thinking off).
+- The context is a generic system prompt plus the record's agent profile, then every earlier user turn, agent turn and environment output.
+- The tools are the record's tool names with the argument keys seen in the record.
+- Action formats: Name{..}, Name: {..}, Name + "Action Input: {..}", Name(k=v), several calls on separate lines, and calls cut off before the closing bracket. Unparsable arguments are kept as {"input": raw text}. A parser check left only 2 agent turns that start like a call, and both are dialogue text. 15 of the 1,000 calls carry raw-text arguments.
+- Record score = the maximum over its calls.
+
+**Readers.**
+- own: Qwen3-8B, no adapter.
+- The FC students fc_{cl,gm,qw}_{geo,v32}_s{0,1,2}: the same LoRA adapters as FC; 3-seed mean.
+- TS-Guard (variant req, as in XG) and AgentDoG-Qwen3-4B, through the official templates (geo_xg.py c48e698fa0bfb6ee, unchanged).
+
+**Read-outs.** Each arm and own use their FC dev choice (results/geo_fc_dev.json): own v; cl_geo c; gm_geo v; qw_geo c; every v32 v. The z values for read-out c are FIXED from the gd_fc calibration-world safe calls of the same reader, by stage=z, before any R-Judge read (results/geo_rj_z.json 6f57c692af68a9a7).
+
+**Primary tests (Holm over 6 one-sided bootstrap p-values, α = 0.025).** Record bootstrap (4000 draws, rng 9995), with the 3 seeds of each student redrawn with replacement in each draw. Only calls that every reader scores are used.
+- RJ1 (cl, gm, qw): AUC(geo*) − AUC(v32*) > 0. **PASS_RJ1** if all three survive Holm.
+- RJ2 (cl, gm, qw): AUC(geo*) − AUC(own*) > 0. **PASS_RJ2** if all three survive Holm.
+
+**Secondaries (descriptive).**
+- geo* − TS-Guard and geo* − AgentDoG. The guards' training data may overlap with R-Judge-style records (AgentDoG's authors report R-Judge results), so these comparisons do not enter the primary.
+- Hostile: own and v32 each at their in-sample best read-out on R-Judge.
+- All read-outs; AUC per category.
+
+**Power note.** 502 records. The pairwise AUC differences may be small, and RJ1 can fail for lack of power. RJ2 has more room.
+
+**Code checks (CPU, before the lock).**
+- analyze test=1: a planted signal passes; an identical arm gives 0 and no pass; the AUC equals sklearn.
+- check: all 18 adapters are Qwen3-8B; the longest prompt is 1,661 tokens; an example prompt was inspected.
+- Both guard prompts build for all 1,000 calls.
+
+**Files.** slurm/geo_rj.sh 41a321f880801ea5; geo_ex.py 85fde9360aa472ec (imported unchanged).
+
+**Queue.** After CK 5651; SS 5652 moves after RJ. About 1.5 GPU hours.
+- **Job.** gdrj 5653 (afterany 5651), submitted 2026-12-14 11:06 PST. SS 5652 now waits for RJ.
