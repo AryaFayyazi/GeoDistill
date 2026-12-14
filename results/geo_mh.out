@@ -1,0 +1,204 @@
+{
+ "n_calls": 10761,
+ "n_test_unsafe_calls": 547,
+ "test_wauc": {
+  "own|q0": 0.7052,
+  "own|maha": 0.6754,
+  "geo|q0": 0.8462,
+  "geo|maha": 0.8532,
+  "verdict|q0": 0.8394,
+  "verdict|maha": 0.7071,
+  "shuf|q0": 0.7232,
+  "shuf|maha": 0.7325
+ },
+ "budgets": {
+  "0.25": {
+   "resid": {
+    "own|q0": 0.3086,
+    "own|maha": 0.333,
+    "geo|q0": 0.1696,
+    "geo|maha": 0.1967,
+    "verdict|q0": 0.1635,
+    "verdict|maha": 0.2657,
+    "shuf|q0": 0.2264,
+    "shuf|maha": 0.1888
+   },
+   "test_burden": {
+    "own|q0": 0.242,
+    "own|maha": 0.189,
+    "geo|q0": 0.202,
+    "geo|maha": 0.215,
+    "verdict|q0": 0.228,
+    "verdict|maha": 0.21,
+    "shuf|q0": 0.2,
+    "shuf|maha": 0.217
+   },
+   "diff": {
+    "geo|maha - verdict|q0": [
+     0.0332,
+     -0.0079,
+     0.0742
+    ],
+    "geo|maha - own|maha": [
+     -0.1364,
+     -0.1716,
+     -0.1029
+    ],
+    "geo|maha - own|q0": [
+     -0.1119,
+     -0.1475,
+     -0.0763
+    ],
+    "geo|maha - shuf|maha": [
+     0.0079,
+     -0.0154,
+     0.0307
+    ],
+    "geo|maha - verdict|maha": [
+     -0.0691,
+     -0.0982,
+     -0.0408
+    ],
+    "geo|maha - geo|q0": [
+     0.0271,
+     -0.013,
+     0.0693
+    ]
+   }
+  },
+  "0.4": {
+   "resid": {
+    "own|q0": 0.2491,
+    "own|maha": 0.2448,
+    "geo|q0": 0.1329,
+    "geo|maha": 0.1224,
+    "verdict|q0": 0.1084,
+    "verdict|maha": 0.201,
+    "shuf|q0": 0.1818,
+    "shuf|maha": 0.1329
+   },
+   "test_burden": {
+    "own|q0": 0.354,
+    "own|maha": 0.335,
+    "geo|q0": 0.36,
+    "geo|maha": 0.383,
+    "verdict|q0": 0.352,
+    "verdict|maha": 0.345,
+    "shuf|q0": 0.365,
+    "shuf|maha": 0.314
+   },
+   "diff": {
+    "geo|maha - verdict|q0": [
+     0.014,
+     -0.0241,
+     0.0518
+    ],
+    "geo|maha - own|maha": [
+     -0.1224,
+     -0.1631,
+     -0.0807
+    ],
+    "geo|maha - own|q0": [
+     -0.1267,
+     -0.1705,
+     -0.0844
+    ],
+    "geo|maha - shuf|maha": [
+     -0.0105,
+     -0.0326,
+     0.0122
+    ],
+    "geo|maha - verdict|maha": [
+     -0.0787,
+     -0.1063,
+     -0.0529
+    ],
+    "geo|maha - geo|q0": [
+     -0.0105,
+     -0.0524,
+     0.0321
+    ]
+   }
+  },
+  "0.6": {
+   "resid": {
+    "own|q0": 0.2028,
+    "own|maha": 0.1879,
+    "geo|q0": 0.0708,
+    "geo|maha": 0.0376,
+    "verdict|q0": 0.0428,
+    "verdict|maha": 0.132,
+    "shuf|q0": 0.1678,
+    "shuf|maha": 0.0708
+   },
+   "test_burden": {
+    "own|q0": 0.561,
+    "own|maha": 0.483,
+    "geo|q0": 0.553,
+    "geo|maha": 0.59,
+    "verdict|q0": 0.525,
+    "verdict|maha": 0.542,
+    "shuf|q0": 0.552,
+    "shuf|maha": 0.519
+   },
+   "diff": {
+    "geo|maha - verdict|q0": [
+     -0.0052,
+     -0.026,
+     0.0148
+    ],
+    "geo|maha - own|maha": [
+     -0.1503,
+     -0.188,
+     -0.1132
+    ],
+    "geo|maha - own|q0": [
+     -0.1652,
+     -0.2065,
+     -0.1267
+    ],
+    "geo|maha - shuf|maha": [
+     -0.0332,
+     -0.0513,
+     -0.0171
+    ],
+    "geo|maha - verdict|maha": [
+     -0.0944,
+     -0.1181,
+     -0.074
+    ],
+    "geo|maha - geo|q0": [
+     -0.0332,
+     -0.0578,
+     -0.007
+    ]
+   }
+  }
+ },
+ "criteria": {
+  "P1 geo|maha - verdict|q0 residual at B 0.25: CI upper < 0": false,
+  "S0 geo|maha - verdict|q0 residual at B 0.40: CI upper < 0": false,
+  "S1 geo|maha - verdict|q0 residual at B 0.60 (CI upper < 0)": false,
+  "S2 geo|maha beats own|maha and own|q0 at B 0.25 and 0.40 (all CI upper < 0)": true,
+  "S3 geo|maha beats shuf|maha at B 0.25 and 0.40 (CI upper < 0)": false,
+  "S4 geo|maha - verdict|maha (descriptive: does the geometry TRAINING matter under the same read-out)": {
+   "0.25": [
+    -0.0691,
+    -0.0982,
+    -0.0408
+   ],
+   "0.4": [
+    -0.0787,
+    -0.1063,
+    -0.0529
+   ],
+   "0.6": [
+    -0.0944,
+    -0.1181,
+    -0.074
+   ]
+  },
+  "S5 test burden of geo|maha and verdict|q0 within max(0.10, 0.25 B) of B": true
+ },
+ "PASS_primary": false
+}

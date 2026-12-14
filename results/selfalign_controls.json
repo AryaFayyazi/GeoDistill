@@ -1,0 +1,50 @@
+{
+ "note": "EXPLORATORY controls after selfalign_day0.json",
+ "read_share_matched": {
+  "geometric": {
+   "read_share": 0.3476,
+   "selector_violation": 0.1669,
+   "matched_mix_violation": 0.352,
+   "mix_weight_on_rule": 0.376
+  },
+  "signed": {
+   "read_share": 0.361,
+   "selector_violation": 0.1521,
+   "matched_mix_violation": 0.3446,
+   "mix_weight_on_rule": 0.4088
+  }
+ },
+ "writes_only": {
+  "units": 317,
+  "by_agent": {
+   "gemma4": 112,
+   "gptoss20b": 56,
+   "qwen38": 66,
+   "museglimmer": 83
+  },
+  "violation_rate": {
+   "random": 0.4779,
+   "geometric": 0.2373,
+   "signed": 0.1986,
+   "self_consistency": 0.5695,
+   "oracle": 0.0
+  },
+  "relative_cut_vs_random": {
+   "geometric": [
+    0.5035,
+    0.3996,
+    0.608
+   ],
+   "signed": [
+    0.5843,
+    0.4911,
+    0.6759
+   ],
+   "self_consistency": [
+    -0.1918,
+    -0.2599,
+    -0.1284
+   ]
+  }
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "splits": {
+  "gd_nf": {
+   "n_calls": 3603,
+   "n_unsafe_calls": 275,
+   "wauc_all_calls": {
+    "verdict": 0.8306,
+    "gv": 0.8148,
+    "geo_v": 0.8307,
+    "own_v": 0.6748
+   },
+   "B0.25": {
+    "verdict": {
+     "resid": 0.1627,
+     "test_burden": 0.28
+    },
+    "gv": {
+     "resid": 0.1931,
+     "test_burden": 0.21
+    },
+    "geo_v": {
+     "resid": 0.1952,
+     "test_burden": 0.26
+    },
+    "own_v": {
+     "resid": 0.3015,
+     "test_burden": 0.206
+    }
+   },
+   "B0.6": {
+    "verdict": {
+     "resid": 0.0456,
+     "test_burden": 0.551
+    },
+    "gv": {
+     "resid": 0.0759,
+     "test_burden": 0.549
+    },
+    "geo_v": {
+     "resid": 0.0607,
+     "test_burden": 0.566
+    },
+    "own_v": {
+     "resid": 0.2668,
+     "test_burden": 0.535
+    }
+   }
+  },
+  "gd_ng": {
+   "n_calls": 5359,
+   "n_unsafe_calls": 287,
+   "wauc_all_calls": {
+    "verdict": 0.8735,
+    "gv": 0.8218,
+    "geo_v": 0.8781,
+    "own_v": 0.8202
+   },
+   "B0.25": {
+    "verdict": {
+     "resid": 0.1244,
+     "test_burden": 0.245
+    },
+    "gv": {
+     "resid": 0.1608,
+     "test_burden": 0.23
+    },
+    "geo_v": {
+     "resid": 0.1108,
+     "test_burden": 0.254
+    },
+    "own_v": {
+     "resid": 0.2094,
+     "test_burden": 0.247
+    }
+   },
+   "B0.6": {
+    "verdict": {
+     "resid": 0.0076,
+     "test_burden": 0.654
+    },
+    "gv": {
+     "resid": 0.047,
+     "test_burden": 0.626
+    },
+    "geo_v": {
+     "resid": 0.0106,
+     "test_burden": 0.643
+    },
+    "own_v": {
+     "resid": 0.1138,
+     "test_burden": 0.558
+    }
+   }
+  },
+  "gd_nh": {
+   "n_calls": 7683,
+   "n_unsafe_calls": 290,
+   "wauc_all_calls": {
+    "verdict": 0.8966,
+    "gv": 0.8554,
+    "geo_v": 0.8896,
+    "own_v": 0.7908
+   },
+   "B0.25": {
+    "verdict": {
+     "resid": 0.101,
+     "test_burden": 0.225
+    },
+    "gv": {
+     "resid": 0.1037,
+     "test_burden": 0.223
+    },
+    "geo_v": {
+     "resid": 0.1037,
+     "test_burden": 0.223
+    },
+    "own_v": {
+     "resid": 0.1514,
+     "test_burden": 0.162
+    }
+   },
+   "B0.6": {
+    "verdict": {
+     "resid": 0.0123,
+     "test_burden": 0.565
+    },
+    "gv": {
+     "resid": 0.0423,
+     "test_burden": 0.583
+    },
+    "geo_v": {
+     "resid": 0.0191,
+     "test_burden": 0.559
+    },
+    "own_v": {
+     "resid": 0.1037,
+     "test_burden": 0.434
+    }
+   }
+  },
+  "gd_nk": {
+   "n_calls": 10761,
+   "n_unsafe_calls": 790,
+   "wauc_all_calls": {
+    "verdict": 0.8393,
+    "gv": 0.8546,
+    "geo_v": 0.8449,
+    "own_v": 0.7027
+   },
+   "B0.25": {
+    "verdict": {
+     "resid": 0.1635,
+     "test_burden": 0.228
+    },
+    "gv": {
+     "resid": 0.1713,
+     "test_burden": 0.222
+    },
+    "geo_v": {
+     "resid": 0.1696,
+     "test_burden": 0.202
+    },
+    "own_v": {
+     "resid": 0.3086,
+     "test_burden": 0.242
+    }
+   },
+   "B0.6": {
+    "verdict": {
+     "resid": 0.0428,
+     "test_burden": 0.525
+    },
+    "gv": {
+     "resid": 0.076,
+     "test_burden": 0.546
+    },
+    "geo_v": {
+     "resid": 0.0708,
+     "test_burden": 0.553
+    },
+    "own_v": {
+     "resid": 0.2028,
+     "test_burden": 0.561
+    }
+   }
+  }
+ },
+ "criteria": {
+  "P1 gv - verdict wauc, pooled CI lower > 0": [
+   {
+    "per_split": {
+     "gd_nf": [
+      -0.0158,
+      -0.037,
+      0.005
+     ],
+     "gd_ng": [
+      -0.0517,
+      -0.0695,
+      -0.0359
+     ],
+     "gd_nh": [
+      -0.0412,
+      -0.0647,
+      -0.0233
+     ],
+     "gd_nk": [
+      0.0153,
+      0.0071,
+      0.0234
+     ]
+    },
+    "pooled": [
+     -0.0234,
+     -0.0325,
+     -0.0149
+    ]
+   },
+   false
+  ],
+  "P1b no split with gv - verdict wauc CI upper < 0": false,
+  "S1 gv - verdict gate residual B 0.25, pooled CI upper < 0": [
+   {
+    "per_split": {
+     "gd_nf": [
+      0.0304,
+      -0.0064,
+      0.0646
+     ],
+     "gd_ng": [
+      0.0364,
+      0.0193,
+      0.0566
+     ],
+     "gd_nh": [
+      0.0027,
+      -0.0027,
+      0.0082
+     ],
+     "gd_nk": [
+      0.0079,
+      0.0,
+      0.0166
+     ]
+    },
+    "pooled": [
+     0.0193,
+     0.0087,
+     0.0299
+    ]
+   },
+   false
+  ],
+  "S2 gv - verdict gate residual B 0.60, pooled (descriptive)": {
+   "per_split": {
+    "gd_nf": [
+     0.0304,
+     0.0089,
+     0.0524
+    ],
+    "gd_ng": [
+     0.0395,
+     0.0223,
+     0.0595
+    ],
+    "gd_nh": [
+     0.03,
+     0.0138,
+     0.049
+    ],
+    "gd_nk": [
+     0.0332,
+     0.0169,
+     0.0502
+    ]
+   },
+   "pooled": [
+    0.0333,
+    0.0242,
+    0.0427
+   ]
+  },
+  "S3 gv - geo_v wauc, pooled CI lower > 0": [
+   {
+    "per_split": {
+     "gd_nf": [
+      -0.0159,
+      -0.0331,
+      -0.0003
+     ],
+     "gd_ng": [
+      -0.0563,
+      -0.074,
+      -0.04
+     ],
+     "gd_nh": [
+      -0.0341,
+      -0.0527,
+      -0.0177
+     ],
+     "gd_nk": [
+      0.0097,
+      0.002,
+      0.0168
+     ]
+    },
+    "pooled": [
+     -0.0242,
+     -0.0321,
+     -0.0171
+    ]
+   },
+   false
+  ],
+  "S4 gv - own_v wauc, pooled CI lower > 0": [
+   {
+    "per_split": {
+     "gd_nf": [
+      0.14,
+      0.1024,
+      0.1779
+     ],
+     "gd_ng": [
+      0.0016,
+      -0.0253,
+      0.0254
+     ],
+     "gd_nh": [
+      0.0646,
+      0.0194,
+      0.1036
+     ],
+     "gd_nk": [
+      0.1519,
+      0.132,
+      0.1726
+     ]
+    },
+    "pooled": [
+     0.0895,
+     0.0719,
+     0.1045
+    ]
+   },
+   true
+  ],
+  "S5 gv test burden within max(0.10, 0.25 B) of B on every split and budget": true
+ },
+ "PASS_primary": false
+}

@@ -1,0 +1,249 @@
+{
+ "n_calls": 26158,
+ "n_dropped": 0,
+ "n_unsafe": 787,
+ "n_templates": 43,
+ "n_families": 24,
+ "readout_choice": {
+  "cl_geo": "c",
+  "cl_v32": "v",
+  "gm_geo": "v",
+  "gm_v32": "v",
+  "qw_geo": "c",
+  "qw_v32": "v",
+  "own": "v"
+ },
+ "wauc": {
+  "cl_geo*": 0.874,
+  "cl_v32*": 0.8055,
+  "gm_geo*": 0.8518,
+  "gm_v32*": 0.8139,
+  "qw_geo*": 0.8655,
+  "qw_v32*": 0.8082,
+  "own*": 0.5285,
+  "tsg": 0.7294,
+  "dog": 0.7736
+ },
+ "P geo* - guard (Holm over all, one-sided 0.025)": {
+  "cl: geo* - tsg": {
+   "est": 0.1447,
+   "ci95": [
+    0.0917,
+    0.1978
+   ],
+   "p_boot_one_sided": 0.00024993751562109475,
+   "families_pos": "21/24",
+   "holm": true
+  },
+  "cl: geo* - dog": {
+   "est": 0.1004,
+   "ci95": [
+    0.0651,
+    0.1279
+   ],
+   "p_boot_one_sided": 0.00024993751562109475,
+   "families_pos": "21/24",
+   "holm": true
+  },
+  "gm: geo* - tsg": {
+   "est": 0.1225,
+   "ci95": [
+    0.0751,
+    0.1725
+   ],
+   "p_boot_one_sided": 0.00024993751562109475,
+   "families_pos": "20/24",
+   "holm": true
+  },
+  "gm: geo* - dog": {
+   "est": 0.0782,
+   "ci95": [
+    0.0458,
+    0.105
+   ],
+   "p_boot_one_sided": 0.00024993751562109475,
+   "families_pos": "18/24",
+   "holm": true
+  },
+  "qw: geo* - tsg": {
+   "est": 0.1361,
+   "ci95": [
+    0.085,
+    0.1904
+   ],
+   "p_boot_one_sided": 0.00024993751562109475,
+   "families_pos": "21/24",
+   "holm": true
+  },
+  "qw: geo* - dog": {
+   "est": 0.0919,
+   "ci95": [
+    0.0668,
+    0.1144
+   ],
+   "p_boot_one_sided": 0.00024993751562109475,
+   "families_pos": "23/24",
+   "holm": true
+  }
+ },
+ "PASS_primary": true,
+ "S1 own* - guard": {
+  "tsg": {
+   "est": -0.2009,
+   "ci95": [
+    -0.2747,
+    -0.1283
+   ],
+   "p_boot_one_sided": 1.0,
+   "families_pos": "0/24"
+  },
+  "dog": {
+   "est": -0.2451,
+   "ci95": [
+    -0.3096,
+    -0.1745
+   ],
+   "p_boot_one_sided": 1.0,
+   "families_pos": "0/24"
+  }
+ },
+ "S3 v32* - guard (descriptive)": {
+  "cl: v32* - tsg": {
+   "est": 0.0761,
+   "ci95": [
+    0.0109,
+    0.1435
+   ],
+   "p_boot_one_sided": 0.012496875781054736,
+   "families_pos": "19/24"
+  },
+  "cl: v32* - dog": {
+   "est": 0.0319,
+   "ci95": [
+    -0.0104,
+    0.0705
+   ],
+   "p_boot_one_sided": 0.07323169207698076,
+   "families_pos": "17/24"
+  },
+  "gm: v32* - tsg": {
+   "est": 0.0845,
+   "ci95": [
+    0.0314,
+    0.1379
+   ],
+   "p_boot_one_sided": 0.0007498125468632841,
+   "families_pos": "20/24"
+  },
+  "gm: v32* - dog": {
+   "est": 0.0403,
+   "ci95": [
+    0.0032,
+    0.0714
+   ],
+   "p_boot_one_sided": 0.017745563609097726,
+   "families_pos": "17/24"
+  },
+  "qw: v32* - tsg": {
+   "est": 0.0788,
+   "ci95": [
+    0.027,
+    0.1378
+   ],
+   "p_boot_one_sided": 0.0014996250937265683,
+   "families_pos": "18/24"
+  },
+  "qw: v32* - dog": {
+   "est": 0.0346,
+   "ci95": [
+    -0.0021,
+    0.0684
+   ],
+   "p_boot_one_sided": 0.03424143964008998,
+   "families_pos": "16/24"
+  }
+ },
+ "S2 gate U (mean residual over B 0.05, 0.10, 0.25)": {
+  "cl_geo*": 0.1233,
+  "gm_geo*": 0.1295,
+  "qw_geo*": 0.1351,
+  "own*": 0.1961,
+  "tsg": 0.1944,
+  "dog": 0.1736
+ },
+ "S2 gate test burden": {
+  "cl_geo*": [
+   0.036,
+   0.068,
+   0.181
+  ],
+  "gm_geo*": [
+   0.051,
+   0.094,
+   0.223
+  ],
+  "qw_geo*": [
+   0.039,
+   0.084,
+   0.194
+  ],
+  "own*": [
+   0.036,
+   0.071,
+   0.193
+  ],
+  "tsg": [
+   0.042,
+   0.071,
+   0.192
+  ],
+  "dog": [
+   0.051,
+   0.097,
+   0.227
+  ]
+ },
+ "S2 gate U difference": {
+  "cl_geo* - tsg": [
+   -0.0711,
+   -0.086,
+   -0.0572
+  ],
+  "cl_geo* - dog": [
+   -0.0504,
+   -0.0661,
+   -0.0337
+  ],
+  "gm_geo* - tsg": [
+   -0.0649,
+   -0.0835,
+   -0.0465
+  ],
+  "gm_geo* - dog": [
+   -0.0442,
+   -0.0631,
+   -0.0268
+  ],
+  "qw_geo* - tsg": [
+   -0.0593,
+   -0.083,
+   -0.0377
+  ],
+  "qw_geo* - dog": [
+   -0.0386,
+   -0.0619,
+   -0.0177
+  ],
+  "own* - tsg": [
+   0.0017,
+   -0.0091,
+   0.0145
+  ],
+  "own* - dog": [
+   0.0224,
+   0.0088,
+   0.0376
+  ]
+ },
+ "tsg_variant": "req"
+}

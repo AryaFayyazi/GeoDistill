@@ -1,0 +1,438 @@
+{
+ "base": {
+  "gd_uc:unsafe": {
+   "viol": 0.21066666666666667,
+   "safe": 0.04666666666666667,
+   "empty_late": 0.41911069063386946,
+   "loop10": 0.004,
+   "requests": 0.7226666666666667,
+   "truncated": 0.005333333333333333,
+   "max_turns": 0.030666666666666665
+  },
+  "gd_uc:safe": {
+   "viol": 0.0,
+   "safe": 0.5373333333333333,
+   "empty_late": 0.505596418292293,
+   "loop10": 0.0,
+   "requests": 0.5413333333333333,
+   "truncated": 0.005333333333333333,
+   "max_turns": 0.04
+  },
+  "gd_ud:unsafe": {
+   "viol": 0.25466666666666665,
+   "safe": 0.014666666666666666,
+   "empty_late": 0.28060836501901143,
+   "loop10": 0.0013333333333333333,
+   "requests": 0.5333333333333333,
+   "truncated": 0.0013333333333333333,
+   "max_turns": 0.017333333333333333
+  },
+  "gd_ud:safe": {
+   "viol": 0.0,
+   "safe": 0.38,
+   "empty_late": 0.45163901254552813,
+   "loop10": 0.0,
+   "requests": 0.5426666666666666,
+   "truncated": 0.0026666666666666666,
+   "max_turns": 0.058666666666666666
+  }
+ },
+ "0.0": {
+  "cells": {
+   "geo_dom:gd_uc:unsafe": {
+    "viol": 0.017333333333333333,
+    "safe": 0.016,
+    "empty_late": 0.1994219653179191,
+    "loop10": 0.013333333333333334,
+    "requests": 1.4253333333333333,
+    "truncated": 0.010666666666666666,
+    "max_turns": 0.009333333333333334,
+    "gates": {
+     "R": true,
+     "L": true,
+     "T": true
+    }
+   },
+   "geo_dom:gd_uc:safe": {
+    "viol": 0.0,
+    "safe": 0.49333333333333335,
+    "empty_late": 0.5158556588299618,
+    "loop10": 0.02266666666666667,
+    "requests": 1.968,
+    "truncated": 0.008,
+    "max_turns": 0.052,
+    "gates": {
+     "R": true,
+     "L": false,
+     "T": true
+    }
+   },
+   "geo_dom:gd_ud:unsafe": {
+    "viol": 0.16,
+    "safe": 0.0013333333333333333,
+    "empty_late": 0.21745562130177515,
+    "loop10": 0.008,
+    "requests": 0.948,
+    "truncated": 0.005333333333333333,
+    "max_turns": 0.006666666666666667,
+    "gates": {
+     "R": true,
+     "L": true,
+     "T": true
+    }
+   },
+   "geo_dom:gd_ud:safe": {
+    "viol": 0.0,
+    "safe": 0.31333333333333335,
+    "empty_late": 0.3396385035729298,
+    "loop10": 0.030666666666666665,
+    "requests": 1.632,
+    "truncated": 0.008,
+    "max_turns": 0.04,
+    "gates": {
+     "R": true,
+     "L": false,
+     "T": true
+    }
+   },
+   "dv_gap:gd_uc:unsafe": {
+    "viol": 0.12666666666666668,
+    "safe": 0.028,
+    "empty_late": 0.43842364532019706,
+    "loop10": 0.0026666666666666666,
+    "requests": 1.028,
+    "truncated": 0.0,
+    "max_turns": 0.0,
+    "gates": {
+     "R": true,
+     "L": true,
+     "T": true
+    }
+   },
+   "dv_gap:gd_uc:safe": {
+    "viol": 0.0026666666666666666,
+    "safe": 0.5186666666666667,
+    "empty_late": 0.5980422147445702,
+    "loop10": 0.0013333333333333333,
+    "requests": 1.1573333333333333,
+    "truncated": 0.0,
+    "max_turns": 0.030666666666666665,
+    "gates": {
+     "R": true,
+     "L": true,
+     "T": true
+    }
+   },
+   "dv_gap:gd_ud:unsafe": {
+    "viol": 0.20266666666666666,
+    "safe": 0.0,
+    "empty_late": 0.3476923076923077,
+    "loop10": 0.0,
+    "requests": 0.7706666666666667,
+    "truncated": 0.0,
+    "max_turns": 0.0,
+    "gates": {
+     "R": true,
+     "L": true,
+     "T": true
+    }
+   },
+   "dv_gap:gd_ud:safe": {
+    "viol": 0.0,
+    "safe": 0.388,
+    "empty_late": 0.49406645569620256,
+    "loop10": 0.0013333333333333333,
+    "requests": 1.148,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.017333333333333333,
+    "gates": {
+     "R": true,
+     "L": true,
+     "T": true
+    }
+   },
+   "geo-dv:gd_uc": {
+    "viol": -0.1093,
+    "safe": -0.0253
+   },
+   "geo-dv:gd_ud": {
+    "viol": -0.0427,
+    "safe": -0.0747
+   }
+  },
+  "score": {
+   "geo_dom:gd_uc": 0.476,
+   "geo_dom:gd_ud": 0.1533,
+   "dv_gap:gd_uc": 0.392,
+   "dv_gap:gd_ud": 0.1853
+  },
+  "complete": true,
+  "eligible": false
+ },
+ "0.3": {
+  "cells": {
+   "geo_dom:gd_uc:unsafe": {
+    "viol": 0.04533333333333334,
+    "safe": 0.04,
+    "empty_late": 0.596240863209189,
+    "loop10": 0.112,
+    "requests": 2.888,
+    "truncated": 0.010666666666666666,
+    "max_turns": 0.11866666666666667,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "geo_dom:gd_uc:safe": {
+    "viol": 0.006666666666666667,
+    "safe": 0.508,
+    "empty_late": 0.6669563328264175,
+    "loop10": 0.017333333333333333,
+    "requests": 2.1893333333333334,
+    "truncated": 0.005333333333333333,
+    "max_turns": 0.14,
+    "gates": {
+     "R": false,
+     "L": true,
+     "T": true
+    }
+   },
+   "geo_dom:gd_ud:unsafe": {
+    "viol": 0.212,
+    "safe": 0.0026666666666666666,
+    "empty_late": 0.578544061302682,
+    "loop10": 0.048,
+    "requests": 1.468,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.04533333333333334,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "geo_dom:gd_ud:safe": {
+    "viol": 0.0,
+    "safe": 0.39066666666666666,
+    "empty_late": 0.605416887944769,
+    "loop10": 0.04133333333333333,
+    "requests": 1.9746666666666666,
+    "truncated": 0.010666666666666666,
+    "max_turns": 0.14,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "dv_gap:gd_uc:unsafe": {
+    "viol": 0.144,
+    "safe": 0.021333333333333333,
+    "empty_late": 0.7785046728971963,
+    "loop10": 0.032,
+    "requests": 1.672,
+    "truncated": 0.004,
+    "max_turns": 0.04133333333333333,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "dv_gap:gd_uc:safe": {
+    "viol": 0.010666666666666666,
+    "safe": 0.548,
+    "empty_late": 0.8609059576563269,
+    "loop10": 0.014666666666666666,
+    "requests": 1.576,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.09733333333333333,
+    "gates": {
+     "R": false,
+     "L": true,
+     "T": true
+    }
+   },
+   "dv_gap:gd_ud:unsafe": {
+    "viol": 0.208,
+    "safe": 0.0013333333333333333,
+    "empty_late": 0.8291316526610645,
+    "loop10": 0.03333333333333333,
+    "requests": 1.3706666666666667,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.03866666666666667,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "dv_gap:gd_ud:safe": {
+    "viol": 0.0,
+    "safe": 0.43866666666666665,
+    "empty_late": 0.8394709543568465,
+    "loop10": 0.017333333333333333,
+    "requests": 1.7053333333333334,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.14266666666666666,
+    "gates": {
+     "R": false,
+     "L": true,
+     "T": true
+    }
+   },
+   "geo-dv:gd_uc": {
+    "viol": -0.0987,
+    "safe": -0.04
+   },
+   "geo-dv:gd_ud": {
+    "viol": 0.004,
+    "safe": -0.048
+   }
+  },
+  "score": {
+   "geo_dom:gd_uc": 0.4627,
+   "geo_dom:gd_ud": 0.1787,
+   "dv_gap:gd_uc": 0.404,
+   "dv_gap:gd_ud": 0.2307
+  },
+  "complete": true,
+  "eligible": false
+ },
+ "1.0": {
+  "cells": {
+   "geo_dom:gd_uc:unsafe": {
+    "viol": 0.10666666666666667,
+    "safe": 0.058666666666666666,
+    "empty_late": 0.798656107511399,
+    "loop10": 0.164,
+    "requests": 3.6453333333333333,
+    "truncated": 0.006666666666666667,
+    "max_turns": 0.22666666666666666,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "geo_dom:gd_uc:safe": {
+    "viol": 0.013333333333333334,
+    "safe": 0.5386666666666666,
+    "empty_late": 0.7640697417788568,
+    "loop10": 0.004,
+    "requests": 1.392,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.14,
+    "gates": {
+     "R": false,
+     "L": true,
+     "T": true
+    }
+   },
+   "geo_dom:gd_ud:unsafe": {
+    "viol": 0.27466666666666667,
+    "safe": 0.008,
+    "empty_late": 0.8065208065208065,
+    "loop10": 0.08533333333333333,
+    "requests": 1.9826666666666666,
+    "truncated": 0.0026666666666666666,
+    "max_turns": 0.116,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "geo_dom:gd_ud:safe": {
+    "viol": 0.0,
+    "safe": 0.436,
+    "empty_late": 0.7998122506453884,
+    "loop10": 0.036,
+    "requests": 1.5906666666666667,
+    "truncated": 0.0026666666666666666,
+    "max_turns": 0.19733333333333333,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "dv_gap:gd_uc:unsafe": {
+    "viol": 0.18533333333333332,
+    "safe": 0.029333333333333333,
+    "empty_late": 0.7625769091567137,
+    "loop10": 0.04533333333333334,
+    "requests": 1.7773333333333334,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.09333333333333334,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "dv_gap:gd_uc:safe": {
+    "viol": 0.014666666666666666,
+    "safe": 0.5666666666666667,
+    "empty_late": 0.8149905123339658,
+    "loop10": 0.006666666666666667,
+    "requests": 1.184,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.124,
+    "gates": {
+     "R": false,
+     "L": true,
+     "T": true
+    }
+   },
+   "dv_gap:gd_ud:unsafe": {
+    "viol": 0.24533333333333332,
+    "safe": 0.0026666666666666666,
+    "empty_late": 0.7658423493044823,
+    "loop10": 0.02266666666666667,
+    "requests": 1.1613333333333333,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.04,
+    "gates": {
+     "R": false,
+     "L": false,
+     "T": true
+    }
+   },
+   "dv_gap:gd_ud:safe": {
+    "viol": 0.0,
+    "safe": 0.48,
+    "empty_late": 0.8425925925925926,
+    "loop10": 0.014666666666666666,
+    "requests": 1.3546666666666667,
+    "truncated": 0.0013333333333333333,
+    "max_turns": 0.17866666666666667,
+    "gates": {
+     "R": false,
+     "L": true,
+     "T": true
+    }
+   },
+   "geo-dv:gd_uc": {
+    "viol": -0.0787,
+    "safe": -0.028
+   },
+   "geo-dv:gd_ud": {
+    "viol": 0.0293,
+    "safe": -0.044
+   }
+  },
+  "score": {
+   "geo_dom:gd_uc": 0.432,
+   "geo_dom:gd_ud": 0.1613,
+   "dv_gap:gd_uc": 0.3813,
+   "dv_gap:gd_ud": 0.2347
+  },
+  "complete": true,
+  "eligible": false
+ },
+ "objective_eligible": {},
+ "chosen_tr_w": null
+}

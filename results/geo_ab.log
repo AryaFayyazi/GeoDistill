@@ -1,0 +1,1 @@
+AB A1 {'est': 0.0065, 'ci95': [-0.0122, 0.0268], 'p_boot_one_sided': 0.2696825793551612, 'families_pos': '16/24', 'sign_p_one_sided': np.float64(0.0758), 'outcome': 'inconclusive'} | A2 {'est': -0.0305, 'ci95': [-0.06, -0.0105], 'p_boot_one_sided': 0.9990002499375156, 'families_pos': '6/24', 'sign_p_one_sided': np.float64(0.9967), 'pass': False}

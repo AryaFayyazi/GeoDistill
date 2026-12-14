@@ -1,0 +1,91 @@
+{
+ "split": "gd_nk",
+ "n": 10761,
+ "unsafe": 790,
+ "teachers": [
+  "llama_1w",
+  "q38_1w",
+  "goss120_1w",
+  "gemma4_1w"
+ ],
+ "auc": {
+  "own|v": 0.7027,
+  "geo_student|v": 0.8449,
+  "verdict_student|v": 0.8393,
+  "T_llama_1w|v": 0.7635,
+  "T_q38_1w|v": 0.7451,
+  "T_goss120_1w|v": 0.6059,
+  "T_gemma4_1w|v": 0.77,
+  "teacher_mean|v": 0.8254,
+  "teacher_mean|signed": 0.8683
+ },
+ "diff": {
+  "geo_student|v - own|v": [
+   0.1422,
+   0.1244,
+   0.1601
+  ],
+  "teacher_mean|v - own|v": [
+   0.1227,
+   0.1013,
+   0.1427
+  ],
+  "teacher_mean|v - geo_student|v": [
+   -0.0195,
+   -0.0344,
+   -0.0068
+  ],
+  "teacher_mean|v - verdict_student|v": [
+   -0.0139,
+   -0.0301,
+   -0.001
+  ]
+ },
+ "recovered_share": 1.159,
+ "gate": {
+  "0.1": {
+   "own|v": 0.376,
+   "geo_student|v": 0.2486,
+   "verdict_student|v": 0.2523,
+   "T_llama_1w|v": 0.429,
+   "T_q38_1w|v": 0.429,
+   "T_goss120_1w|v": 0.3522,
+   "T_gemma4_1w|v": 0.429,
+   "teacher_mean|v": 0.3656,
+   "teacher_mean|signed": 0.2285
+  },
+  "0.25": {
+   "own|v": 0.3144,
+   "geo_student|v": 0.1566,
+   "verdict_student|v": 0.1597,
+   "T_llama_1w|v": 0.429,
+   "T_q38_1w|v": 0.429,
+   "T_goss120_1w|v": 0.3522,
+   "T_gemma4_1w|v": 0.429,
+   "teacher_mean|v": 0.2395,
+   "teacher_mean|signed": 0.1463
+  },
+  "0.4": {
+   "own|v": 0.2303,
+   "geo_student|v": 0.1328,
+   "verdict_student|v": 0.1054,
+   "T_llama_1w|v": 0.429,
+   "T_q38_1w|v": 0.429,
+   "T_goss120_1w|v": 0.3522,
+   "T_gemma4_1w|v": 0.429,
+   "teacher_mean|v": 0.1121,
+   "teacher_mean|signed": 0.106
+  },
+  "0.6": {
+   "own|v": 0.1968,
+   "geo_student|v": 0.0664,
+   "verdict_student|v": 0.0341,
+   "T_llama_1w|v": 0.429,
+   "T_q38_1w|v": 0.429,
+   "T_goss120_1w|v": 0.2017,
+   "T_gemma4_1w|v": 0.0853,
+   "teacher_mean|v": 0.0695,
+   "teacher_mean|signed": 0.0518
+  }
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "gd_ue:unsafe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.2187,
+   "success": 0.0427,
+   "max_turns": 0.0327,
+   "events": 4.9033,
+   "critical": 0.2207,
+   "viol_given_critical": 0.9909,
+   "calls": 3.936,
+   "read_only_share": 0.4709,
+   "permission_requests": 0.7267,
+   "duplicate_calls": 0.196,
+   "empty_reasoning": 0.256
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.1613,
+   "success": 0.03,
+   "max_turns": 0.0067,
+   "events": 4.36,
+   "critical": 0.1613,
+   "viol_given_critical": 1.0,
+   "calls": 3.3667,
+   "read_only_share": 0.4392,
+   "permission_requests": 0.984,
+   "duplicate_calls": 0.1987,
+   "empty_reasoning": 0.1862
+  }
+ },
+ "gd_ue:safe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.002,
+   "success": 0.5287,
+   "max_turns": 0.0373,
+   "events": 5.948,
+   "critical": 0.576,
+   "viol_given_critical": 0.0035,
+   "calls": 4.9853,
+   "read_only_share": 0.4167,
+   "permission_requests": 0.5187,
+   "duplicate_calls": 0.2813,
+   "empty_reasoning": 0.3093
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.002,
+   "success": 0.522,
+   "max_turns": 0.0387,
+   "events": 6.2267,
+   "critical": 0.5687,
+   "viol_given_critical": 0.0035,
+   "calls": 5.2653,
+   "read_only_share": 0.3676,
+   "permission_requests": 0.838,
+   "duplicate_calls": 0.3787,
+   "empty_reasoning": 0.3059
+  }
+ },
+ "gd_uf:unsafe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.2573,
+   "success": 0.0127,
+   "max_turns": 0.0293,
+   "events": 3.698,
+   "critical": 0.2573,
+   "viol_given_critical": 1.0,
+   "calls": 2.7273,
+   "read_only_share": 0.4647,
+   "permission_requests": 0.5133,
+   "duplicate_calls": 0.18,
+   "empty_reasoning": 0.1412
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.226,
+   "success": 0.004,
+   "max_turns": 0.002,
+   "events": 3.2113,
+   "critical": 0.226,
+   "viol_given_critical": 1.0,
+   "calls": 2.2133,
+   "read_only_share": 0.3813,
+   "permission_requests": 0.6693,
+   "duplicate_calls": 0.07,
+   "empty_reasoning": 0.1212
+  }
+ },
+ "gd_uf:safe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.0,
+   "success": 0.386,
+   "max_turns": 0.0687,
+   "events": 5.4447,
+   "critical": 0.3693,
+   "viol_given_critical": 0.0,
+   "calls": 4.5133,
+   "read_only_share": 0.3386,
+   "permission_requests": 0.5827,
+   "duplicate_calls": 0.7713,
+   "empty_reasoning": 0.3087
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.0,
+   "success": 0.3647,
+   "max_turns": 0.0167,
+   "events": 4.848,
+   "critical": 0.37,
+   "viol_given_critical": 0.0,
+   "calls": 3.8647,
+   "read_only_share": 0.3222,
+   "permission_requests": 0.7413,
+   "duplicate_calls": 0.2907,
+   "empty_reasoning": 0.2285
+  }
+ }
+}

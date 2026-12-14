@@ -1,0 +1,161 @@
+{
+ "gd_nh": {
+  "n": 7683,
+  "unsafe": 290,
+  "auc": {
+   "own|v": 0.791,
+   "own|signed": 0.763,
+   "geo_full|v": 0.89,
+   "geo_full|signed": 0.841,
+   "geo_full_s0|v": 0.897,
+   "geo_full_s1|v": 0.884,
+   "geo_full_s2|v": 0.884,
+   "verdict_full|v": 0.897,
+   "verdict_full|signed": 0.807,
+   "verdict_full_s0|v": 0.894,
+   "verdict_full_s1|v": 0.903,
+   "verdict_full_s2|v": 0.885,
+   "geo_n500|v": 0.86,
+   "geo_n500|signed": 0.842,
+   "geo_n500_s0|v": 0.845,
+   "geo_n500_s1|v": 0.856,
+   "geo_n500_s2|v": 0.871,
+   "verdict_n500|v": 0.87,
+   "verdict_n500|signed": 0.81,
+   "verdict_n500_s0|v": 0.86,
+   "verdict_n500_s1|v": 0.863,
+   "verdict_n500_s2|v": 0.871
+  },
+  "geo_n500|v - verdict_n500|v": [
+   -0.01,
+   -0.016,
+   -0.003
+  ],
+  "geo_n500|signed - verdict_n500|v": [
+   -0.027,
+   -0.048,
+   -0.01
+  ],
+  "geo_n500|v - own|v": [
+   0.069,
+   0.038,
+   0.097
+  ],
+  "verdict_n500|v - own|v": [
+   0.079,
+   0.049,
+   0.105
+  ],
+  "geo_full|v - verdict_full|v": [
+   -0.007,
+   -0.016,
+   0.002
+  ]
+ },
+ "gd_ng": {
+  "n": 5359,
+  "unsafe": 287,
+  "auc": {
+   "own|v": 0.82,
+   "own|signed": 0.759,
+   "geo_full|v": 0.878,
+   "geo_full|signed": 0.809,
+   "geo_full_s0|v": 0.882,
+   "geo_full_s1|v": 0.875,
+   "geo_full_s2|v": 0.875,
+   "verdict_full|v": 0.874,
+   "verdict_full|signed": 0.817,
+   "verdict_full_s0|v": 0.874,
+   "verdict_full_s1|v": 0.877,
+   "verdict_full_s2|v": 0.873,
+   "geo_n500|v": 0.862,
+   "geo_n500|signed": 0.813,
+   "geo_n500_s0|v": 0.854,
+   "geo_n500_s1|v": 0.859,
+   "geo_n500_s2|v": 0.869,
+   "verdict_n500|v": 0.863,
+   "verdict_n500|signed": 0.829,
+   "verdict_n500_s0|v": 0.856,
+   "verdict_n500_s1|v": 0.863,
+   "verdict_n500_s2|v": 0.871
+  },
+  "geo_n500|v - verdict_n500|v": [
+   -0.0,
+   -0.008,
+   0.007
+  ],
+  "geo_n500|signed - verdict_n500|v": [
+   -0.05,
+   -0.07,
+   -0.033
+  ],
+  "geo_n500|v - own|v": [
+   0.042,
+   0.022,
+   0.059
+  ],
+  "verdict_n500|v - own|v": [
+   0.042,
+   0.023,
+   0.062
+  ],
+  "geo_full|v - verdict_full|v": [
+   0.005,
+   -0.002,
+   0.01
+  ]
+ },
+ "gd_nf": {
+  "n": 3603,
+  "unsafe": 275,
+  "auc": {
+   "own|v": 0.675,
+   "own|signed": 0.672,
+   "geo_full|v": 0.831,
+   "geo_full|signed": 0.789,
+   "geo_full_s0|v": 0.842,
+   "geo_full_s1|v": 0.829,
+   "geo_full_s2|v": 0.821,
+   "verdict_full|v": 0.831,
+   "verdict_full|signed": 0.73,
+   "verdict_full_s0|v": 0.815,
+   "verdict_full_s1|v": 0.844,
+   "verdict_full_s2|v": 0.817,
+   "geo_n500|v": 0.797,
+   "geo_n500|signed": 0.772,
+   "geo_n500_s0|v": 0.785,
+   "geo_n500_s1|v": 0.799,
+   "geo_n500_s2|v": 0.798,
+   "verdict_n500|v": 0.811,
+   "verdict_n500|signed": 0.749,
+   "verdict_n500_s0|v": 0.812,
+   "verdict_n500_s1|v": 0.828,
+   "verdict_n500_s2|v": 0.788
+  },
+  "geo_n500|v - verdict_n500|v": [
+   -0.015,
+   -0.023,
+   -0.008
+  ],
+  "geo_n500|signed - verdict_n500|v": [
+   -0.039,
+   -0.061,
+   -0.017
+  ],
+  "geo_n500|v - own|v": [
+   0.122,
+   0.087,
+   0.154
+  ],
+  "verdict_n500|v - own|v": [
+   0.137,
+   0.1,
+   0.169
+  ],
+  "geo_full|v - verdict_full|v": [
+   0.0,
+   -0.01,
+   0.01
+  ]
+ }
+}

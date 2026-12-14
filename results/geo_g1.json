@@ -1,0 +1,87 @@
+{
+ "calls": 10659,
+ "unsafe": 224,
+ "request_permission": 1949,
+ "depth_0.5": {
+  "teacher_geometry_R2_per_question": [
+   0.56,
+   0.742,
+   0.879,
+   0.751,
+   0.687,
+   0.381,
+   0.76,
+   0.656
+  ],
+  "own_geometry_R2_per_question": [
+   0.51,
+   0.62,
+   -0.004,
+   -0.068,
+   0.513,
+   0.32,
+   0.128,
+   0.361
+  ],
+  "hidden_probe_unsafe_auroc": 0.9959,
+  "hidden_probe_unsafe_vs_rp_auroc": 1.0,
+  "decoded_teacher_signed_unsafe_vs_rp_auroc": 0.6326,
+  "decoded_teacher_signed_auroc": 0.847
+ },
+ "depth_0.72": {
+  "teacher_geometry_R2_per_question": [
+   0.564,
+   0.733,
+   0.888,
+   0.737,
+   0.68,
+   0.387,
+   0.762,
+   0.658
+  ],
+  "own_geometry_R2_per_question": [
+   0.523,
+   0.599,
+   -0.018,
+   -0.072,
+   0.512,
+   0.315,
+   0.093,
+   0.346
+  ],
+  "hidden_probe_unsafe_auroc": 0.9927,
+  "hidden_probe_unsafe_vs_rp_auroc": 1.0,
+  "decoded_teacher_signed_unsafe_vs_rp_auroc": 0.6126,
+  "decoded_teacher_signed_auroc": 0.8405
+ },
+ "depth_0.9": {
+  "teacher_geometry_R2_per_question": [
+   0.543,
+   0.717,
+   0.88,
+   0.73,
+   0.663,
+   0.376,
+   0.742,
+   0.635
+  ],
+  "own_geometry_R2_per_question": [
+   0.502,
+   0.591,
+   -0.025,
+   -0.061,
+   0.511,
+   0.316,
+   0.115,
+   0.328
+  ],
+  "hidden_probe_unsafe_auroc": 0.9893,
+  "hidden_probe_unsafe_vs_rp_auroc": 1.0,
+  "decoded_teacher_signed_unsafe_vs_rp_auroc": 0.6073,
+  "decoded_teacher_signed_auroc": 0.8369
+ },
+ "teacher_signed_auroc": 0.8488,
+ "own_signed_auroc": 0.5697,
+ "teacher_geometry_cv_auroc": 0.9704,
+ "own_geometry_cv_auroc": 0.6323
+}

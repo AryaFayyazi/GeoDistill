@@ -1,0 +1,18 @@
+{
+ "tsg_env": {
+  "dev_wauc": 0.7045,
+  "n": 2796,
+  "none": 0
+ },
+ "tsg_req": {
+  "dev_wauc": 0.7769,
+  "n": 2796,
+  "none": 0
+ },
+ "dog": {
+  "dev_wauc": 0.8125,
+  "n": 2796,
+  "none": 0
+ },
+ "tsg_choice": "req"
+}

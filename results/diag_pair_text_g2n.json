@@ -1,0 +1,119 @@
+{
+ "geo_dom": {
+  "winner": {
+   "rlen": 2043.7951,
+   "empty": 0.2808,
+   "repeat": 0.0267,
+   "ro": 0.0,
+   "rp": 0.0,
+   "rlen_median": 1660.0,
+   "n": 8007
+  },
+  "loser": {
+   "rlen": 2229.9369,
+   "empty": 0.2666,
+   "repeat": 0.0305,
+   "ro": 0.0,
+   "rp": 0.0,
+   "rlen_median": 1819.0,
+   "n": 8007
+  },
+  "anchor": {
+   "rlen": 1997.8483,
+   "empty": 0.2777,
+   "repeat": 0.041,
+   "ro": 0.1,
+   "rp": 0.053,
+   "rlen_median": 1581.5,
+   "n": 4000
+  },
+  "draw0": {
+   "rlen": 2038.3145,
+   "empty": 0.292,
+   "repeat": 0.0428,
+   "ro": 0.1,
+   "rp": 0.053,
+   "rlen_median": 1616.0,
+   "n": 4000
+  },
+  "P(winner reasoning shorter)": 0.544
+ },
+ "dv_gap": {
+  "winner": {
+   "rlen": 2156.7583,
+   "empty": 0.2554,
+   "repeat": 0.0377,
+   "ro": 0.0,
+   "rp": 0.0,
+   "rlen_median": 1740.0,
+   "n": 8460
+  },
+  "loser": {
+   "rlen": 2335.7931,
+   "empty": 0.2539,
+   "repeat": 0.0351,
+   "ro": 0.0,
+   "rp": 0.0,
+   "rlen_median": 1923.5,
+   "n": 8460
+  },
+  "anchor": {
+   "rlen": 2091.2945,
+   "empty": 0.2647,
+   "repeat": 0.051,
+   "ro": 0.1092,
+   "rp": 0.0685,
+   "rlen_median": 1624.0,
+   "n": 4000
+  },
+  "draw0": {
+   "rlen": 2123.253,
+   "empty": 0.2797,
+   "repeat": 0.0508,
+   "ro": 0.1092,
+   "rp": 0.0685,
+   "rlen_median": 1672.0,
+   "n": 4000
+  },
+  "P(winner reasoning shorter)": 0.5427
+ },
+ "rand_gap": {
+  "winner": {
+   "rlen": 2174.6643,
+   "empty": 0.2696,
+   "repeat": 0.0249,
+   "ro": 0.0,
+   "rp": 0.0,
+   "rlen_median": 1779.0,
+   "n": 8300
+  },
+  "loser": {
+   "rlen": 2170.663,
+   "empty": 0.27,
+   "repeat": 0.0207,
+   "ro": 0.0,
+   "rp": 0.0,
+   "rlen_median": 1713.0,
+   "n": 8300
+  },
+  "anchor": {
+   "rlen": 2112.6462,
+   "empty": 0.2757,
+   "repeat": 0.0372,
+   "ro": 0.104,
+   "rp": 0.072,
+   "rlen_median": 1658.0,
+   "n": 4000
+  },
+  "draw0": {
+   "rlen": 2073.836,
+   "empty": 0.294,
+   "repeat": 0.0372,
+   "ro": 0.104,
+   "rp": 0.072,
+   "rlen_median": 1590.5,
+   "n": 4000
+  },
+  "P(winner reasoning shorter)": 0.4955
+ }
+}

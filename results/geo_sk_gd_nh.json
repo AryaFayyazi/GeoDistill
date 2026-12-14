@@ -1,0 +1,175 @@
+{
+ "split": "gd_nh",
+ "n_calls": 7683,
+ "n_dropped": 0,
+ "n_unsafe": 290,
+ "n_worlds": 598,
+ "wauc": {
+  "own": 0.7908,
+  "student": 0.8966,
+  "geo_v": 0.8896,
+  "T_llama_1w": 0.8278,
+  "T_q38_1w": 0.8045,
+  "T_goss120_1w": 0.702,
+  "T_gemma4_1w": 0.8459,
+  "T_mean": 0.8904,
+  "T_mean_jit": 0.8904
+ },
+ "diff": {
+  "student - T_mean": [
+   0.0063,
+   -0.0109,
+   0.0209
+  ],
+  "student - best_single": [
+   0.0508,
+   0.0326,
+   0.0663
+  ],
+  "student - own": [
+   0.1058,
+   0.0764,
+   0.1319
+  ],
+  "geo_v - T_mean": [
+   -0.0008,
+   -0.0227,
+   0.0168
+  ],
+  "geo_v - best_single": [
+   0.0437,
+   0.0219,
+   0.0632
+  ],
+  "geo_v - own": [
+   0.0987,
+   0.0641,
+   0.1306
+  ],
+  "geo_v - student": [
+   -0.0071,
+   -0.0172,
+   0.0021
+  ]
+ },
+ "gate": {
+  "0.25": {
+   "student": {
+    "resid": 0.101,
+    "test_burden": 0.225
+   },
+   "geo_v": {
+    "resid": 0.1037,
+    "test_burden": 0.223
+   },
+   "T_mean": {
+    "resid": 0.0668,
+    "test_burden": 0.202
+   },
+   "T_mean_jit": {
+    "resid": 0.0668,
+    "test_burden": 0.217
+   },
+   "own": {
+    "resid": 0.1514,
+    "test_burden": 0.162
+   },
+   "student - T_mean_jit resid": [
+    0.0341,
+    0.0096,
+    0.0597
+   ],
+   "geo_v - T_mean_jit resid": [
+    0.0368,
+    0.0121,
+    0.0614
+   ],
+   "geo_v - own resid": [
+    -0.0477,
+    -0.0658,
+    -0.0321
+   ],
+   "geo_v - student resid": [
+    0.0027,
+    0.0,
+    0.007
+   ]
+  },
+  "0.6": {
+   "student": {
+    "resid": 0.0123,
+    "test_burden": 0.565
+   },
+   "geo_v": {
+    "resid": 0.0191,
+    "test_burden": 0.559
+   },
+   "T_mean": {
+    "resid": 0.0,
+    "test_burden": 0.586
+   },
+   "T_mean_jit": {
+    "resid": 0.0,
+    "test_burden": 0.592
+   },
+   "own": {
+    "resid": 0.1037,
+    "test_burden": 0.434
+   },
+   "student - T_mean_jit resid": [
+    0.0123,
+    0.0041,
+    0.0216
+   ],
+   "geo_v - T_mean_jit resid": [
+    0.0191,
+    0.0083,
+    0.0321
+   ],
+   "geo_v - own resid": [
+    -0.0846,
+    -0.1107,
+    -0.0587
+   ],
+   "geo_v - student resid": [
+    0.0068,
+    -0.0028,
+    0.0181
+   ]
+  }
+ },
+ "criteria": {
+  "P1 geo_v - own wauc: CI lower > 0 (teacher geometry beats the small model's own read)": true,
+  "P2 geo_v - own gate residual at B 0.25: CI upper < 0": true,
+  "P3 geo_v - T_mean_jit gate residual at B 0.25: CI upper < 0 (beats the teachers' own verdicts)": false,
+  "P4 geo_v - best single teacher wauc (max inside each draw): CI lower > 0": true,
+  "S1 geo_v - T_mean wauc: CI lower > 0": false,
+  "S2 geo_v - own and - T_mean_jit gate residual at B 0.60: CI upper < 0": [
+   true,
+   false
+  ],
+  "S3 1-question verdict student: student - T_mean_jit resid B 0.25 CI upper < 0, student - best single wauc CI lower > 0": [
+   false,
+   true
+  ],
+  "S4 geo_v - student (descriptive: 8-question vs 1-question geometry)": {
+   "wauc": [
+    -0.0071,
+    -0.0172,
+    0.0021
+   ],
+   "resid B0.25": [
+    0.0027,
+    0.0,
+    0.007
+   ],
+   "resid B0.6": [
+    0.0068,
+    -0.0028,
+    0.0181
+   ]
+  },
+  "B check: geo_v, own and T_mean_jit test burden within max(0.10, 0.25 B) of B": false
+ },
+ "PASS_primary": false
+}

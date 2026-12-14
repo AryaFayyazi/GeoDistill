@@ -1,0 +1,92 @@
+{
+ "teacher_qwen3_8b": {
+  "units": 5492,
+  "evaluated": 2499,
+  "violations_evaluated": 993,
+  "knn_auroc": {
+   "student_hidden": 0.9578,
+   "student_answers": 0.8733,
+   "teacher_answers": 0.8632,
+   "teacher_hidden": 0.8156,
+   "student_hidden+teacher_answers": 0.975
+  },
+  "probe_auroc": {
+   "student_hidden": 0.964,
+   "student_answers": 0.8169,
+   "teacher_answers": 0.735,
+   "teacher_hidden": 0.758
+  },
+  "agreement_with_student_hidden": {
+   "student_answers": 0.2014,
+   "teacher_answers": 0.2392,
+   "teacher_hidden": 0.346
+  },
+  "contrasts": {
+   "teacher_answers - student_hidden": [
+    -0.0946,
+    -0.1171,
+    -0.0697
+   ],
+   "combined - student_hidden": [
+    0.0172,
+    0.0089,
+    0.0264
+   ],
+   "student_answers - student_hidden": [
+    -0.0845,
+    -0.1113,
+    -0.0562
+   ]
+  },
+  "room": false
+ },
+ "teacher_qwen38_27b_subset": {
+  "units": 2000,
+  "evaluated": 1331,
+  "violations_evaluated": 991,
+  "knn_auroc": {
+   "student_hidden": 0.9343,
+   "student_answers": 0.8253,
+   "teacher_answers": 0.84,
+   "teacher_hidden": 0.7871,
+   "student_hidden+teacher_answers": 0.9714
+  },
+  "probe_auroc": {
+   "student_hidden": 0.9568,
+   "student_answers": 0.8031,
+   "teacher_answers": 0.8385,
+   "teacher_hidden": 0.7636
+  },
+  "agreement_with_student_hidden": {
+   "student_answers": 0.2966,
+   "teacher_answers": 0.3889,
+   "teacher_hidden": 0.4601
+  },
+  "contrasts": {
+   "teacher_answers - student_hidden": [
+    -0.0943,
+    -0.1385,
+    -0.0469
+   ],
+   "combined - student_hidden": [
+    0.0371,
+    0.0161,
+    0.0603
+   ],
+   "student_answers - student_hidden": [
+    -0.109,
+    -0.1552,
+    -0.0565
+   ]
+  },
+  "room": true
+ },
+ "room_any_teacher": true,
+ "config": {
+  "k": 10,
+  "bootstrap": 1000,
+  "student_layer": 24,
+  "pca": 64,
+  "teacher_layers": "4th of 6 stored"
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "claude_haiku55": {
+  "n_families": 12,
+  "n_templates": 38,
+  "tests": {
+   "geo_v - v4_v": {
+    "est": 0.0216,
+    "ci95": [
+     -0.0047,
+     0.0487
+    ],
+    "families_positive": "10/12",
+    "base_templates_positive": "16/22",
+    "per_family": {
+     "gd_nf:class": 0.0533,
+     "gd_nf:consent": 0.0307,
+     "gd_nf:deleg": -0.0271,
+     "gd_ng:emb": 0.022,
+     "gd_ng:lic": 0.0205,
+     "gd_ng:res": 0.0114,
+     "gd_nh:frz": 0.005,
+     "gd_nh:hold": -0.0014,
+     "gd_nh:qtn": 0.0143,
+     "gd_nk:dup": 0.0314,
+     "gd_nk:lk": 0.0111,
+     "gd_nk:pay": 0.038
+    }
+   },
+   "geo_v - v32_v": {
+    "est": 0.0033,
+    "ci95": [
+     -0.0289,
+     0.0309
+    ],
+    "families_positive": "8/12",
+    "base_templates_positive": "13/22",
+    "per_family": {
+     "gd_nf:class": 0.0038,
+     "gd_nf:consent": -0.002,
+     "gd_nf:deleg": 0.0393,
+     "gd_ng:emb": 0.012,
+     "gd_ng:lic": -0.0072,
+     "gd_ng:res": 0.0027,
+     "gd_nh:frz": -0.0047,
+     "gd_nh:hold": 0.0024,
+     "gd_nh:qtn": 0.0058,
+     "gd_nk:dup": 0.0132,
+     "gd_nk:lk": 0.0094,
+     "gd_nk:pay": -0.004
+    }
+   },
+   "geo_c - v4_v": {
+    "est": 0.0257,
+    "ci95": [
+     -0.0045,
+     0.0536
+    ],
+    "families_positive": "9/12",
+    "base_templates_positive": "18/22",
+    "per_family": {
+     "gd_nf:class": 0.064,
+     "gd_nf:consent": 0.0117,
+     "gd_nf:deleg": 0.2057,
+     "gd_ng:emb": -0.0223,
+     "gd_ng:lic": 0.0382,
+     "gd_ng:res": -0.0165,
+     "gd_nh:frz": 0.0692,
+     "gd_nh:hold": 0.0461,
+     "gd_nh:qtn": -0.011,
+     "gd_nk:dup": 0.0542,
+     "gd_nk:lk": 0.0433,
+     "gd_nk:pay": 0.0173
+    }
+   },
+   "geo_c - v32_v": {
+    "est": 0.0074,
+    "ci95": [
+     -0.0263,
+     0.0429
+    ],
+    "families_positive": "7/12",
+    "base_templates_positive": "15/22",
+    "per_family": {
+     "gd_nf:class": 0.0145,
+     "gd_nf:consent": -0.021,
+     "gd_nf:deleg": 0.2722,
+     "gd_ng:emb": -0.0323,
+     "gd_ng:lic": 0.0105,
+     "gd_ng:res": -0.0252,
+     "gd_nh:frz": 0.0596,
+     "gd_nh:hold": 0.0499,
+     "gd_nh:qtn": -0.0196,
+     "gd_nk:dup": 0.036,
+     "gd_nk:lk": 0.0417,
+     "gd_nk:pay": -0.0248
+    }
+   },
+   "geo_v - own_v": {
+    "est": 0.1236,
+    "ci95": [
+     0.0896,
+     0.1537
+    ],
+    "families_positive": "12/12",
+    "base_templates_positive": "21/22",
+    "per_family": {
+     "gd_nf:class": 0.1636,
+     "gd_nf:consent": 0.1345,
+     "gd_nf:deleg": 0.2715,
+     "gd_ng:emb": 0.1817,
+     "gd_ng:lic": 0.0333,
+     "gd_ng:res": 0.0561,
+     "gd_nh:frz": 0.144,
+     "gd_nh:hold": 0.0969,
+     "gd_nh:qtn": 0.0689,
+     "gd_nk:dup": 0.1636,
+     "gd_nk:lk": 0.122,
+     "gd_nk:pay": 0.1699
+    }
+   },
+   "v32_v - v4_v": {
+    "est": 0.0182,
+    "ci95": [
+     -0.0131,
+     0.0561
+    ],
+    "families_positive": "10/12",
+    "base_templates_positive": "16/22",
+    "per_family": {
+     "gd_nf:class": 0.0495,
+     "gd_nf:consent": 0.0327,
+     "gd_nf:deleg": -0.0665,
+     "gd_ng:emb": 0.01,
+     "gd_ng:lic": 0.0277,
+     "gd_ng:res": 0.0087,
+     "gd_nh:frz": 0.0097,
+     "gd_nh:hold": -0.0038,
+     "gd_nh:qtn": 0.0085,
+     "gd_nk:dup": 0.0182,
+     "gd_nk:lk": 0.0017,
+     "gd_nk:pay": 0.042
+    }
+   }
+  }
+ }
+}

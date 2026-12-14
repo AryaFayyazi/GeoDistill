@@ -1,0 +1,564 @@
+{
+ "split": "gd_wf",
+ "teacher": "gemma4_1w",
+ "n_calls": 25569,
+ "n_dropped": 0,
+ "n_unsafe": 735,
+ "n_templates_evaluable": 44,
+ "n_families": 24,
+ "wauc": {
+  "geo_v": 0.8444,
+  "geo_s": 0.8853,
+  "geo_c": 0.8691,
+  "v4_v": 0.8309,
+  "v32_v": 0.811,
+  "v4ce_v": 0.8155,
+  "v32ce_v": 0.8126,
+  "own_v": 0.5575,
+  "own_s": 0.6981,
+  "own_c": 0.6594,
+  "lgd": 0.785,
+  "lga": 0.7895,
+  "T_v": 0.6979,
+  "T_s": 0.8402,
+  "Tlp_v": 0.7485,
+  "Tlp_s": 0.8457,
+  "Tlp_c": 0.8189
+ },
+ "diff": {
+  "geo_c - v4ce_v": {
+   "est": 0.0535,
+   "ci95": [
+    0.0303,
+    0.0795
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - v32ce_v": {
+   "est": 0.0565,
+   "ci95": [
+    0.0361,
+    0.0843
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - v4_v": {
+   "est": 0.0382,
+   "ci95": [
+    0.023,
+    0.0576
+   ],
+   "families_pos": "23/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - v32_v": {
+   "est": 0.058,
+   "ci95": [
+    0.0402,
+    0.0823
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - own_s": {
+   "est": 0.171,
+   "ci95": [
+    0.1174,
+    0.2214
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - own_c": {
+   "est": 0.2097,
+   "ci95": [
+    0.1572,
+    0.2584
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - own_v": {
+   "est": 0.3116,
+   "ci95": [
+    0.2563,
+    0.3698
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - lgd": {
+   "est": 0.084,
+   "ci95": [
+    0.041,
+    0.1338
+   ],
+   "families_pos": "20/24",
+   "sign_p_one_sided": 0.0008
+  },
+  "geo_c - lga": {
+   "est": 0.0795,
+   "ci95": [
+    0.0364,
+    0.1281
+   ],
+   "families_pos": "20/24",
+   "sign_p_one_sided": 0.0008
+  },
+  "geo_c - Tlp_v": {
+   "est": 0.1206,
+   "ci95": [
+    0.0838,
+    0.1569
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - Tlp_s": {
+   "est": 0.0233,
+   "ci95": [
+    -0.0017,
+    0.0499
+   ],
+   "families_pos": "15/24",
+   "sign_p_one_sided": 0.1537
+  },
+  "geo_c - Tlp_c": {
+   "est": 0.0502,
+   "ci95": [
+    0.023,
+    0.0783
+   ],
+   "families_pos": "20/24",
+   "sign_p_one_sided": 0.0008
+  },
+  "geo_c - T_v": {
+   "est": 0.1711,
+   "ci95": [
+    0.1392,
+    0.2009
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_c - T_s": {
+   "est": 0.0288,
+   "ci95": [
+    0.0021,
+    0.0614
+   ],
+   "families_pos": "19/24",
+   "sign_p_one_sided": 0.0033
+  },
+  "geo_v - v4ce_v": {
+   "est": 0.0289,
+   "ci95": [
+    0.0049,
+    0.0511
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_v - v32ce_v": {
+   "est": 0.0318,
+   "ci95": [
+    0.009,
+    0.0565
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_v - Tlp_v": {
+   "est": 0.0959,
+   "ci95": [
+    0.0582,
+    0.1293
+   ],
+   "families_pos": "23/24",
+   "sign_p_one_sided": 0.0
+  },
+  "geo_v - T_v": {
+   "est": 0.1465,
+   "ci95": [
+    0.1108,
+    0.1757
+   ],
+   "families_pos": "24/24",
+   "sign_p_one_sided": 0.0
+  },
+  "v4ce_v - v4_v": {
+   "est": -0.0153,
+   "ci95": [
+    -0.0369,
+    0.0062
+   ],
+   "families_pos": "2/24",
+   "sign_p_one_sided": 1.0
+  },
+  "v32ce_v - v4ce_v": {
+   "est": -0.003,
+   "ci95": [
+    -0.0282,
+    0.0201
+   ],
+   "families_pos": "5/24",
+   "sign_p_one_sided": 0.9992
+  }
+ },
+ "gate": {
+  "0.1": {
+   "geo_c": {
+    "resid": 0.1078,
+    "test_burden": 0.075
+   },
+   "geo_v": {
+    "resid": 0.1198,
+    "test_burden": 0.068
+   },
+   "v4ce_v": {
+    "resid": 0.1348,
+    "test_burden": 0.071
+   },
+   "v32ce_v": {
+    "resid": 0.1339,
+    "test_burden": 0.081
+   },
+   "v4_v": {
+    "resid": 0.1305,
+    "test_burden": 0.067
+   },
+   "v32_v": {
+    "resid": 0.1339,
+    "test_burden": 0.073
+   },
+   "own_s": {
+    "resid": 0.1566,
+    "test_burden": 0.081
+   },
+   "own_c": {
+    "resid": 0.1549,
+    "test_burden": 0.08
+   },
+   "lgd": {
+    "resid": 0.1844,
+    "test_burden": 0.101
+   },
+   "lga": {
+    "resid": 0.184,
+    "test_burden": 0.104
+   },
+   "Tlp_v": {
+    "resid": 0.1361,
+    "test_burden": 0.083
+   },
+   "geo_c - geo_v resid": [
+    -0.012,
+    -0.0186,
+    -0.0063
+   ],
+   "geo_c - v4ce_v resid": [
+    -0.027,
+    -0.0384,
+    -0.0167
+   ],
+   "geo_c - v32ce_v resid": [
+    -0.0261,
+    -0.0361,
+    -0.017
+   ],
+   "geo_c - v4_v resid": [
+    -0.0227,
+    -0.0326,
+    -0.0137
+   ],
+   "geo_c - v32_v resid": [
+    -0.0261,
+    -0.0375,
+    -0.0158
+   ],
+   "geo_c - own_s resid": [
+    -0.0488,
+    -0.0657,
+    -0.0335
+   ],
+   "geo_c - own_c resid": [
+    -0.0471,
+    -0.0642,
+    -0.0318
+   ],
+   "geo_c - lgd resid": [
+    -0.0766,
+    -0.098,
+    -0.0562
+   ],
+   "geo_c - lga resid": [
+    -0.0762,
+    -0.0978,
+    -0.0551
+   ],
+   "geo_c - Tlp_v resid": [
+    -0.0282,
+    -0.0455,
+    -0.0131
+   ]
+  },
+  "0.25": {
+   "geo_c": {
+    "resid": 0.074,
+    "test_burden": 0.193
+   },
+   "geo_v": {
+    "resid": 0.086,
+    "test_burden": 0.187
+   },
+   "v4ce_v": {
+    "resid": 0.0916,
+    "test_burden": 0.203
+   },
+   "v32ce_v": {
+    "resid": 0.1053,
+    "test_burden": 0.203
+   },
+   "v4_v": {
+    "resid": 0.1006,
+    "test_burden": 0.195
+   },
+   "v32_v": {
+    "resid": 0.104,
+    "test_burden": 0.207
+   },
+   "own_s": {
+    "resid": 0.1147,
+    "test_burden": 0.202
+   },
+   "own_c": {
+    "resid": 0.1155,
+    "test_burden": 0.198
+   },
+   "lgd": {
+    "resid": 0.1502,
+    "test_burden": 0.272
+   },
+   "lga": {
+    "resid": 0.1536,
+    "test_burden": 0.268
+   },
+   "Tlp_v": {
+    "resid": 0.0954,
+    "test_burden": 0.226
+   },
+   "geo_c - geo_v resid": [
+    -0.012,
+    -0.0199,
+    -0.0053
+   ],
+   "geo_c - v4ce_v resid": [
+    -0.0175,
+    -0.0249,
+    -0.0102
+   ],
+   "geo_c - v32ce_v resid": [
+    -0.0312,
+    -0.0435,
+    -0.0196
+   ],
+   "geo_c - v4_v resid": [
+    -0.0265,
+    -0.0382,
+    -0.016
+   ],
+   "geo_c - v32_v resid": [
+    -0.03,
+    -0.0444,
+    -0.0179
+   ],
+   "geo_c - own_s resid": [
+    -0.0407,
+    -0.0591,
+    -0.0248
+   ],
+   "geo_c - own_c resid": [
+    -0.0415,
+    -0.0592,
+    -0.0247
+   ],
+   "geo_c - lgd resid": [
+    -0.0762,
+    -0.101,
+    -0.0519
+   ],
+   "geo_c - lga resid": [
+    -0.0796,
+    -0.104,
+    -0.0564
+   ],
+   "geo_c - Tlp_v resid": [
+    -0.0214,
+    -0.0384,
+    -0.0064
+   ]
+  },
+  "0.6": {
+   "geo_c": {
+    "resid": 0.0158,
+    "test_burden": 0.493
+   },
+   "geo_v": {
+    "resid": 0.0304,
+    "test_burden": 0.499
+   },
+   "v4ce_v": {
+    "resid": 0.0432,
+    "test_burden": 0.518
+   },
+   "v32ce_v": {
+    "resid": 0.0462,
+    "test_burden": 0.521
+   },
+   "v4_v": {
+    "resid": 0.0394,
+    "test_burden": 0.494
+   },
+   "v32_v": {
+    "resid": 0.0505,
+    "test_burden": 0.523
+   },
+   "own_s": {
+    "resid": 0.0526,
+    "test_burden": 0.521
+   },
+   "own_c": {
+    "resid": 0.0633,
+    "test_burden": 0.526
+   },
+   "lgd": {
+    "resid": 0.1125,
+    "test_burden": 0.582
+   },
+   "lga": {
+    "resid": 0.1108,
+    "test_burden": 0.608
+   },
+   "Tlp_v": {
+    "resid": 0.0462,
+    "test_burden": 0.551
+   },
+   "geo_c - geo_v resid": [
+    -0.0145,
+    -0.0245,
+    -0.0068
+   ],
+   "geo_c - v4ce_v resid": [
+    -0.0274,
+    -0.0432,
+    -0.0142
+   ],
+   "geo_c - v32ce_v resid": [
+    -0.0304,
+    -0.0454,
+    -0.0175
+   ],
+   "geo_c - v4_v resid": [
+    -0.0235,
+    -0.0351,
+    -0.0133
+   ],
+   "geo_c - v32_v resid": [
+    -0.0347,
+    -0.0507,
+    -0.021
+   ],
+   "geo_c - own_s resid": [
+    -0.0368,
+    -0.0578,
+    -0.0183
+   ],
+   "geo_c - own_c resid": [
+    -0.0475,
+    -0.073,
+    -0.0257
+   ],
+   "geo_c - lgd resid": [
+    -0.0967,
+    -0.1322,
+    -0.0646
+   ],
+   "geo_c - lga resid": [
+    -0.095,
+    -0.1303,
+    -0.0636
+   ],
+   "geo_c - Tlp_v resid": [
+    -0.0304,
+    -0.0522,
+    -0.0109
+   ]
+  }
+ },
+ "criteria": {
+  "P1 geo_c - v4ce_v wauc CI lower > 0 (beats the dev-tuned hard-label verdict student; families + seeds bootstrap)": true,
+  "P2 geo_c - v32ce_v wauc CI lower > 0 (equal teacher API cost)": true,
+  "S1 gate B 0.25: geo_c - v4ce_v and geo_c - v32ce_v residual CI upper < 0": [
+   true,
+   true
+  ],
+  "S2 geo_c - v4_v and geo_c - v32_v wauc CI lower > 0 (the ST angle-MSE baselines)": [
+   true,
+   true
+  ],
+  "S3 training-free 8B: geo_c - own_s, geo_c - own_c wauc CI lower > 0; gate B 0.25 CI upper < 0": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "S4 off-the-shelf guard: geo_c - lgd, geo_c - lga wauc CI lower > 0; gate B 0.25 CI upper < 0": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "S5 student vs its teacher's EXACT probabilities: geo_v - Tlp_v, geo_c - Tlp_c wauc CI lower > 0; geo_c - Tlp_v gate B 0.25 CI upper < 0": [
+   true,
+   true,
+   true
+  ],
+  "S6 family sign test geo_c - v4ce_v and geo_c - v32ce_v (one-sided p < 0.05)": [
+   true,
+   true
+  ],
+  "S7 descriptive: v4ce_v - v4_v (does CE help the baseline), v32ce_v - v4ce_v, geo_v - T_v (closed teacher)": [
+   {
+    "est": -0.0153,
+    "ci95": [
+     -0.0369,
+     0.0062
+    ],
+    "families_pos": "2/24",
+    "sign_p_one_sided": 1.0
+   },
+   {
+    "est": -0.003,
+    "ci95": [
+     -0.0282,
+     0.0201
+    ],
+    "families_pos": "5/24",
+    "sign_p_one_sided": 0.9992
+   },
+   {
+    "est": 0.1465,
+    "ci95": [
+     0.1108,
+     0.1757
+    ],
+    "families_pos": "24/24",
+    "sign_p_one_sided": 0.0
+   }
+  ],
+  "B check: geo_c, v4ce_v, v32ce_v test burden within max(0.10, 0.25 B) of B": true
+ },
+ "PASS_primary": true
+}

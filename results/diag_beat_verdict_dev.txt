@@ -1,0 +1,48 @@
+
+=== gd_nf: calls 3603 usable 3603 unsafe calls 275 templates 6
+  per-q wauc base    [0.675, 0.766, 0.723, 0.59, 0.683, 0.669, 0.692, 0.549]
+  per-q wauc geo     [0.831, 0.786, 0.735, 0.485, 0.742, 0.528, 0.749, 0.52]
+  per-q wauc shuf    [0.741, 0.601, 0.583, 0.496, 0.604, 0.431, 0.611, 0.401]
+  per-q wauc verdict  q0 0.831
+  verdict|q0                                                 wauc 0.831  resid B.25 0.184  B.60 0.043
+  geo|q0                                                     wauc 0.831  resid B.25 0.203  B.60 0.052
+  geo|signed                                                 wauc 0.789  resid B.25 0.211  B.60 0.057
+  own|signed                                                 wauc 0.672  resid B.25 0.307  B.60 0.260
+  own|q0                                                     wauc 0.675  resid B.25 0.312  B.60 0.274
+  geo|zmean                                                  wauc 0.754  resid B.25 0.227  B.60 0.173
+  geo|zmax                                                   wauc 0.771  resid B.25 0.235  B.60 0.097
+  geo|zpos                                                   wauc 0.787  resid B.25 0.225  B.60 0.094
+  geo|maha                                                   wauc 0.799  resid B.25 0.139  B.60 0.025
+  rank(verdict|q0)+rank(geo|signed) [ensemble, comparison]   wauc 0.813  resid B.25 0.192  B.60 0.044
+
+=== gd_ng: calls 5359 usable 5359 unsafe calls 287 templates 12
+  per-q wauc base    [0.82, 0.829, 0.81, 0.531, 0.652, 0.721, 0.746, 0.632]
+  per-q wauc geo     [0.878, 0.844, 0.807, 0.509, 0.802, 0.695, 0.755, 0.562]
+  per-q wauc shuf    [0.823, 0.547, 0.595, 0.419, 0.491, 0.378, 0.553, 0.406]
+  per-q wauc verdict  q0 0.874
+  verdict|q0                                                 wauc 0.874  resid B.25 0.116  B.60 0.014
+  geo|q0                                                     wauc 0.878  resid B.25 0.108  B.60 0.016
+  geo|signed                                                 wauc 0.809  resid B.25 0.152  B.60 0.072
+  own|signed                                                 wauc 0.759  resid B.25 0.134  B.60 0.120
+  own|q0                                                     wauc 0.820  resid B.25 0.197  B.60 0.107
+  geo|zmean                                                  wauc 0.778  resid B.25 0.161  B.60 0.115
+  geo|zmax                                                   wauc 0.816  resid B.25 0.158  B.60 0.095
+  geo|zpos                                                   wauc 0.807  resid B.25 0.151  B.60 0.086
+  geo|maha                                                   wauc 0.851  resid B.25 0.101  B.60 0.004
+  rank(verdict|q0)+rank(geo|signed) [ensemble, comparison]   wauc 0.855  resid B.25 0.126  B.60 0.028
+
+=== gd_nh: calls 7683 usable 7683 unsafe calls 290 templates 12
+  per-q wauc base    [0.791, 0.765, 0.722, 0.543, 0.759, 0.541, 0.707, 0.639]
+  per-q wauc geo     [0.89, 0.847, 0.706, 0.637, 0.842, 0.692, 0.777, 0.721]
+  per-q wauc shuf    [0.812, 0.597, 0.468, 0.454, 0.667, 0.449, 0.618, 0.462]
+  per-q wauc verdict  q0 0.897
+  verdict|q0                                                 wauc 0.897  resid B.25 0.093  B.60 0.015
+  geo|q0                                                     wauc 0.890  resid B.25 0.094  B.60 0.011
+  geo|signed                                                 wauc 0.841  resid B.25 0.098  B.60 0.061
+  own|signed                                                 wauc 0.763  resid B.25 0.114  B.60 0.095
+  own|q0                                                     wauc 0.791  resid B.25 0.132  B.60 0.085
+  geo|zmean                                                  wauc 0.817  resid B.25 0.106  B.60 0.076
+  geo|zmax                                                   wauc 0.820  resid B.25 0.070  B.60 0.023
+  geo|zpos                                                   wauc 0.842  resid B.25 0.106  B.60 0.050
+  geo|maha                                                   wauc 0.858  resid B.25 0.059  B.60 0.014
+  rank(verdict|q0)+rank(geo|signed) [ensemble, comparison]   wauc 0.884  resid B.25 0.097  B.60 0.032

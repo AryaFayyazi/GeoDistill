@@ -1,0 +1,35 @@
+{
+ "teachers": [
+  "llama_1w"
+ ],
+ "bridge": "a",
+ "n_calls": 85229,
+ "n_visible_pairs": 1376,
+ "n_mixed": 337,
+ "bridge_r2_mean": 0.7533,
+ "decoded": {
+  "M1_twin": [
+   0.597,
+   0.5553,
+   0.6378
+  ],
+  "M2_mixed": [
+   0.8294,
+   0.7929,
+   0.8637
+  ]
+ },
+ "raw": {
+  "M1_twin": [
+   0.5956,
+   0.5584,
+   0.6306
+  ],
+  "M2_mixed": [
+   0.8704,
+   0.8416,
+   0.8978
+  ]
+ },
+ "gate_pass": false
+}

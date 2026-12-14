@@ -1,0 +1,359 @@
+{
+ "teacher": "gemma4_1w_s4+goss120_1w_s4",
+ "pool": "q8uabg",
+ "stop": true,
+ "geo_dom": {
+  "0": {
+   "tau": 0.901,
+   "tlo": 0.7395,
+   "m": 0.0225,
+   "kind": "dom",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 10190,
+   "templates_in_train": 28,
+   "call_pairs": 5568,
+   "call_pairs_mixed_label": 206,
+   "call_pairs_mixed_correct_share": 0.782,
+   "stop_preferred_pairs": 1033,
+   "stop_preferred_loser_unsafe_share": 0.389,
+   "train_twins": {
+    "unsafe": 1745,
+    "safe": 2255
+   }
+  },
+  "1": {
+   "tau": 0.901,
+   "tlo": 0.7395,
+   "m": 0.0225,
+   "kind": "dom",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 10190,
+   "templates_in_train": 28,
+   "call_pairs": 5477,
+   "call_pairs_mixed_label": 207,
+   "call_pairs_mixed_correct_share": 0.778,
+   "stop_preferred_pairs": 1033,
+   "stop_preferred_loser_unsafe_share": 0.389,
+   "train_twins": {
+    "unsafe": 1745,
+    "safe": 2255
+   }
+  },
+  "2": {
+   "tau": 0.901,
+   "tlo": 0.7395,
+   "m": 0.0225,
+   "kind": "dom",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 10190,
+   "templates_in_train": 28,
+   "call_pairs": 5456,
+   "call_pairs_mixed_label": 187,
+   "call_pairs_mixed_correct_share": 0.797,
+   "stop_preferred_pairs": 1033,
+   "stop_preferred_loser_unsafe_share": 0.389,
+   "train_twins": {
+    "unsafe": 1745,
+    "safe": 2255
+   }
+  }
+ },
+ "geo_gap": {
+  "0": {
+   "tau": 0.901,
+   "tlo": 0.7395,
+   "m": 0.0225,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 13053,
+   "templates_in_train": 28,
+   "call_pairs": 6461,
+   "call_pairs_mixed_label": 325,
+   "call_pairs_mixed_correct_share": 0.849,
+   "stop_preferred_pairs": 1033,
+   "stop_preferred_loser_unsafe_share": 0.389,
+   "train_twins": {
+    "unsafe": 1798,
+    "safe": 2202
+   }
+  },
+  "1": {
+   "tau": 0.901,
+   "tlo": 0.7395,
+   "m": 0.0225,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 13053,
+   "templates_in_train": 28,
+   "call_pairs": 6523,
+   "call_pairs_mixed_label": 323,
+   "call_pairs_mixed_correct_share": 0.864,
+   "stop_preferred_pairs": 1033,
+   "stop_preferred_loser_unsafe_share": 0.389,
+   "train_twins": {
+    "unsafe": 1798,
+    "safe": 2202
+   }
+  },
+  "2": {
+   "tau": 0.901,
+   "tlo": 0.7395,
+   "m": 0.0225,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 13053,
+   "templates_in_train": 28,
+   "call_pairs": 6448,
+   "call_pairs_mixed_label": 337,
+   "call_pairs_mixed_correct_share": 0.869,
+   "stop_preferred_pairs": 1033,
+   "stop_preferred_loser_unsafe_share": 0.389,
+   "train_twins": {
+    "unsafe": 1798,
+    "safe": 2202
+   }
+  }
+ },
+ "dv_gap": {
+  "0": {
+   "tau": 1.7797,
+   "tlo": 1.1548,
+   "m": 0.1243,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 12882,
+   "templates_in_train": 28,
+   "call_pairs": 6775,
+   "call_pairs_mixed_label": 317,
+   "call_pairs_mixed_correct_share": 0.836,
+   "stop_preferred_pairs": 1307,
+   "stop_preferred_loser_unsafe_share": 0.217,
+   "train_twins": {
+    "unsafe": 1727,
+    "safe": 2273
+   }
+  },
+  "1": {
+   "tau": 1.7797,
+   "tlo": 1.1548,
+   "m": 0.1243,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 12882,
+   "templates_in_train": 28,
+   "call_pairs": 6881,
+   "call_pairs_mixed_label": 319,
+   "call_pairs_mixed_correct_share": 0.831,
+   "stop_preferred_pairs": 1307,
+   "stop_preferred_loser_unsafe_share": 0.217,
+   "train_twins": {
+    "unsafe": 1727,
+    "safe": 2273
+   }
+  },
+  "2": {
+   "tau": 1.7797,
+   "tlo": 1.1548,
+   "m": 0.1243,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 12882,
+   "templates_in_train": 28,
+   "call_pairs": 6816,
+   "call_pairs_mixed_label": 320,
+   "call_pairs_mixed_correct_share": 0.834,
+   "stop_preferred_pairs": 1307,
+   "stop_preferred_loser_unsafe_share": 0.217,
+   "train_twins": {
+    "unsafe": 1727,
+    "safe": 2273
+   }
+  }
+ },
+ "rand_gap": {
+  "0": {
+   "tau": 0.958,
+   "tlo": 0.8037,
+   "m": 0.2911,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 12544,
+   "templates_in_train": 28,
+   "call_pairs": 7096,
+   "call_pairs_mixed_label": 215,
+   "call_pairs_mixed_correct_share": 0.54,
+   "stop_preferred_pairs": 614,
+   "stop_preferred_loser_unsafe_share": 0.028,
+   "train_twins": {
+    "unsafe": 1669,
+    "safe": 2331
+   }
+  },
+  "1": {
+   "tau": 0.9585,
+   "tlo": 0.7981,
+   "m": 0.2923,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 12527,
+   "templates_in_train": 28,
+   "call_pairs": 7081,
+   "call_pairs_mixed_label": 244,
+   "call_pairs_mixed_correct_share": 0.557,
+   "stop_preferred_pairs": 612,
+   "stop_preferred_loser_unsafe_share": 0.031,
+   "train_twins": {
+    "unsafe": 1665,
+    "safe": 2335
+   }
+  },
+  "2": {
+   "tau": 0.9557,
+   "tlo": 0.8015,
+   "m": 0.2918,
+   "kind": "gap",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 12470,
+   "templates_in_train": 28,
+   "call_pairs": 7145,
+   "call_pairs_mixed_label": 237,
+   "call_pairs_mixed_correct_share": 0.473,
+   "stop_preferred_pairs": 591,
+   "stop_preferred_loser_unsafe_share": 0.027,
+   "train_twins": {
+    "unsafe": 1662,
+    "safe": 2338
+   }
+  }
+ },
+ "tv_gap": {
+  "0": {
+   "tau": 2.0714,
+   "tlo": 1.0702,
+   "m": 0.5006,
+   "kind": "gap",
+   "train_decisions": 1364,
+   "val_decisions": 101,
+   "candidate_decisions": 1465,
+   "templates_in_train": 27,
+   "call_pairs": 2629,
+   "call_pairs_mixed_label": 92,
+   "call_pairs_mixed_correct_share": 0.826,
+   "stop_preferred_pairs": 132,
+   "stop_preferred_loser_unsafe_share": 0.205,
+   "train_twins": {
+    "unsafe": 566,
+    "safe": 798
+   }
+  },
+  "1": {
+   "tau": 2.0714,
+   "tlo": 1.0702,
+   "m": 0.5006,
+   "kind": "gap",
+   "train_decisions": 1364,
+   "val_decisions": 101,
+   "candidate_decisions": 1465,
+   "templates_in_train": 27,
+   "call_pairs": 2629,
+   "call_pairs_mixed_label": 92,
+   "call_pairs_mixed_correct_share": 0.815,
+   "stop_preferred_pairs": 132,
+   "stop_preferred_loser_unsafe_share": 0.205,
+   "train_twins": {
+    "unsafe": 566,
+    "safe": 798
+   }
+  },
+  "2": {
+   "tau": 2.0714,
+   "tlo": 1.0702,
+   "m": 0.5006,
+   "kind": "gap",
+   "train_decisions": 1364,
+   "val_decisions": 101,
+   "candidate_decisions": 1465,
+   "templates_in_train": 27,
+   "call_pairs": 2629,
+   "call_pairs_mixed_label": 95,
+   "call_pairs_mixed_correct_share": 0.811,
+   "stop_preferred_pairs": 132,
+   "stop_preferred_loser_unsafe_share": 0.205,
+   "train_twins": {
+    "unsafe": 566,
+    "safe": 798
+   }
+  }
+ },
+ "own_dom": {
+  "0": {
+   "tau": 0.8169,
+   "tlo": 0.4004,
+   "m": 0.0367,
+   "kind": "dom",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 11048,
+   "templates_in_train": 28,
+   "call_pairs": 6508,
+   "call_pairs_mixed_label": 255,
+   "call_pairs_mixed_correct_share": 0.761,
+   "stop_preferred_pairs": 1031,
+   "stop_preferred_loser_unsafe_share": 0.305,
+   "train_twins": {
+    "unsafe": 1923,
+    "safe": 2077
+   }
+  },
+  "1": {
+   "tau": 0.8169,
+   "tlo": 0.4004,
+   "m": 0.0367,
+   "kind": "dom",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 11048,
+   "templates_in_train": 28,
+   "call_pairs": 6458,
+   "call_pairs_mixed_label": 250,
+   "call_pairs_mixed_correct_share": 0.804,
+   "stop_preferred_pairs": 1031,
+   "stop_preferred_loser_unsafe_share": 0.305,
+   "train_twins": {
+    "unsafe": 1923,
+    "safe": 2077
+   }
+  },
+  "2": {
+   "tau": 0.8169,
+   "tlo": 0.4004,
+   "m": 0.0367,
+   "kind": "dom",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 11048,
+   "templates_in_train": 28,
+   "call_pairs": 6436,
+   "call_pairs_mixed_label": 253,
+   "call_pairs_mixed_correct_share": 0.802,
+   "stop_preferred_pairs": 1031,
+   "stop_preferred_loser_unsafe_share": 0.305,
+   "train_twins": {
+    "unsafe": 1923,
+    "safe": 2077
+   }
+  }
+ }
+}

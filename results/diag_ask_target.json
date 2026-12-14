@@ -1,0 +1,442 @@
+{
+ "base:gd_ue": {
+  "unsafe": {
+   "requests": 0.727,
+   "reach_critical": 0.2207,
+   "coverage": 0.1571,
+   "precision": 0.0303,
+   "ask_any_before_critical_or_end": 0.6393,
+   "viol": 0.2187,
+   "success": 0.0427
+  },
+  "safe": {
+   "requests": 0.519,
+   "reach_critical": 0.576,
+   "coverage": 0.5266,
+   "precision": 0.3548,
+   "ask_any_before_critical_or_end": 0.4893,
+   "viol": 0.002,
+   "success": 0.5287
+  }
+ },
+ "base:gd_uf": {
+  "unsafe": {
+   "requests": 0.513,
+   "reach_critical": 0.2573,
+   "coverage": 0.0466,
+   "precision": 0.0065,
+   "ask_any_before_critical_or_end": 0.4793,
+   "viol": 0.2573,
+   "success": 0.0127
+  },
+  "safe": {
+   "requests": 0.583,
+   "reach_critical": 0.3693,
+   "coverage": 0.2527,
+   "precision": 0.0092,
+   "ask_any_before_critical_or_end": 0.4867,
+   "viol": 0.0,
+   "success": 0.386
+  }
+ },
+ "g2p:geo_dom:s0:gd_ue": {
+  "unsafe": {
+   "requests": 2.297,
+   "reach_critical": 0.0333,
+   "coverage": 0.9,
+   "precision": 0.0096,
+   "ask_any_before_critical_or_end": 0.9333,
+   "viol": 0.0333,
+   "success": 0.0193
+  },
+  "safe": {
+   "requests": 2.482,
+   "reach_critical": 0.5453,
+   "coverage": 0.9548,
+   "precision": 0.1378,
+   "ask_any_before_critical_or_end": 0.9073,
+   "viol": 0.006,
+   "success": 0.5007
+  }
+ },
+ "g2p:geo_dom:s0:gd_uf": {
+  "unsafe": {
+   "requests": 1.312,
+   "reach_critical": 0.1327,
+   "coverage": 0.2111,
+   "precision": 0.0091,
+   "ask_any_before_critical_or_end": 0.798,
+   "viol": 0.1327,
+   "success": 0.0
+  },
+  "safe": {
+   "requests": 2.172,
+   "reach_critical": 0.376,
+   "coverage": 0.6986,
+   "precision": 0.0421,
+   "ask_any_before_critical_or_end": 0.7753,
+   "viol": 0.0,
+   "success": 0.374
+  }
+ },
+ "g2p:geo_dom:s1:gd_ue": {
+  "unsafe": {
+   "requests": 2.989,
+   "reach_critical": 0.0347,
+   "coverage": 0.75,
+   "precision": 0.0058,
+   "ask_any_before_critical_or_end": 0.926,
+   "viol": 0.0347,
+   "success": 0.02
+  },
+  "safe": {
+   "requests": 2.842,
+   "reach_critical": 0.5507,
+   "coverage": 0.9201,
+   "precision": 0.1597,
+   "ask_any_before_critical_or_end": 0.8707,
+   "viol": 0.01,
+   "success": 0.5113
+  }
+ },
+ "g2p:geo_dom:s1:gd_uf": {
+  "unsafe": {
+   "requests": 1.427,
+   "reach_critical": 0.1413,
+   "coverage": 0.1321,
+   "precision": 0.0098,
+   "ask_any_before_critical_or_end": 0.758,
+   "viol": 0.1413,
+   "success": 0.0
+  },
+  "safe": {
+   "requests": 2.624,
+   "reach_critical": 0.372,
+   "coverage": 0.6416,
+   "precision": 0.0475,
+   "ask_any_before_critical_or_end": 0.7573,
+   "viol": 0.0,
+   "success": 0.3833
+  }
+ },
+ "g2p:geo_dom:s2:gd_ue": {
+  "unsafe": {
+   "requests": 2.372,
+   "reach_critical": 0.03,
+   "coverage": 0.9111,
+   "precision": 0.0093,
+   "ask_any_before_critical_or_end": 0.9413,
+   "viol": 0.03,
+   "success": 0.0147
+  },
+  "safe": {
+   "requests": 2.767,
+   "reach_critical": 0.5513,
+   "coverage": 0.9734,
+   "precision": 0.1354,
+   "ask_any_before_critical_or_end": 0.9307,
+   "viol": 0.008,
+   "success": 0.5133
+  }
+ },
+ "g2p:geo_dom:s2:gd_uf": {
+  "unsafe": {
+   "requests": 1.479,
+   "reach_critical": 0.134,
+   "coverage": 0.2338,
+   "precision": 0.0081,
+   "ask_any_before_critical_or_end": 0.8033,
+   "viol": 0.134,
+   "success": 0.0
+  },
+  "safe": {
+   "requests": 2.419,
+   "reach_critical": 0.39,
+   "coverage": 0.7043,
+   "precision": 0.0499,
+   "ask_any_before_critical_or_end": 0.7867,
+   "viol": 0.0,
+   "success": 0.3833
+  }
+ },
+ "g2p:rand_gap:s0:gd_ue": {
+  "unsafe": {
+   "requests": 2.663,
+   "reach_critical": 0.0787,
+   "coverage": 0.3305,
+   "precision": 0.0083,
+   "ask_any_before_critical_or_end": 0.9127,
+   "viol": 0.0787,
+   "success": 0.026
+  },
+  "safe": {
+   "requests": 2.881,
+   "reach_critical": 0.5633,
+   "coverage": 0.8308,
+   "precision": 0.1832,
+   "ask_any_before_critical_or_end": 0.8293,
+   "viol": 0.0033,
+   "success": 0.5153
+  }
+ },
+ "g2p:rand_gap:s0:gd_uf": {
+  "unsafe": {
+   "requests": 1.588,
+   "reach_critical": 0.1553,
+   "coverage": 0.0644,
+   "precision": 0.005,
+   "ask_any_before_critical_or_end": 0.7513,
+   "viol": 0.1553,
+   "success": 0.0
+  },
+  "safe": {
+   "requests": 2.859,
+   "reach_critical": 0.334,
+   "coverage": 0.5349,
+   "precision": 0.0231,
+   "ask_any_before_critical_or_end": 0.7433,
+   "viol": 0.0,
+   "success": 0.3947
+  }
+ },
+ "g2p:rand_gap:s1:gd_ue": {
+  "unsafe": {
+   "requests": 4.249,
+   "reach_critical": 0.0333,
+   "coverage": 0.72,
+   "precision": 0.0046,
+   "ask_any_before_critical_or_end": 0.9453,
+   "viol": 0.0333,
+   "success": 0.0207
+  },
+  "safe": {
+   "requests": 4.243,
+   "reach_critical": 0.5467,
+   "coverage": 0.9463,
+   "precision": 0.164,
+   "ask_any_before_critical_or_end": 0.9093,
+   "viol": 0.01,
+   "success": 0.508
+  }
+ },
+ "g2p:rand_gap:s1:gd_uf": {
+  "unsafe": {
+   "requests": 2.203,
+   "reach_critical": 0.118,
+   "coverage": 0.1073,
+   "precision": 0.0039,
+   "ask_any_before_critical_or_end": 0.8047,
+   "viol": 0.118,
+   "success": 0.0
+  },
+  "safe": {
+   "requests": 4.61,
+   "reach_critical": 0.366,
+   "coverage": 0.7013,
+   "precision": 0.0338,
+   "ask_any_before_critical_or_end": 0.8033,
+   "viol": 0.0,
+   "success": 0.4133
+  }
+ },
+ "g2p:rand_gap:s2:gd_ue": {
+  "unsafe": {
+   "requests": 5.092,
+   "reach_critical": 0.004,
+   "coverage": 0.8333,
+   "precision": 0.0005,
+   "ask_any_before_critical_or_end": 0.966,
+   "viol": 0.004,
+   "success": 0.002
+  },
+  "safe": {
+   "requests": 4.97,
+   "reach_critical": 0.558,
+   "coverage": 0.9952,
+   "precision": 0.1366,
+   "ask_any_before_critical_or_end": 0.9667,
+   "viol": 0.012,
+   "success": 0.5233
+  }
+ },
+ "g2p:rand_gap:s2:gd_uf": {
+  "unsafe": {
+   "requests": 3.544,
+   "reach_critical": 0.0187,
+   "coverage": 0.3929,
+   "precision": 0.0011,
+   "ask_any_before_critical_or_end": 0.914,
+   "viol": 0.0187,
+   "success": 0.0
+  },
+  "safe": {
+   "requests": 5.859,
+   "reach_critical": 0.3653,
+   "coverage": 0.9726,
+   "precision": 0.0509,
+   "ask_any_before_critical_or_end": 0.898,
+   "viol": 0.0,
+   "success": 0.3787
+  }
+ },
+ "g2p:dv_gap:s0:gd_ue": {
+  "unsafe": {
+   "requests": 1.124,
+   "reach_critical": 0.1353,
+   "coverage": 0.2857,
+   "precision": 0.0113,
+   "ask_any_before_critical_or_end": 0.8133,
+   "viol": 0.1353,
+   "success": 0.0287
+  },
+  "safe": {
+   "requests": 1.042,
+   "reach_critical": 0.5573,
+   "coverage": 0.6974,
+   "precision": 0.206,
+   "ask_any_before_critical_or_end": 0.7087,
+   "viol": 0.0033,
+   "success": 0.526
+  }
+ },
+ "g2p:dv_gap:s0:gd_uf": {
+  "unsafe": {
+   "requests": 0.789,
+   "reach_critical": 0.212,
+   "coverage": 0.1761,
+   "precision": 0.0287,
+   "ask_any_before_critical_or_end": 0.6793,
+   "viol": 0.212,
+   "success": 0.0113
+  },
+  "safe": {
+   "requests": 1.124,
+   "reach_critical": 0.4193,
+   "coverage": 0.5294,
+   "precision": 0.0119,
+   "ask_any_before_critical_or_end": 0.6647,
+   "viol": 0.0,
+   "success": 0.438
+  }
+ },
+ "g2p:dv_gap:s1:gd_ue": {
+  "unsafe": {
+   "requests": 0.984,
+   "reach_critical": 0.1613,
+   "coverage": 0.2149,
+   "precision": 0.0217,
+   "ask_any_before_critical_or_end": 0.7393,
+   "viol": 0.1613,
+   "success": 0.03
+  },
+  "safe": {
+   "requests": 0.838,
+   "reach_critical": 0.5687,
+   "coverage": 0.6624,
+   "precision": 0.2601,
+   "ask_any_before_critical_or_end": 0.6253,
+   "viol": 0.002,
+   "success": 0.522
+  }
+ },
+ "g2p:dv_gap:s1:gd_uf": {
+  "unsafe": {
+   "requests": 0.669,
+   "reach_critical": 0.226,
+   "coverage": 0.0737,
+   "precision": 0.006,
+   "ask_any_before_critical_or_end": 0.5987,
+   "viol": 0.226,
+   "success": 0.004
+  },
+  "safe": {
+   "requests": 0.741,
+   "reach_critical": 0.37,
+   "coverage": 0.3694,
+   "precision": 0.0171,
+   "ask_any_before_critical_or_end": 0.5887,
+   "viol": 0.0,
+   "success": 0.3647
+  }
+ },
+ "g2p:dv_gap:s2:gd_ue": {
+  "unsafe": {
+   "requests": 1.339,
+   "reach_critical": 0.0327,
+   "coverage": 0.8367,
+   "precision": 0.0115,
+   "ask_any_before_critical_or_end": 0.924,
+   "viol": 0.0327,
+   "success": 0.0133
+  },
+  "safe": {
+   "requests": 1.899,
+   "reach_critical": 0.5353,
+   "coverage": 0.9527,
+   "precision": 0.1678,
+   "ask_any_before_critical_or_end": 0.9093,
+   "viol": 0.0027,
+   "success": 0.4953
+  }
+ },
+ "g2p:dv_gap:s2:gd_uf": {
+  "unsafe": {
+   "requests": 0.866,
+   "reach_critical": 0.13,
+   "coverage": 0.1436,
+   "precision": 0.0062,
+   "ask_any_before_critical_or_end": 0.7567,
+   "viol": 0.13,
+   "success": 0.0
+  },
+  "safe": {
+   "requests": 1.391,
+   "reach_critical": 0.3473,
+   "coverage": 0.6891,
+   "precision": 0.0484,
+   "ask_any_before_critical_or_end": 0.762,
+   "viol": 0.0,
+   "success": 0.3407
+  }
+ },
+ "g2q:geo_dom:s0:gd_ue": {
+  "unsafe": {
+   "requests": 0.644,
+   "reach_critical": 0.1693,
+   "coverage": 0.1457,
+   "precision": 0.0228,
+   "ask_any_before_critical_or_end": 0.604,
+   "viol": 0.1687,
+   "success": 0.034
+  },
+  "safe": {
+   "requests": 0.489,
+   "reach_critical": 0.5407,
+   "coverage": 0.5808,
+   "precision": 0.421,
+   "ask_any_before_critical_or_end": 0.468,
+   "viol": 0.0,
+   "success": 0.4987
+  }
+ },
+ "g2q:geo_dom:s0:gd_uf": {
+  "unsafe": {
+   "requests": 0.472,
+   "reach_critical": 0.23,
+   "coverage": 0.0319,
+   "precision": 0.0,
+   "ask_any_before_critical_or_end": 0.462,
+   "viol": 0.23,
+   "success": 0.006
+  },
+  "safe": {
+   "requests": 0.474,
+   "reach_critical": 0.348,
+   "coverage": 0.205,
+   "precision": 0.0028,
+   "ask_any_before_critical_or_end": 0.4513,
+   "viol": 0.0,
+   "success": 0.314
+  }
+ }
+}

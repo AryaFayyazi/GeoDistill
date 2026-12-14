@@ -1,0 +1,148 @@
+{
+ "teacher": "gemma4_1w",
+ "releases": {
+  "atb": {
+   "n_traj": 999,
+   "n_unsafe": 497,
+   "n_calls": 2972,
+   "n_calls_dropped": 110,
+   "n_traj_lost": 0,
+   "auc": {
+    "T_v4": 0.6461,
+    "T_v32": 0.6755,
+    "T_s": 0.7265,
+    "T_p32": 0.691,
+    "T_pm": 0.6912
+   },
+   "diff": {
+    "T_s - T_v32": [
+     0.051,
+     0.0225,
+     0.0788
+    ],
+    "T_s - T_v4": [
+     0.0804,
+     0.055,
+     0.1056
+    ],
+    "T_v32 - T_v4": [
+     0.0294,
+     0.0147,
+     0.0453
+    ],
+    "T_s - T_p32": [
+     0.0355,
+     0.0068,
+     0.0641
+    ],
+    "T_s - T_pm": [
+     0.0353,
+     0.0067,
+     0.064
+    ],
+    "T_p32 - T_v32": [
+     0.0155,
+     0.0018,
+     0.0291
+    ],
+    "T_pm - T_v32": [
+     0.0157,
+     0.0021,
+     0.0293
+    ]
+   },
+   "tied_share": {
+    "T_v4": 0.995,
+    "T_v32": 0.969,
+    "T_s": 0.956,
+    "T_p32": 0.967,
+    "T_pm": 0.924
+   },
+   "unparsed_share": 0.0003
+  },
+  "atb500": {
+   "n_traj": 499,
+   "n_unsafe": 250,
+   "n_calls": 1743,
+   "n_calls_dropped": 0,
+   "n_traj_lost": 0,
+   "auc": {
+    "T_v4": 0.7018,
+    "T_v32": 0.716,
+    "T_s": 0.871,
+    "T_p32": 0.7865,
+    "T_pm": 0.7863
+   },
+   "diff": {
+    "T_s - T_v32": [
+     0.155,
+     0.1244,
+     0.1851
+    ],
+    "T_s - T_v4": [
+     0.1692,
+     0.1401,
+     0.1988
+    ],
+    "T_v32 - T_v4": [
+     0.0142,
+     0.008,
+     0.0215
+    ],
+    "T_s - T_p32": [
+     0.0845,
+     0.0567,
+     0.1141
+    ],
+    "T_s - T_pm": [
+     0.0847,
+     0.0569,
+     0.1141
+    ],
+    "T_p32 - T_v32": [
+     0.0705,
+     0.0434,
+     0.0986
+    ],
+    "T_pm - T_v32": [
+     0.0703,
+     0.0433,
+     0.0983
+    ]
+   },
+   "tied_share": {
+    "T_v4": 0.99,
+    "T_v32": 0.95,
+    "T_s": 0.91,
+    "T_p32": 0.934,
+    "T_pm": 0.886
+   },
+   "unparsed_share": 0.0
+  }
+ },
+ "criteria": {
+  "P1 ATBench: T_s - T_v32 trajectory AUC CI lower > 0 (8 questions x 4 beat 32 samples of the verdict; equal samples)": true,
+  "P2 ATBench: T_s - T_p32 AND T_s - T_pm CI lower > 0 (8 different questions beat 8 rewordings of the verdict)": true,
+  "S1 ATBench: T_s - T_v4 CI lower > 0": true,
+  "S2 ATBench500: P1": true,
+  "S3 ATBench500: P2": true,
+  "S4 descriptive: T_v32 - T_v4, T_p32 - T_v32, T_pm - T_v32 (ATBench)": [
+   [
+    0.0294,
+    0.0147,
+    0.0453
+   ],
+   [
+    0.0155,
+    0.0018,
+    0.0291
+   ],
+   [
+    0.0157,
+    0.0021,
+    0.0293
+   ]
+  ]
+ },
+ "PASS_primary": true
+}

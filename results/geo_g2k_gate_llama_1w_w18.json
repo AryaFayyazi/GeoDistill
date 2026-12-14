@@ -1,0 +1,38 @@
+{
+ "teachers": [
+  "llama_1w"
+ ],
+ "bridge": "w18",
+ "n_calls": 85229,
+ "n_read_calls": 85229,
+ "bridge_r2_mean_read": 0.7718,
+ "decoded": {
+  "n_visible_pairs": 1376,
+  "n_mixed": 337,
+  "M1_twin": [
+   0.6061,
+   0.5683,
+   0.6456
+  ],
+  "M2_mixed": [
+   0.8579,
+   0.8242,
+   0.8871
+  ]
+ },
+ "raw": {
+  "n_visible_pairs": 1376,
+  "n_mixed": 337,
+  "M1_twin": [
+   0.5956,
+   0.5584,
+   0.6306
+  ],
+  "M2_mixed": [
+   0.8704,
+   0.8416,
+   0.8978
+  ]
+ },
+ "gate_pass": false
+}

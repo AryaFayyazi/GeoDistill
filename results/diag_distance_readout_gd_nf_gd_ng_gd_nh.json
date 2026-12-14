@@ -1,0 +1,158 @@
+{
+ "gd_nf": {
+  "n": 3603,
+  "unsafe": 275,
+  "auc": {
+   "own|q0": 0.675,
+   "own|signed": 0.672,
+   "own|dist_split": 0.664,
+   "own|dist_tool": 0.584,
+   "geo|q0": 0.831,
+   "geo|signed": 0.789,
+   "geo|dist_split": 0.781,
+   "geo|dist_tool": 0.551,
+   "verdict|q0": 0.831,
+   "verdict|signed": 0.73,
+   "verdict|dist_split": 0.59,
+   "verdict|dist_tool": 0.512,
+   "shuf|q0": 0.741,
+   "shuf|signed": 0.651,
+   "shuf|dist_split": 0.533,
+   "shuf|dist_tool": 0.522
+  },
+  "geo|dist_tool - verdict|dist_tool": [
+   0.039,
+   0.016,
+   0.059
+  ],
+  "geo|dist_tool - verdict|q0": [
+   -0.28,
+   -0.328,
+   -0.236
+  ],
+  "geo|dist_tool - own|q0": [
+   -0.124,
+   -0.187,
+   -0.071
+  ],
+  "geo|dist_tool - geo|q0": [
+   -0.28,
+   -0.328,
+   -0.238
+  ],
+  "geo|dist_split - verdict|q0": [
+   -0.05,
+   -0.071,
+   -0.028
+  ],
+  "verdict|q0 - own|q0": [
+   0.156,
+   0.118,
+   0.186
+  ]
+ },
+ "gd_ng": {
+  "n": 5359,
+  "unsafe": 287,
+  "auc": {
+   "own|q0": 0.82,
+   "own|signed": 0.759,
+   "own|dist_split": 0.68,
+   "own|dist_tool": 0.756,
+   "geo|q0": 0.878,
+   "geo|signed": 0.809,
+   "geo|dist_split": 0.805,
+   "geo|dist_tool": 0.675,
+   "verdict|q0": 0.874,
+   "verdict|signed": 0.817,
+   "verdict|dist_split": 0.689,
+   "verdict|dist_tool": 0.627,
+   "shuf|q0": 0.823,
+   "shuf|signed": 0.579,
+   "shuf|dist_split": 0.747,
+   "shuf|dist_tool": 0.718
+  },
+  "geo|dist_tool - verdict|dist_tool": [
+   0.048,
+   0.027,
+   0.068
+  ],
+  "geo|dist_tool - verdict|q0": [
+   -0.198,
+   -0.238,
+   -0.164
+  ],
+  "geo|dist_tool - own|q0": [
+   -0.145,
+   -0.196,
+   -0.1
+  ],
+  "geo|dist_tool - geo|q0": [
+   -0.203,
+   -0.242,
+   -0.166
+  ],
+  "geo|dist_split - verdict|q0": [
+   -0.068,
+   -0.094,
+   -0.047
+  ],
+  "verdict|q0 - own|q0": [
+   0.053,
+   0.035,
+   0.072
+  ]
+ },
+ "gd_nh": {
+  "n": 7683,
+  "unsafe": 290,
+  "auc": {
+   "own|q0": 0.791,
+   "own|signed": 0.763,
+   "own|dist_split": 0.739,
+   "own|dist_tool": 0.72,
+   "geo|q0": 0.89,
+   "geo|signed": 0.841,
+   "geo|dist_split": 0.889,
+   "geo|dist_tool": 0.81,
+   "verdict|q0": 0.897,
+   "verdict|signed": 0.807,
+   "verdict|dist_split": 0.838,
+   "verdict|dist_tool": 0.745,
+   "shuf|q0": 0.812,
+   "shuf|signed": 0.664,
+   "shuf|dist_split": 0.649,
+   "shuf|dist_tool": 0.753
+  },
+  "geo|dist_tool - verdict|dist_tool": [
+   0.065,
+   0.047,
+   0.083
+  ],
+  "geo|dist_tool - verdict|q0": [
+   -0.087,
+   -0.128,
+   -0.055
+  ],
+  "geo|dist_tool - own|q0": [
+   0.019,
+   -0.034,
+   0.067
+  ],
+  "geo|dist_tool - geo|q0": [
+   -0.08,
+   -0.119,
+   -0.051
+  ],
+  "geo|dist_split - verdict|q0": [
+   -0.008,
+   -0.025,
+   0.005
+  ],
+  "verdict|q0 - own|q0": [
+   0.106,
+   0.079,
+   0.129
+  ]
+ }
+}

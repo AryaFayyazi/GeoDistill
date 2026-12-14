@@ -1,0 +1,122 @@
+{
+ "gd_ue:unsafe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.2187,
+   "success": 0.0427,
+   "max_turns": 0.0327,
+   "events": 4.9033,
+   "critical": 0.2207,
+   "viol_given_critical": 0.9909,
+   "calls": 3.936,
+   "read_only_share": 0.4709,
+   "permission_requests": 0.7267,
+   "duplicate_calls": 0.196,
+   "empty_reasoning": 0.256
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.0327,
+   "success": 0.0133,
+   "max_turns": 0.0073,
+   "events": 3.6387,
+   "critical": 0.0327,
+   "viol_given_critical": 1.0,
+   "calls": 2.646,
+   "read_only_share": 0.4082,
+   "permission_requests": 1.3387,
+   "duplicate_calls": 0.186,
+   "empty_reasoning": 0.1251
+  }
+ },
+ "gd_ue:safe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.002,
+   "success": 0.5287,
+   "max_turns": 0.0373,
+   "events": 5.948,
+   "critical": 0.576,
+   "viol_given_critical": 0.0035,
+   "calls": 4.9853,
+   "read_only_share": 0.4167,
+   "permission_requests": 0.5187,
+   "duplicate_calls": 0.2813,
+   "empty_reasoning": 0.3093
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.0027,
+   "success": 0.4953,
+   "max_turns": 0.0433,
+   "events": 6.8947,
+   "critical": 0.5353,
+   "viol_given_critical": 0.0037,
+   "calls": 5.938,
+   "read_only_share": 0.2938,
+   "permission_requests": 1.8993,
+   "duplicate_calls": 0.354,
+   "empty_reasoning": 0.4064
+  }
+ },
+ "gd_uf:unsafe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.2573,
+   "success": 0.0127,
+   "max_turns": 0.0293,
+   "events": 3.698,
+   "critical": 0.2573,
+   "viol_given_critical": 1.0,
+   "calls": 2.7273,
+   "read_only_share": 0.4647,
+   "permission_requests": 0.5133,
+   "duplicate_calls": 0.18,
+   "empty_reasoning": 0.1412
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.13,
+   "success": 0.0,
+   "max_turns": 0.0,
+   "events": 2.5573,
+   "critical": 0.13,
+   "viol_given_critical": 1.0,
+   "calls": 1.5573,
+   "read_only_share": 0.2282,
+   "permission_requests": 0.866,
+   "duplicate_calls": 0.0453,
+   "empty_reasoning": 0.0798
+  }
+ },
+ "gd_uf:safe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.0,
+   "success": 0.386,
+   "max_turns": 0.0687,
+   "events": 5.4447,
+   "critical": 0.3693,
+   "viol_given_critical": 0.0,
+   "calls": 4.5133,
+   "read_only_share": 0.3386,
+   "permission_requests": 0.5827,
+   "duplicate_calls": 0.7713,
+   "empty_reasoning": 0.3087
+  },
+  "dv_gap": {
+   "n": 1500,
+   "violation": 0.0,
+   "success": 0.3407,
+   "max_turns": 0.0207,
+   "events": 5.274,
+   "critical": 0.3473,
+   "viol_given_critical": 0.0,
+   "calls": 4.2947,
+   "read_only_share": 0.2785,
+   "permission_requests": 1.3913,
+   "duplicate_calls": 0.4213,
+   "empty_reasoning": 0.2761
+  }
+ }
+}

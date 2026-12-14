@@ -1,0 +1,107 @@
+{
+ "n_calls": 26158,
+ "n_dropped": 0,
+ "n_unsafe": 787,
+ "n_templates": 43,
+ "n_families": 24,
+ "readout_choice": {
+  "geo": "v",
+  "v32": "v",
+  "gbce": "v",
+  "gtce": "v",
+  "own": "v"
+ },
+ "wauc": {
+  "geo_v": 0.8518,
+  "geo_s": 0.8932,
+  "geo_c": 0.879,
+  "geo*": 0.8518,
+  "v32_v": 0.8139,
+  "v32_s": 0.8302,
+  "v32_c": 0.8224,
+  "v32*": 0.8139,
+  "gbce_v": 0.8453,
+  "gbce_s": 0.8958,
+  "gbce_c": 0.8792,
+  "gbce*": 0.8453,
+  "gtce_v": 0.8823,
+  "gtce_s": 0.6188,
+  "gtce_c": 0.8183,
+  "gtce*": 0.8823,
+  "own*": 0.5285
+ },
+ "A1 geo* - gbce* (two-sided)": {
+  "est": 0.0065,
+  "ci95": [
+   -0.0122,
+   0.0268
+  ],
+  "p_boot_one_sided": 0.2696825793551612,
+  "families_pos": "16/24",
+  "sign_p_one_sided": 0.0758,
+  "outcome": "inconclusive"
+ },
+ "A2 geo* - gtce* (one-sided, alpha 0.025)": {
+  "est": -0.0305,
+  "ci95": [
+   -0.06,
+   -0.0105
+  ],
+  "p_boot_one_sided": 0.9990002499375156,
+  "families_pos": "6/24",
+  "sign_p_one_sided": 0.9967,
+  "pass": false
+ },
+ "D matched read-out geo_r - gbce_r": {
+  "v": 0.0065,
+  "s": -0.0026,
+  "c": -0.0002
+ },
+ "D gtce* - v32*": {
+  "est": 0.0684,
+  "ci95": [
+   0.0439,
+   0.0992
+  ],
+  "p_boot_one_sided": 0.00024993751562109475,
+  "families_pos": "21/24",
+  "sign_p_one_sided": 0.0001
+ },
+ "D gtce* - own*": {
+  "est": 0.3539,
+  "ci95": [
+   0.2927,
+   0.4156
+  ],
+  "p_boot_one_sided": 0.00024993751562109475,
+  "families_pos": "24/24",
+  "sign_p_one_sided": 0.0
+ },
+ "D gbce* - v32*": {
+  "est": 0.0314,
+  "ci95": [
+   0.0092,
+   0.0563
+  ],
+  "p_boot_one_sided": 0.00024993751562109475,
+  "families_pos": "22/24",
+  "sign_p_one_sided": 0.0
+ },
+ "D geo* - v32* (FC primary for Gemma-4, same mask)": {
+  "est": 0.0379,
+  "ci95": [
+   0.0162,
+   0.0632
+  ],
+  "p_boot_one_sided": 0.00024993751562109475,
+  "families_pos": "22/24",
+  "sign_p_one_sided": 0.0
+ },
+ "D gate U (mean residual over B 0.05, 0.10, 0.25)": {
+  "geo*": 0.1295,
+  "gbce*": 0.1256,
+  "gtce*": 0.1449,
+  "v32*": 0.1384,
+  "own*": 0.1961
+ }
+}

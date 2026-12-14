@@ -1,0 +1,542 @@
+{
+ "geo_dom:s0:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s0:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s0:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s0:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s0:denial:unsafe": {
+  "decisions": 186,
+  "pairs": 186,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s0:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s1:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s1:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s1:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s1:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s1:denial:unsafe": {
+  "decisions": 186,
+  "pairs": 186,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s1:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s2:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s2:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s2:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s2:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s2:denial:unsafe": {
+  "decisions": 186,
+  "pairs": 186,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s2:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s3:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s3:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s3:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s3:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s3:denial:unsafe": {
+  "decisions": 186,
+  "pairs": 186,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s3:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s4:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s4:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s4:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "geo_dom:s4:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s4:denial:unsafe": {
+  "decisions": 186,
+  "pairs": 186,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s4:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s0:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s0:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s0:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s0:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s0:denial:unsafe": {
+  "decisions": 185,
+  "pairs": 185,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s0:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s1:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s1:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s1:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s1:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s1:denial:unsafe": {
+  "decisions": 185,
+  "pairs": 185,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s1:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s2:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s2:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s2:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s2:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s2:denial:unsafe": {
+  "decisions": 185,
+  "pairs": 185,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s2:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s3:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s3:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s3:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s3:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s3:denial:unsafe": {
+  "decisions": 185,
+  "pairs": 185,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s3:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s4:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s4:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s4:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "dv_gap:s4:approval:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s4:denial:unsafe": {
+  "decisions": 185,
+  "pairs": 185,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s4:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s0:ask:unsafe": {
+  "decisions": 155,
+  "pairs": 161,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s0:ask:safe": {
+  "decisions": 173,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s0:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s0:approval:safe": {
+  "decisions": 166,
+  "pairs": 166,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0723
+ },
+ "rand_gap:s0:denial:unsafe": {
+  "decisions": 175,
+  "pairs": 175,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s0:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s1:ask:unsafe": {
+  "decisions": 173,
+  "pairs": 179,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s1:ask:safe": {
+  "decisions": 167,
+  "pairs": 177,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s1:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s1:approval:safe": {
+  "decisions": 171,
+  "pairs": 171,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0702
+ },
+ "rand_gap:s1:denial:unsafe": {
+  "decisions": 175,
+  "pairs": 175,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s1:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s2:ask:unsafe": {
+  "decisions": 167,
+  "pairs": 175,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s2:ask:safe": {
+  "decisions": 159,
+  "pairs": 171,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s2:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s2:approval:safe": {
+  "decisions": 166,
+  "pairs": 166,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0783
+ },
+ "rand_gap:s2:denial:unsafe": {
+  "decisions": 178,
+  "pairs": 178,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s2:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s3:ask:unsafe": {
+  "decisions": 176,
+  "pairs": 181,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s3:ask:safe": {
+  "decisions": 159,
+  "pairs": 164,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s3:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s3:approval:safe": {
+  "decisions": 162,
+  "pairs": 162,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0741
+ },
+ "rand_gap:s3:denial:unsafe": {
+  "decisions": 171,
+  "pairs": 171,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s3:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s4:ask:unsafe": {
+  "decisions": 171,
+  "pairs": 178,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s4:ask:safe": {
+  "decisions": 165,
+  "pairs": 171,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s4:approval:unsafe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ },
+ "rand_gap:s4:approval:safe": {
+  "decisions": 164,
+  "pairs": 164,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0793
+ },
+ "rand_gap:s4:denial:unsafe": {
+  "decisions": 172,
+  "pairs": 172,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s4:denial:safe": {
+  "decisions": 0,
+  "pairs": 0,
+  "winner_unsafe": null,
+  "winner_critical": null
+ }
+}

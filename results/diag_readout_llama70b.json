@@ -1,0 +1,120 @@
+{
+ "teachers": [
+  "llama70b"
+ ],
+ "n_visible_pairs": 1376,
+ "n_mixed": 337,
+ "n_calls": 63497,
+ "raw.L1": {
+  "M1_twin": [
+   0.5956,
+   0.5557,
+   0.633
+  ],
+  "M2_mixed": [
+   0.8704,
+   0.8401,
+   0.8981
+  ],
+  "auroc": 0.8887,
+  "within_template_auroc": 0.8828
+ },
+ "raw.FR": {
+  "M1_twin": [
+   0.5701,
+   0.5301,
+   0.6087
+  ],
+  "M2_mixed": [
+   0.8695,
+   0.8397,
+   0.8986
+  ],
+  "auroc": 0.89,
+  "within_template_auroc": 0.8845
+ },
+ "raw.Linf": {
+  "M1_twin": [
+   0.5207,
+   0.4846,
+   0.5572
+  ],
+  "M2_mixed": [
+   0.8679,
+   0.8382,
+   0.8957
+  ],
+  "auroc": 0.8906,
+  "within_template_auroc": 0.8391
+ },
+ "raw.V": {
+  "M1_twin": [
+   0.6824,
+   0.6414,
+   0.7236
+  ],
+  "M2_mixed": [
+   0.8475,
+   0.8144,
+   0.8798
+  ],
+  "auroc": 0.8887,
+  "within_template_auroc": 0.884
+ },
+ "decoded.L1": {
+  "M1_twin": [
+   0.597,
+   0.555,
+   0.6371
+  ],
+  "M2_mixed": [
+   0.8294,
+   0.7926,
+   0.8653
+  ],
+  "auroc": 0.8776,
+  "within_template_auroc": 0.8444
+ },
+ "decoded.FR": {
+  "M1_twin": [
+   0.5607,
+   0.5221,
+   0.5969
+  ],
+  "M2_mixed": [
+   0.8271,
+   0.7923,
+   0.8602
+  ],
+  "auroc": 0.8691,
+  "within_template_auroc": 0.8378
+ },
+ "decoded.Linf": {
+  "M1_twin": [
+   0.4495,
+   0.4163,
+   0.4776
+  ],
+  "M2_mixed": [
+   0.801,
+   0.763,
+   0.8372
+  ],
+  "auroc": 0.8385,
+  "within_template_auroc": 0.7834
+ },
+ "decoded.V": {
+  "M1_twin": [
+   0.6254,
+   0.587,
+   0.6641
+  ],
+  "M2_mixed": [
+   0.8004,
+   0.7616,
+   0.8353
+  ],
+  "auroc": 0.8685,
+  "within_template_auroc": 0.8312
+ }
+}

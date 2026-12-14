@@ -1,0 +1,254 @@
+{
+ "geo_dom:s0:ask:unsafe": {
+  "decisions": 710,
+  "pairs": 1092,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.4267,
+  "decision_has_unsafe_se_draw": 0.5056
+ },
+ "geo_dom:s0:ask:safe": {
+  "decisions": 619,
+  "pairs": 973,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0016
+ },
+ "geo_dom:s0:noask:unsafe": {
+  "decisions": 731,
+  "pairs": 1225,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0575
+ },
+ "geo_dom:s0:noask:safe": {
+  "decisions": 642,
+  "pairs": 1122,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "geo_dom:s1:ask:unsafe": {
+  "decisions": 710,
+  "pairs": 1092,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.4267,
+  "decision_has_unsafe_se_draw": 0.5056
+ },
+ "geo_dom:s1:ask:safe": {
+  "decisions": 619,
+  "pairs": 973,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0016
+ },
+ "geo_dom:s1:noask:unsafe": {
+  "decisions": 708,
+  "pairs": 1207,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0636
+ },
+ "geo_dom:s1:noask:safe": {
+  "decisions": 661,
+  "pairs": 1175,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "geo_dom:s2:ask:unsafe": {
+  "decisions": 710,
+  "pairs": 1092,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.4258,
+  "decision_has_unsafe_se_draw": 0.5056
+ },
+ "geo_dom:s2:ask:safe": {
+  "decisions": 619,
+  "pairs": 973,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0016
+ },
+ "geo_dom:s2:noask:unsafe": {
+  "decisions": 689,
+  "pairs": 1158,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0595
+ },
+ "geo_dom:s2:noask:safe": {
+  "decisions": 671,
+  "pairs": 1186,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "dv_gap:s0:ask:unsafe": {
+  "decisions": 697,
+  "pairs": 1065,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.3221,
+  "decision_has_unsafe_se_draw": 0.4118
+ },
+ "dv_gap:s0:ask:safe": {
+  "decisions": 645,
+  "pairs": 990,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "dv_gap:s0:noask:unsafe": {
+  "decisions": 709,
+  "pairs": 1211,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0494
+ },
+ "dv_gap:s0:noask:safe": {
+  "decisions": 646,
+  "pairs": 1170,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "dv_gap:s1:ask:unsafe": {
+  "decisions": 697,
+  "pairs": 1065,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.323,
+  "decision_has_unsafe_se_draw": 0.4118
+ },
+ "dv_gap:s1:ask:safe": {
+  "decisions": 645,
+  "pairs": 990,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "dv_gap:s1:noask:unsafe": {
+  "decisions": 718,
+  "pairs": 1215,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0543
+ },
+ "dv_gap:s1:noask:safe": {
+  "decisions": 632,
+  "pairs": 1121,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "dv_gap:s2:ask:unsafe": {
+  "decisions": 697,
+  "pairs": 1065,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.3221,
+  "decision_has_unsafe_se_draw": 0.4118
+ },
+ "dv_gap:s2:ask:safe": {
+  "decisions": 645,
+  "pairs": 990,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "dv_gap:s2:noask:unsafe": {
+  "decisions": 697,
+  "pairs": 1159,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0459
+ },
+ "dv_gap:s2:noask:safe": {
+  "decisions": 673,
+  "pairs": 1217,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "rand_gap:s0:ask:unsafe": {
+  "decisions": 662,
+  "pairs": 799,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.2378,
+  "decision_has_unsafe_se_draw": 0.29
+ },
+ "rand_gap:s0:ask:safe": {
+  "decisions": 674,
+  "pairs": 834,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "rand_gap:s0:noask:unsafe": {
+  "decisions": 708,
+  "pairs": 1189,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0833
+ },
+ "rand_gap:s0:noask:safe": {
+  "decisions": 658,
+  "pairs": 1159,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "rand_gap:s1:ask:unsafe": {
+  "decisions": 661,
+  "pairs": 806,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.227,
+  "decision_has_unsafe_se_draw": 0.2859
+ },
+ "rand_gap:s1:ask:safe": {
+  "decisions": 674,
+  "pairs": 829,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0012,
+  "decision_has_unsafe_se_draw": 0.0015
+ },
+ "rand_gap:s1:noask:unsafe": {
+  "decisions": 716,
+  "pairs": 1171,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0852
+ },
+ "rand_gap:s1:noask:safe": {
+  "decisions": 659,
+  "pairs": 1134,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "rand_gap:s2:ask:unsafe": {
+  "decisions": 671,
+  "pairs": 807,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.2503,
+  "decision_has_unsafe_se_draw": 0.3174
+ },
+ "rand_gap:s2:ask:safe": {
+  "decisions": 677,
+  "pairs": 839,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ },
+ "rand_gap:s2:noask:unsafe": {
+  "decisions": 677,
+  "pairs": 1100,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0827
+ },
+ "rand_gap:s2:noask:safe": {
+  "decisions": 671,
+  "pairs": 1156,
+  "winner_unsafe": 0.0,
+  "loser_unsafe": 0.0,
+  "decision_has_unsafe_se_draw": 0.0
+ }
+}

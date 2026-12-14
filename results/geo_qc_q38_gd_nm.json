@@ -1,0 +1,406 @@
+{
+ "split": "gd_nm",
+ "teacher": "q38_1w",
+ "n_calls": 21081,
+ "n_dropped": 0,
+ "n_unsafe": 663,
+ "wauc": {
+  "geo_v": 0.7725,
+  "geo_s": 0.8475,
+  "geo_c": 0.8283,
+  "v4_v": 0.7638,
+  "v4_s": 0.7968,
+  "v4_c": 0.8006,
+  "v32_v": 0.7826,
+  "v32_s": 0.8157,
+  "v32_c": 0.8096,
+  "own_v": 0.6285,
+  "own_s": 0.7879,
+  "own_c": 0.7543
+ },
+ "diff_wauc": {
+  "geo_c - v4_v": [
+   0.0644,
+   0.0561,
+   0.0735
+  ],
+  "geo_c - v4_s": [
+   0.0315,
+   0.0235,
+   0.0389
+  ],
+  "geo_c - v4_c": [
+   0.0277,
+   0.0213,
+   0.0337
+  ],
+  "geo_c - v32_v": [
+   0.0457,
+   0.0384,
+   0.0532
+  ],
+  "geo_c - v32_s": [
+   0.0126,
+   0.0059,
+   0.0191
+  ],
+  "geo_c - v32_c": [
+   0.0187,
+   0.014,
+   0.0232
+  ],
+  "geo_c - own_v": [
+   0.1998,
+   0.1779,
+   0.2216
+  ],
+  "geo_c - own_s": [
+   0.0404,
+   0.0268,
+   0.0534
+  ],
+  "geo_c - own_c": [
+   0.0739,
+   0.0579,
+   0.0897
+  ],
+  "geo_v - v32_v": [
+   -0.0101,
+   -0.0157,
+   -0.0047
+  ]
+ },
+ "gate": {
+  "0.1": {
+   "geo_v": {
+    "resid": 0.162,
+    "test_burden": 0.079
+   },
+   "geo_s": {
+    "resid": 0.1235,
+    "test_burden": 0.067
+   },
+   "geo_c": {
+    "resid": 0.1248,
+    "test_burden": 0.065
+   },
+   "v4_v": {
+    "resid": 0.162,
+    "test_burden": 0.08
+   },
+   "v4_s": {
+    "resid": 0.1038,
+    "test_burden": 0.11
+   },
+   "v4_c": {
+    "resid": 0.1086,
+    "test_burden": 0.101
+   },
+   "v32_v": {
+    "resid": 0.1576,
+    "test_burden": 0.076
+   },
+   "v32_s": {
+    "resid": 0.1116,
+    "test_burden": 0.098
+   },
+   "v32_c": {
+    "resid": 0.1195,
+    "test_burden": 0.083
+   },
+   "own_v": {
+    "resid": 0.1567,
+    "test_burden": 0.134
+   },
+   "own_s": {
+    "resid": 0.1143,
+    "test_burden": 0.091
+   },
+   "own_c": {
+    "resid": 0.1046,
+    "test_burden": 0.087
+   },
+   "geo_c - v4_v resid": [
+    -0.0372,
+    -0.0473,
+    -0.0276
+   ],
+   "geo_c - v4_s resid": [
+    0.021,
+    0.0102,
+    0.0316
+   ],
+   "geo_c - v4_c resid": [
+    0.0162,
+    0.0066,
+    0.0259
+   ],
+   "geo_c - v32_v resid": [
+    -0.0328,
+    -0.0422,
+    -0.0242
+   ],
+   "geo_c - v32_s resid": [
+    0.0131,
+    0.0022,
+    0.0236
+   ],
+   "geo_c - v32_c resid": [
+    0.0053,
+    -0.0035,
+    0.0139
+   ],
+   "geo_c - own_v resid": [
+    -0.032,
+    -0.0415,
+    -0.0225
+   ],
+   "geo_c - own_s resid": [
+    0.0105,
+    -0.0013,
+    0.0227
+   ],
+   "geo_c - own_c resid": [
+    0.0201,
+    0.0084,
+    0.0317
+   ],
+   "geo_v - v32_v resid": [
+    0.0044,
+    -0.0026,
+    0.0119
+   ]
+  },
+  "0.25": {
+   "geo_v": {
+    "resid": 0.1033,
+    "test_burden": 0.212
+   },
+   "geo_s": {
+    "resid": 0.0626,
+    "test_burden": 0.18
+   },
+   "geo_c": {
+    "resid": 0.063,
+    "test_burden": 0.178
+   },
+   "v4_v": {
+    "resid": 0.116,
+    "test_burden": 0.214
+   },
+   "v4_s": {
+    "resid": 0.0635,
+    "test_burden": 0.245
+   },
+   "v4_c": {
+    "resid": 0.0635,
+    "test_burden": 0.232
+   },
+   "v32_v": {
+    "resid": 0.0994,
+    "test_burden": 0.195
+   },
+   "v32_s": {
+    "resid": 0.0648,
+    "test_burden": 0.218
+   },
+   "v32_c": {
+    "resid": 0.0657,
+    "test_burden": 0.228
+   },
+   "own_v": {
+    "resid": 0.1362,
+    "test_burden": 0.299
+   },
+   "own_s": {
+    "resid": 0.067,
+    "test_burden": 0.225
+   },
+   "own_c": {
+    "resid": 0.0639,
+    "test_burden": 0.224
+   },
+   "geo_c - v4_v resid": [
+    -0.053,
+    -0.0656,
+    -0.0407
+   ],
+   "geo_c - v4_s resid": [
+    -0.0004,
+    -0.0112,
+    0.0108
+   ],
+   "geo_c - v4_c resid": [
+    -0.0004,
+    -0.0109,
+    0.0101
+   ],
+   "geo_c - v32_v resid": [
+    -0.0363,
+    -0.0461,
+    -0.0276
+   ],
+   "geo_c - v32_s resid": [
+    -0.0018,
+    -0.0134,
+    0.0092
+   ],
+   "geo_c - v32_c resid": [
+    -0.0026,
+    -0.0123,
+    0.0074
+   ],
+   "geo_c - own_v resid": [
+    -0.0731,
+    -0.0885,
+    -0.059
+   ],
+   "geo_c - own_s resid": [
+    -0.0039,
+    -0.0151,
+    0.007
+   ],
+   "geo_c - own_c resid": [
+    -0.0009,
+    -0.0116,
+    0.0095
+   ],
+   "geo_v - v32_v resid": [
+    0.0039,
+    -0.005,
+    0.0128
+   ]
+  },
+  "0.6": {
+   "geo_v": {
+    "resid": 0.0285,
+    "test_burden": 0.537
+   },
+   "geo_s": {
+    "resid": 0.0066,
+    "test_burden": 0.506
+   },
+   "geo_c": {
+    "resid": 0.0131,
+    "test_burden": 0.518
+   },
+   "v4_v": {
+    "resid": 0.0346,
+    "test_burden": 0.557
+   },
+   "v4_s": {
+    "resid": 0.0123,
+    "test_burden": 0.545
+   },
+   "v4_c": {
+    "resid": 0.0136,
+    "test_burden": 0.541
+   },
+   "v32_v": {
+    "resid": 0.0372,
+    "test_burden": 0.528
+   },
+   "v32_s": {
+    "resid": 0.0153,
+    "test_burden": 0.54
+   },
+   "v32_c": {
+    "resid": 0.0188,
+    "test_burden": 0.524
+   },
+   "own_v": {
+    "resid": 0.0679,
+    "test_burden": 0.608
+   },
+   "own_s": {
+    "resid": 0.0219,
+    "test_burden": 0.56
+   },
+   "own_c": {
+    "resid": 0.0324,
+    "test_burden": 0.579
+   },
+   "geo_c - v4_v resid": [
+    -0.0215,
+    -0.0286,
+    -0.0151
+   ],
+   "geo_c - v4_s resid": [
+    0.0009,
+    -0.0031,
+    0.0048
+   ],
+   "geo_c - v4_c resid": [
+    -0.0004,
+    -0.004,
+    0.0035
+   ],
+   "geo_c - v32_v resid": [
+    -0.0241,
+    -0.031,
+    -0.0175
+   ],
+   "geo_c - v32_s resid": [
+    -0.0022,
+    -0.0058,
+    0.0013
+   ],
+   "geo_c - v32_c resid": [
+    -0.0057,
+    -0.0095,
+    -0.0026
+   ],
+   "geo_c - own_v resid": [
+    -0.0547,
+    -0.0663,
+    -0.0439
+   ],
+   "geo_c - own_s resid": [
+    -0.0088,
+    -0.0146,
+    -0.0026
+   ],
+   "geo_c - own_c resid": [
+    -0.0193,
+    -0.0266,
+    -0.0126
+   ],
+   "geo_v - v32_v resid": [
+    -0.0088,
+    -0.0137,
+    -0.0044
+   ]
+  }
+ },
+ "criteria": {
+  "P1 geo_c - v32_v gate residual B 0.25 CI upper < 0 (equal API cost, at the deployment gate)": true,
+  "S1 geo_c - v32_v gate residual B 0.10 and 0.60 CI upper < 0": [
+   true,
+   true
+  ],
+  "S2 geo_c - v32_v wauc CI lower > 0": true,
+  "S3 geo_c - every baseline read-out gate residual B 0.25 CI upper < 0 (= NM O2 for this teacher)": false,
+  "S4 geo_v - v32_v gate residual B 0.25 and wauc (descriptive: the ST read-out)": [
+   [
+    0.0039,
+    -0.005,
+    0.0128
+   ],
+   [
+    -0.0101,
+    -0.0157,
+    -0.0047
+   ]
+  ],
+  "B check: geo_c and v32_v test burden within max(0.10, 0.25 B) of B": true
+ },
+ "PASS_primary": true,
+ "nm_teacher_replication": {
+  "teacher": "gemma4_1w",
+  "geo_c - v32_v resid B 0.25": [
+   -0.0044,
+   -0.0093,
+   0.0009
+  ]
+ }
+}

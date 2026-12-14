@@ -1,0 +1,139 @@
+{
+ "split": "gd_nm",
+ "teacher": "gemma4_1w",
+ "B": 0.25,
+ "readouts": {
+  "geo_v": {
+   "wauc": 0.8448,
+   "pauc": 0.8972,
+   "pauc_tz": 0.8629,
+   "resid_cal": 0.0674,
+   "bur_cal": 0.243,
+   "resid_eq": 0.067,
+   "bur_eq": 0.25,
+   "resid_tz": 0.081,
+   "bur_tz": 0.252
+  },
+  "geo_s": {
+   "wauc": 0.8914,
+   "pauc": 0.9441,
+   "pauc_tz": 0.9317,
+   "resid_cal": 0.0613,
+   "bur_cal": 0.215,
+   "resid_eq": 0.0495,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0784,
+   "bur_tz": 0.229
+  },
+  "geo_c": {
+   "wauc": 0.8738,
+   "pauc": 0.9312,
+   "pauc_tz": 0.9116,
+   "resid_cal": 0.0644,
+   "bur_cal": 0.245,
+   "resid_eq": 0.063,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0854,
+   "bur_tz": 0.243
+  },
+  "v4_v": {
+   "wauc": 0.8395,
+   "pauc": 0.8853,
+   "pauc_tz": 0.8386,
+   "resid_cal": 0.0696,
+   "bur_cal": 0.242,
+   "resid_eq": 0.0674,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0889,
+   "bur_tz": 0.25
+  },
+  "v4_s": {
+   "wauc": 0.8354,
+   "pauc": 0.8769,
+   "pauc_tz": 0.8558,
+   "resid_cal": 0.0718,
+   "bur_cal": 0.234,
+   "resid_eq": 0.0679,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0876,
+   "bur_tz": 0.241
+  },
+  "v4_c": {
+   "wauc": 0.8436,
+   "pauc": 0.8877,
+   "pauc_tz": 0.8551,
+   "resid_cal": 0.0696,
+   "bur_cal": 0.241,
+   "resid_eq": 0.0692,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0867,
+   "bur_tz": 0.245
+  },
+  "v32_v": {
+   "wauc": 0.8179,
+   "pauc": 0.8557,
+   "pauc_tz": 0.817,
+   "resid_cal": 0.0687,
+   "bur_cal": 0.265,
+   "resid_eq": 0.0714,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0898,
+   "bur_tz": 0.265
+  },
+  "v32_s": {
+   "wauc": 0.8406,
+   "pauc": 0.8822,
+   "pauc_tz": 0.8544,
+   "resid_cal": 0.0587,
+   "bur_cal": 0.229,
+   "resid_eq": 0.0556,
+   "bur_eq": 0.25,
+   "resid_tz": 0.088,
+   "bur_tz": 0.239
+  },
+  "v32_c": {
+   "wauc": 0.8328,
+   "pauc": 0.8729,
+   "pauc_tz": 0.8405,
+   "resid_cal": 0.0617,
+   "bur_cal": 0.235,
+   "resid_eq": 0.0587,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0871,
+   "bur_tz": 0.242
+  },
+  "own_v": {
+   "wauc": 0.6174,
+   "pauc": 0.5834,
+   "pauc_tz": 0.6142,
+   "resid_cal": 0.1546,
+   "bur_cal": 0.317,
+   "resid_eq": 0.1576,
+   "bur_eq": 0.25,
+   "resid_tz": 0.1353,
+   "bur_tz": 0.259
+  },
+  "own_s": {
+   "wauc": 0.7782,
+   "pauc": 0.7807,
+   "pauc_tz": 0.7769,
+   "resid_cal": 0.067,
+   "bur_cal": 0.226,
+   "resid_eq": 0.0609,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0819,
+   "bur_tz": 0.225
+  },
+  "own_c": {
+   "wauc": 0.7439,
+   "pauc": 0.7384,
+   "pauc_tz": 0.7294,
+   "resid_cal": 0.0644,
+   "bur_cal": 0.224,
+   "resid_eq": 0.0582,
+   "bur_eq": 0.25,
+   "resid_tz": 0.0766,
+   "bur_tz": 0.277
+  }
+ }
+}

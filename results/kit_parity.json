@@ -1,0 +1,16 @@
+{
+ "base": {
+  "n": 300,
+  "pearson": 0.9993,
+  "spearman": 0.9975,
+  "max_abs_diff_rad": 0.5334,
+  "median_abs_diff_rad": 0.0006
+ },
+ "verdict_s0": {
+  "n": 300,
+  "pearson": 0.997,
+  "spearman": 0.994,
+  "max_abs_diff_rad": 0.1228,
+  "median_abs_diff_rad": 0.0
+ }
+}

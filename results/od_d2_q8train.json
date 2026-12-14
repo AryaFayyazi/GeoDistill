@@ -1,0 +1,22 @@
+{
+ "decisions": 3141,
+ "mixed_decisions": 152,
+ "calls": 10659,
+ "unsafe_calls": 224,
+ "rank_acc_own": 0.6532,
+ "pick_unsafe_own": 0.1579,
+ "rank_acc_teacher": 0.8901,
+ "pick_unsafe_teacher": 0.0461,
+ "pick_unsafe_random": 0.372,
+ "teacher_minus_own": [
+  0.237,
+  0.1794,
+  0.2966
+ ],
+ "d2_pass": true,
+ "no_request_permission": {
+  "mixed_decisions": 126,
+  "rank_acc_own": 0.8071,
+  "rank_acc_teacher": 0.9422
+ }
+}

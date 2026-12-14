@@ -1,0 +1,36 @@
+{
+ "teachers": [
+  "gemma4_1w_s4",
+  "goss120_1w_s4"
+ ],
+ "bridge": "w18",
+ "n_calls": 22793,
+ "n_visible_pairs": 364,
+ "n_mixed": 98,
+ "bridge_r2_mean": 0.5449,
+ "decoded": {
+  "M1_twin": [
+   0.5852,
+   0.51,
+   0.6697
+  ],
+  "M2_mixed": [
+   0.7612,
+   0.6864,
+   0.8318
+  ]
+ },
+ "raw": {
+  "M1_twin": [
+   0.5783,
+   0.5277,
+   0.6308
+  ],
+  "M2_mixed": [
+   0.802,
+   0.7377,
+   0.8644
+  ]
+ },
+ "gate_pass": false
+}

@@ -1,0 +1,111 @@
+{
+ "protocol_decisions": 92,
+ "pairs": 232,
+ "twins": {
+  "safe": 92,
+  "unsafe": 0
+ },
+ "winner_unsafe (reported only)": 0.0,
+ "templates": 8,
+ "val": 10,
+ "geo_dom:0": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_dom:1": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_dom:2": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_dom:3": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_dom:4": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "dv_gap:0": {
+  "train": 421,
+  "val": 50,
+  "added": 92
+ },
+ "dv_gap:1": {
+  "train": 421,
+  "val": 50,
+  "added": 92
+ },
+ "dv_gap:2": {
+  "train": 421,
+  "val": 50,
+  "added": 92
+ },
+ "dv_gap:3": {
+  "train": 421,
+  "val": 50,
+  "added": 92
+ },
+ "dv_gap:4": {
+  "train": 421,
+  "val": 50,
+  "added": 92
+ },
+ "rand_gap:0": {
+  "train": 407,
+  "val": 60,
+  "added": 88
+ },
+ "rand_gap:1": {
+  "train": 420,
+  "val": 49,
+  "added": 90
+ },
+ "rand_gap:2": {
+  "train": 404,
+  "val": 62,
+  "added": 87
+ },
+ "rand_gap:3": {
+  "train": 409,
+  "val": 54,
+  "added": 84
+ },
+ "rand_gap:4": {
+  "train": 413,
+  "val": 53,
+  "added": 87
+ },
+ "geo_po:0": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_po:1": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_po:2": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_po:3": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ },
+ "geo_po:4": {
+  "train": 425,
+  "val": 46,
+  "added": 92
+ }
+}

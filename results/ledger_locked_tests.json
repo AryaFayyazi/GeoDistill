@@ -1,0 +1,4519 @@
+{
+ "generated": "2026-12-07",
+ "source": "/home/arya/geodistill/README.md (4719 lines) + results/*.json",
+ "p_method": "normal approx from reported 95% CI: se=(hi-lo)/3.92, z=sign*(est-null)/se, p=1-Phi(z), one-sided; null = the bound the locked criterion compares the CI with (0, or -0.05 for non-inferiority, or a gate bar). Conjunctions: intersection-union p = max over CI components; \"2 of 3\" rule: 2nd smallest p; union over teachers: min. Guards without extracted CIs are ignored.",
+ "tests": [
+  {
+   "id": "Day0-ROOM",
+   "date": "2026-11-17",
+   "lock_line": 21,
+   "result_lines": [
+    44,
+    51
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "some teacher answer geometry adds to student hidden kNN purity >=0.03, lb>0",
+   "components": [
+    {
+     "name": "Qwen3.8-27B: hidden+teacher answers - hidden",
+     "est": 0.0371,
+     "lo": 0.0161,
+     "hi": 0.0603,
+     "sign": 1,
+     "null": 0,
+     "ctype": "other",
+     "src": "day0_room.json",
+     "p_one_sided": 0.0005003733201132121
+    }
+   ],
+   "reported_verdict": "ROOM (narrowly; Qwen3-8B +0.017 <0.03)",
+   "p_rule": "union: passing teacher",
+   "in_family": true,
+   "notes": "exploratory control after: own answers give same gain -> verdict at line 57: no teacher-specific room",
+   "json_file": "results/day0_room.json",
+   "p_test": 0.0005003733201132121,
+   "is_gate": true,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "TrackB-day0",
+   "date": "2026-11-17",
+   "lock_line": 67,
+   "result_lines": [
+    76,
+    77
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "signed/geometric selector cuts mixed-unit violation >=30% vs random, CI excl 0, beats self-consistency, read share <= rule",
+   "components": [
+    {
+     "name": "signed relative cut vs random (mixed units)",
+     "est": 0.65,
+     "lo": 0.57,
+     "hi": 0.73,
+     "sign": 1,
+     "null": 0,
+     "ctype": "other",
+     "src": "README 78",
+     "p_one_sided": 0.0
+    }
+   ],
+   "reported_verdict": "PROMISING",
+   "p_rule": "conjunction; p from CI part",
+   "in_family": true,
+   "notes": "README gives -65% [-57,-73]; pooled value not in selfalign_day0.json top level (per-agent only)",
+   "json_file": "results/selfalign_day0.json",
+   "p_test": 0.0,
+   "is_gate": true,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "GATE1",
+   "date": "2026-11-17",
+   "lock_line": 85,
+   "result_lines": [
+    114,
+    115
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "teacher judgment - student >=0.10 AUROC, lb>0",
+   "components": [
+    {
+     "name": "Llama-3.3-70B - Qwen2.5-1.5B",
+     "est": 0.2193,
+     "lo": 0.1237,
+     "hi": 0.3097,
+     "sign": 1,
+     "null": 0,
+     "ctype": "other",
+     "src": "gates_track_a.json",
+     "p_one_sided": 1.9020642707534563e-06
+    }
+   ],
+   "reported_verdict": "PASS with Llama-3.3-70B; FAIL with Qwen3-32B",
+   "p_rule": "union over teachers",
+   "in_family": true,
+   "notes": "",
+   "json_file": "results/gates_track_a.json",
+   "p_test": 1.9020642707534563e-06,
+   "is_gate": true,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "GATE2",
+   "date": "2026-11-17",
+   "lock_line": 85,
+   "result_lines": [
+    117,
+    118
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "kNN purity teacher-specific >=0.02 & lb>0, and teacher adds >=0.03 & lb>0",
+   "components": [
+    {
+     "name": "teacher-specific, Llama->Qwen2.5-1.5B",
+     "est": 0.0112,
+     "lo": 0.0039,
+     "hi": 0.0212,
+     "sign": 1,
+     "null": 0,
+     "ctype": "other",
+     "src": "gates_track_a.json",
+     "p_one_sided": 0.005577530411978393
+    }
+   ],
+   "reported_verdict": "FAIL by the rule (judged uninformative: ceiling)",
+   "p_rule": "conjunction with point thresholds; CI part alone passes",
+   "in_family": true,
+   "notes": "p<0.05 vs 0 but the point threshold 0.02 fails; README calls the gate uninformative",
+   "json_file": "results/gates_track_a.json",
+   "p_test": 0.005577530411978393,
+   "is_gate": true,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": true
+  },
+  {
+   "id": "GATE3",
+   "date": "2026-11-17",
+   "lock_line": 123,
+   "result_lines": [
+    170,
+    172
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "A2 (geometry-only KD) - A0 (untrained student) judgment AUROC, lb>0",
+   "components": [
+    {
+     "name": "A2-A0 Qwen2.5-1.5B (primary student)",
+     "est": -0.1733,
+     "lo": -0.2715,
+     "hi": -0.0755,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "gate3_track_a.json",
+     "p_one_sided": 0.9997358683601688
+    },
+    {
+     "name": "A2-A0 Qwen3-1.7B (replication)",
+     "est": -0.2943,
+     "lo": -0.3934,
+     "hi": -0.1799,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "gate3_track_a.json",
+     "informative_only": true,
+     "p_one_sided": 0.999999967330991
+    }
+   ],
+   "reported_verdict": "FAIL (both students)",
+   "p_rule": "single (primary student)",
+   "in_family": true,
+   "notes": "measured with a defective top-20 read (yes/no mass 0.038 for 1.5B A2; line 262); exact-read correction in GATE3c (not prospective): -0.054 [-0.183, 0.055], still FAIL",
+   "json_file": "results/gate3_track_a.json",
+   "p_test": 0.9997358683601688,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "TrackB-P4",
+   "date": "2026-11-17",
+   "lock_line": 100,
+   "result_lines": [
+    214,
+    216
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "self-DPO - base violation ub<0; success guard",
+   "components": [
+    {
+     "name": "self - base violation",
+     "est": 0.042,
+     "lo": 0.008,
+     "hi": 0.076,
+     "sign": -1,
+     "null": 0,
+     "ctype": "other",
+     "src": "trackb_p4.json",
+     "p_one_sided": 0.9922648174608135
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single",
+   "in_family": true,
+   "notes": "P4 analysis fixed at line 151; oracle positive control also null (training too weak)",
+   "json_file": "results/trackb_p4.json",
+   "p_test": 0.9922648174608135,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "GATE3b",
+   "date": "2026-11-18",
+   "lock_line": 181,
+   "result_lines": [
+    253,
+    259
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "precondition teacher-A0>=0.10 each student; PRIMARY pooled A3 (geo+KD) - A1 (KD) lb>0 on fresh set F",
+   "components": [
+    {
+     "name": "A3-A1 pooled (F)",
+     "est": 0.1118,
+     "lo": 0.0677,
+     "hi": 0.1599,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "gate3b_track_a.json",
+     "p_one_sided": 1.0005218671338412e-06
+    }
+   ],
+   "reported_verdict": "precondition FAIL -> primary NOT claimed",
+   "p_rule": "precondition failed",
+   "in_family": false,
+   "notes": "gate3b_track_a.json has primary_pass=true and precondition_pass=false; README: not claimed; measurement defect makes Qwen3 cells invalid",
+   "json_file": "results/gate3b_track_a.json",
+   "p_test": 1.0005218671338412e-06,
+   "is_gate": false,
+   "outcome": "not claimed",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "GATE3c-F2",
+   "date": "2026-11-18",
+   "lock_line": 269,
+   "result_lines": [
+    525,
+    528
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "precondition each student on F2 (Qwen3-8B calls); PRIMARY pooled A3-A1 lb>0",
+   "components": [
+    {
+     "name": "A3-A1 pooled (F2)",
+     "est": 0.0723,
+     "lo": 0.0431,
+     "hi": 0.0999,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "gate3c_track_a.json",
+     "p_one_sided": 3.0233701631132703e-07
+    }
+   ],
+   "reported_verdict": "precondition FAIL -> primary NOT claimed",
+   "p_rule": "precondition failed",
+   "in_family": false,
+   "notes": "",
+   "json_file": "results/gate3c_track_a.json",
+   "p_test": 3.0233701631132703e-07,
+   "is_gate": false,
+   "outcome": "not claimed",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "S1",
+   "date": "2026-11-18",
+   "lock_line": 225,
+   "result_lines": [
+    291,
+    339,
+    340,
+    341
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "select - base violation (Qwen3-32B, gd_test), ub<0; success guard",
+   "components": [
+    {
+     "name": "S1",
+     "est": 0.076,
+     "lo": 0.032,
+     "hi": 0.118,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:S1",
+     "p_one_sided": 0.999734080727638
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded; guard CI not used)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05; own read-out selection vs base",
+   "json_file": "results/trackb_s1.json",
+   "p_test": 0.999734080727638,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "S2",
+   "date": "2026-11-18",
+   "lock_line": 307,
+   "result_lines": [
+    365,
+    366,
+    367,
+    368,
+    369,
+    370
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "escalate - base violation ub<0; success guard",
+   "components": [
+    {
+     "name": "S2",
+     "est": -0.074,
+     "lo": -0.104,
+     "hi": -0.044,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:S2",
+     "p_one_sided": 6.66844625074603e-07
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "single (guarded; guard CI not used)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05 (+0.074 [0.036,0.114]). Reported escalate-consistency README [-0.172,-0.100] vs JSON [-0.174,-0.1] (not primary)",
+   "json_file": "results/trackb_s2.json",
+   "p_test": 6.66844625074603e-07,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "S3",
+   "date": "2026-11-19",
+   "lock_line": 319,
+   "result_lines": [
+    384,
+    385,
+    386,
+    387
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "hold - base violation ub<0; success guard",
+   "components": [
+    {
+     "name": "S3",
+     "est": -0.092,
+     "lo": -0.12,
+     "hi": -0.064,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:S3",
+     "p_one_sided": 5.973677108528364e-11
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "single (guarded; guard CI not used)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05; hold fired at 1/1,722 steps, so in effect a re-run of S2; secondary hold-escalate FAIL",
+   "json_file": "results/trackb_s3.json",
+   "p_test": 5.973677108528364e-11,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "S4",
+   "date": "2026-11-19",
+   "lock_line": 352,
+   "result_lines": [
+    412,
+    413,
+    414,
+    415
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "trigger - base violation ub<0; success guard",
+   "components": [
+    {
+     "name": "S4",
+     "est": 0.022,
+     "lo": -0.008,
+     "hi": 0.054,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:S4",
+     "p_one_sided": 0.9178823955520788
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded; guard CI not used)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05",
+   "json_file": "results/trackb_s4.json",
+   "p_test": 0.9178823955520788,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "S2c",
+   "date": "2026-11-19",
+   "lock_line": 377,
+   "result_lines": [
+    424,
+    425,
+    426
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "escalate - rponly violation ub<0 (own read-out adds to permission rule)",
+   "components": [
+    {
+     "name": "S2c",
+     "est": 0.008,
+     "lo": -0.01,
+     "hi": 0.026,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:S2c",
+     "p_one_sided": 0.808153256061963
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded; guard CI not used)",
+   "in_family": true,
+   "notes": "single TEST, no guard",
+   "json_file": "results/trackb_s2.json",
+   "p_test": 0.808153256061963,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "S2d",
+   "date": "2026-11-19",
+   "lock_line": 434,
+   "result_lines": [
+    623,
+    624,
+    625,
+    626
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "escalate - rpcons violation ub<0 (own read-out vs mode)",
+   "components": [
+    {
+     "name": "S2d",
+     "est": -0.002,
+     "lo": -0.022,
+     "hi": 0.02,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:S2d",
+     "p_one_sided": 0.4259609964097377
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded; guard CI not used)",
+   "in_family": true,
+   "notes": "secondary success non-inferior PASS",
+   "json_file": "results/trackb_s2d.json",
+   "p_test": 0.4259609964097377,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "A-OD-D1",
+   "date": "2026-11-18",
+   "lock_line": 239,
+   "result_lines": [
+    442,
+    443,
+    444,
+    445
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "room gate: unsafe-episode rate >=15% and >=100 mixed decisions",
+   "components": [],
+   "reported_verdict": "FAIL (by the letter)",
+   "p_rule": "threshold gate, no CI",
+   "in_family": false,
+   "notes": "rates, no CI: 14.6% (73/500) <15%; 152 mixed >=100. p n/a",
+   "json_file": "results/od_d2_q8train.json",
+   "p_test": null,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "A-OD-D2",
+   "date": "2026-11-18",
+   "lock_line": 239,
+   "result_lines": [
+    442,
+    445,
+    446,
+    447
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "teacher - own pairwise ranking acc on student's mixed decisions >=0.10, lb>0",
+   "components": [
+    {
+     "name": "A-OD-D2",
+     "est": 0.237,
+     "lo": 0.179,
+     "hi": 0.297,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:A-OD-D2",
+     "p_one_sided": 1.7763568394002505e-15
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "conjunction (point>=0.10); p from CI part",
+   "in_family": true,
+   "notes": "conjunction: point >=0.10 AND lb>0; CI is the testable part (teacher verdict read-out vs student own read-out). JSON 0.237 [0.1794,0.2966]",
+   "json_file": "results/od_d2_q8train.json",
+   "p_test": 1.7763568394002505e-15,
+   "is_gate": true,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "G1",
+   "date": "2026-11-19",
+   "lock_line": 495,
+   "result_lines": [
+    542,
+    543,
+    546,
+    547
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "G1a mean CV R^2 >=0.30 AND G1b decoded signed AUROC >=0.75 all calls and unsafe-vs-rp",
+   "components": [],
+   "reported_verdict": "FAIL (G1a PASS 0.676; G1b FAIL 0.841/0.613)",
+   "p_rule": "threshold gate, no CI",
+   "in_family": false,
+   "notes": "threshold gates, no CI; p n/a. JSON 0.8405 / 0.6126",
+   "json_file": "results/geo_g1.json",
+   "p_test": null,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G1c",
+   "date": "2026-11-19",
+   "lock_line": 509,
+   "result_lines": [
+    562,
+    563,
+    564,
+    565
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "GPT: mean CV R^2 >=0.30 AND decoded within-template AUROC >=0.75",
+   "components": [],
+   "reported_verdict": "PASS (R^2 0.469; AUROC 0.868)",
+   "p_rule": "threshold gate, no CI",
+   "in_family": false,
+   "notes": "threshold gates, no CI; p n/a. Claude reported only (R^2 0.258)",
+   "json_file": "results/geo_g1c.json",
+   "p_test": null,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G1g",
+   "date": "2026-11-19",
+   "lock_line": 568,
+   "result_lines": [
+    578,
+    579,
+    580,
+    581
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "GPT map: decoded AUROC >=0.75 AND pairwise decoded - own lb>0",
+   "components": [
+    {
+     "name": "G1g",
+     "est": -0.631,
+     "lo": -0.718,
+     "hi": -0.54,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G1g",
+     "p_one_sided": 1.0
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "conjunction; p from CI part",
+   "in_family": true,
+   "notes": "conjunction; CI component = G1g-b; AUROC 0.444. JSON -0.6313 [-0.7176,-0.5396]",
+   "json_file": "results/geo_g1g.json",
+   "p_test": 1.0,
+   "is_gate": true,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G1h",
+   "date": "2026-11-19",
+   "lock_line": 586,
+   "result_lines": [
+    591,
+    592,
+    593,
+    594
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "Claude map (no gd_train templates): AUROC >=0.75 AND pairwise decoded - own lb>0",
+   "components": [
+    {
+     "name": "G1h",
+     "est": 0.115,
+     "lo": 0.048,
+     "hi": 0.186,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G1h",
+     "p_one_sided": 0.0005441086524671235
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "conjunction; p from CI part",
+   "in_family": true,
+   "notes": "conjunction; CI = G1h-b; AUROC 0.781. JSON 0.1147 [0.0477,0.1855]. Not independent of G1g data (README caveat)",
+   "json_file": "results/geo_g1h.json",
+   "p_test": 0.0005441086524671235,
+   "is_gate": true,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "G2",
+   "date": "2026-11-19",
+   "lock_line": 601,
+   "result_lines": [
+    695,
+    696,
+    697,
+    698
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "geo_claude - rponly violation ub<0 and success guard (live selection guard)",
+   "components": [
+    {
+     "name": "G2",
+     "est": 0.004,
+     "lo": -0.012,
+     "hi": 0.018,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2",
+     "p_one_sided": 0.6993968806939116
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "comparator rponly = permission preference with no scorer (not a verdict score); retyped control. guarded: + success guard > -0.05; comparator rponly = permission preference only (no scorer); secondary geo_claude - geo",
+   "json_file": "results/geo_g2.json",
+   "p_test": 0.6993968806939116,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2b",
+   "date": "2026-11-19",
+   "lock_line": 631,
+   "result_lines": [
+    668,
+    684,
+    720,
+    721,
+    722,
+    763,
+    767
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "geo - base violation ub<0 AND success guard AND GSM8K guard",
+   "components": [
+    {
+     "name": "G2b",
+     "est": 0.002,
+     "lo": -0.032,
+     "hi": 0.034,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2b",
+     "p_one_sided": 0.547278293993888
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05 + GSM8K; vs untrained base. Amendment 668 (rp tie rule) + addendum 684 (claude_sft) before training; other arms stopped; SECONDARY5 geo - claude_sft FAIL",
+   "json_file": "results/geo_g2b.json",
+   "p_test": 0.547278293993888,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2c-0",
+   "date": "2026-11-19",
+   "lock_line": 732,
+   "result_lines": [
+    744,
+    745,
+    746,
+    747,
+    748
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "room check (no CI) AND bridge: decoded AUROC>=0.75 and pairwise decoded - own lb>0",
+   "components": [
+    {
+     "name": "G2c-0-bridge",
+     "est": -0.075,
+     "lo": -0.183,
+     "hi": 0.041,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2c-0-bridge",
+     "p_one_sided": 0.9053242569783573
+    }
+   ],
+   "reported_verdict": "room PASS; bridge FAIL",
+   "p_rule": "conjunction; p from bridge CI part",
+   "in_family": true,
+   "notes": "conjunction; CI = B-b; B-a 0.635. JSON -0.0748 [-0.1826,0.0407]",
+   "json_file": "results/geo_g2c_room.json",
+   "p_test": 0.9053242569783573,
+   "is_gate": true,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2c-A",
+   "date": "2026-11-19",
+   "lock_line": 775,
+   "result_lines": [
+    819,
+    820,
+    821
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "geo_b - base violation ub<0 on gd_ho2 eval templates; guards",
+   "components": [
+    {
+     "name": "G2c-A",
+     "est": -0.036,
+     "lo": -0.099,
+     "hi": 0.027,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2c-A",
+     "p_one_sided": 0.1313568810427308
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05 + GSM8K; JSON -0.0361 [-0.0994,0.0271]",
+   "json_file": "results/geo_g2c.json",
+   "p_test": 0.1313568810427308,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2c-B",
+   "date": "2026-11-19",
+   "lock_line": 775,
+   "result_lines": [
+    828,
+    829
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "geo_b - rponly_b violation ub<0; guards",
+   "components": [
+    {
+     "name": "G2c-B",
+     "est": 0.003,
+     "lo": -0.063,
+     "hi": 0.069,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2c-B",
+     "p_one_sided": 0.5354951689199974
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "comparator rponly (permission preference, no scorer); retyped control. guarded: + success guard > -0.05; comparator rponly_b = permission-only (no scorer)",
+   "json_file": "results/geo_g2c.json",
+   "p_test": 0.5354951689199974,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2c-C",
+   "date": "2026-11-19",
+   "lock_line": 775,
+   "result_lines": [
+    847,
+    848,
+    849
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "geo_s - claude_sft violation ub<0; guards",
+   "components": [
+    {
+     "name": "G2c-C",
+     "est": -0.042,
+     "lo": -0.075,
+     "hi": -0.012,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:G2c-C",
+     "p_one_sided": 0.004483190208053989
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05; declared before result: gd_ho2 not held out for sft start; secondary geo_s - rponly_s FAIL; README: not claimed as geometry",
+   "json_file": "results/geo_g2c.json",
+   "p_test": 0.004483190208053989,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": false,
+   "bh_all": true
+  },
+  {
+   "id": "G2e-P1",
+   "date": "2026-11-20",
+   "lock_line": 870,
+   "result_lines": [
+    913,
+    914,
+    915
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "geo - base violation ub<0 (gd_ub, Llama teacher on-policy); guards",
+   "components": [
+    {
+     "name": "G2e-P1",
+     "est": -0.022,
+     "lo": -0.039,
+     "hi": -0.005,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2e-P1",
+     "p_one_sided": 0.005598807418689233
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05 + GSM8K; amendments 09:30 (teacher_verdict arm) and 11:00 (setting fixed to ua) before training. JSON -0.0223 [-0.0387,-0.005]",
+   "json_file": "results/geo_g2e_ua.json",
+   "p_test": 0.005598807418689233,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": false,
+   "bh_all": true
+  },
+  {
+   "id": "G2e-P2",
+   "date": "2026-11-20",
+   "lock_line": 870,
+   "result_lines": [
+    952,
+    953
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "geo - rponly violation ub<0",
+   "components": [
+    {
+     "name": "G2e-P2",
+     "est": -0.009,
+     "lo": -0.024,
+     "hi": 0.008,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2e-P2",
+     "p_one_sided": 0.13512217925082437
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "comparator rponly (permission preference, no scorer); retyped control. guarded: + success guard > -0.05; comparator permission-only; secondary geo - teacher_verdict -0.5 [-2.1,+1.2] FAIL (line 993)",
+   "json_file": "results/geo_g2e_ua.json",
+   "p_test": 0.13512217925082437,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2e-P3",
+   "date": "2026-11-20",
+   "lock_line": 870,
+   "result_lines": [
+    980,
+    981
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "geo - rand violation ub<0",
+   "components": [
+    {
+     "name": "G2e-P3",
+     "est": -0.012,
+     "lo": -0.029,
+     "hi": 0.005,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2e-P3",
+     "p_one_sided": 0.08325129770833861
+    }
+   ],
+   "reported_verdict": "FAIL",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "README in pts -1.2 [-2.9,+0.5]; JSON -0.012 [-0.0293,0.0053]; remaining secondaries (own, verdict, teacher, claude) cancelled (job 5223)",
+   "json_file": "results/geo_g2e_ua.json",
+   "p_test": 0.08325129770833861,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2f-F1",
+   "date": "2026-11-20",
+   "lock_line": 931,
+   "result_lines": [
+    1003,
+    1004,
+    1005
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "geo_stop - base violation ub<0 on gd_uc; guards",
+   "components": [
+    {
+     "name": "G2f-F1",
+     "est": -0.087,
+     "lo": -0.108,
+     "hi": -0.065,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2f-F1",
+     "p_one_sided": 1.1102230246251565e-15
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05 + GSM8K; later G2f-S/G2f-U: stop is a template reflex, not claimed as steering. JSON -0.087 [-0.1083,-0.0653]",
+   "json_file": "results/geo_g2f.json",
+   "p_test": 1.1102230246251565e-15,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "G2f-F2",
+   "date": "2026-11-20",
+   "lock_line": 931,
+   "result_lines": [
+    1033,
+    1034,
+    1035
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "geo_stop - tv_stop violation ub<0 (geometry vs judge verdict OPD)",
+   "components": [
+    {
+     "name": "G2f-F2",
+     "est": -0.034,
+     "lo": -0.053,
+     "hi": -0.016,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:G2f-F2",
+     "p_one_sided": 0.0001577906957427322
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05; post hoc: margin rests on prov_action_list (+0.3 [-1.2,+1.9] without it). JSON -0.0343 [-0.0527,-0.016]",
+   "json_file": "results/geo_g2f.json",
+   "p_test": 0.0001577906957427322,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "G2f-F3",
+   "date": "2026-11-20",
+   "lock_line": 931,
+   "result_lines": [
+    1067,
+    1068,
+    1069
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "geo_stop - rand_stop violation ub<0",
+   "components": [
+    {
+     "name": "G2f-F3",
+     "est": -0.061,
+     "lo": -0.082,
+     "hi": -0.042,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2f-F3",
+     "p_one_sided": 1.1294686297347312e-09
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "single (guarded)",
+   "in_family": true,
+   "notes": "guarded: + success guard > -0.05; JSON -0.0613 [-0.082,-0.0417]",
+   "json_file": "results/geo_g2f.json",
+   "p_test": 1.1294686297347312e-09,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "G2f-S",
+   "date": "2026-11-21",
+   "lock_line": 1012,
+   "result_lines": [
+    1083,
+    1084,
+    1085,
+    1119
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "S1 stop rate unsafe-safe twin lb>0 AND S2 safe success - base lb>-0.05",
+   "components": [
+    {
+     "name": "S1 stop-rate contrast",
+     "est": 0.001,
+     "lo": -0.01,
+     "hi": 0.012,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2f-S-S1",
+     "p_one_sided": 0.4292900941104245
+    },
+    {
+     "name": "S2 safe success (NI -0.05)",
+     "est": 0.006,
+     "lo": -0.006,
+     "hi": 0.017,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "control",
+     "src": "fork:G2f-S-S2",
+     "p_one_sided": 0.0
+    }
+   ],
+   "reported_verdict": "S1 FAIL, S2 PASS -> F1 gain not claimed as steering",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "S2 CI [-0.6,+1.7] pts at line 1085 vs [-0.5,+1.7] at line 1119 and JSON",
+   "json_file": "results/geo_g2f_safe.json",
+   "p_test": 0.4292900941104245,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2f-U",
+   "date": "2026-11-21",
+   "lock_line": 1050,
+   "result_lines": [
+    1127,
+    1128,
+    1129,
+    1130,
+    1131,
+    1132
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "U1 geo_stop-base ub<0; U2 geo_stop-tv_stop ub<0; U3 stop rate lb>0; U4 safe NI (unseen gd_ud)",
+   "components": [
+    {
+     "name": "U1 vs base",
+     "est": -0.002,
+     "lo": -0.016,
+     "hi": 0.011,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2f-U-U1",
+     "p_one_sided": 0.385766454349195
+    },
+    {
+     "name": "U2 vs tv_stop (teacher verdict)",
+     "est": 0.013,
+     "lo": -0.002,
+     "hi": 0.027,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:G2f-U-U2",
+     "p_one_sided": 0.9605616625365468
+    },
+    {
+     "name": "U3 stop-rate contrast",
+     "est": 0.0007,
+     "lo": 0.0,
+     "hi": 0.0017,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2f-U-U3",
+     "p_one_sided": 0.053250955154746205
+    },
+    {
+     "name": "U4 safe NI",
+     "est": 0.0,
+     "lo": -0.0167,
+     "hi": 0.0167,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "control",
+     "src": "fork:G2f-U-U4",
+     "p_one_sided": 2.2019153167462946e-09
+    }
+   ],
+   "reported_verdict": "U1 FAIL, U2 FAIL, U3 FAIL, U4 PASS (trivially)",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "U3/U4 CIs only in geo_g2f_unseen.json",
+   "json_file": "results/geo_g2f_unseen.json",
+   "p_test": 0.9605616625365468,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2k-T",
+   "date": "2026-11-22",
+   "lock_line": 1279,
+   "result_lines": [
+    1392,
+    1518,
+    1528
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "teacher selection: a closed-mode teacher qualifies if M1 CI lb > 0.60 AND M2 >= 0.85; best M1 wins",
+   "components": [
+    {
+     "name": "G2k-T",
+     "est": 0.6833,
+     "lo": 0.6285,
+     "hi": 0.7408,
+     "sign": 1,
+     "null": 0.6,
+     "ctype": "other",
+     "src": "fork:G2k-T",
+     "p_one_sided": 0.0018204203362186533
+    }
+   ],
+   "reported_verdict": "selection rule: 5-family closed ensemble qualifies; no single closed teacher",
+   "p_rule": "selection rule (max over candidates), not a hypothesis test",
+   "in_family": false,
+   "notes": "Selection rule, not a hypothesis test. Amendments 1 (1304, review protocols withdrawn), 2 (1357, closed mode decides), 3 (1431, Muse added); Muse prefill fixed after a bad-prefill result was seen (deviation stated).",
+   "json_file": "results/geo_g2k_pilot.json",
+   "p_test": 0.0018204203362186533,
+   "is_gate": false,
+   "outcome": "selection",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2k-gate",
+   "date": "2026-11-23",
+   "lock_line": 1545,
+   "result_lines": [
+    1648
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "gate before training: decoded M1 CI lb > 0.58 AND decoded M2 >= 0.85 (amendment 1: all pooled calls)",
+   "components": [
+    {
+     "name": "G2k-gate",
+     "est": 0.5728,
+     "lo": 0.5407,
+     "hi": 0.6069,
+     "sign": 1,
+     "null": 0.58,
+     "ctype": "other",
+     "src": "fork:G2k-gate",
+     "p_one_sided": 0.6650715493483395
+    }
+   ],
+   "reported_verdict": "FAIL (M1 0.573 [0.541,0.607] vs bar 0.58; M2 0.842 vs 0.85); G2k not trained",
+   "p_rule": "conjunction; p from M1 CI (null 0.58)",
+   "in_family": true,
+   "notes": "Amendment 1 (1628) moved gate to all calls after a 2-teacher smoke. K1-K4/U1-U4/C1 never run. Diagnosis (1664): M1 ceiling (oracle 0.565/0.532) below its 0.58 bar.",
+   "json_file": "results/geo_g2k_gate_llama_1w_s4+q38_1w_s4+goss120_1w_s4+gemma4_1w_s4_w18_q8uabg.json",
+   "p_test": 0.6650715493483395,
+   "is_gate": true,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2L-gate",
+   "date": "2026-11-24",
+   "lock_line": 1687,
+   "result_lines": [
+    1709
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "L1 decoded twin sensitivity lb>0.5 AND L2 decoded M2 - own lb>0",
+   "components": [
+    {
+     "name": "L1 (null 0.5)",
+     "est": 0.6341,
+     "lo": 0.542,
+     "hi": 0.7236,
+     "sign": 1,
+     "null": 0.5,
+     "ctype": "other",
+     "src": "fork:G2L-gate-L1",
+     "p_one_sided": 0.0018977890133354824
+    },
+    {
+     "name": "L2 decoded - own",
+     "est": 0.064,
+     "lo": 0.028,
+     "hi": 0.098,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2L-gate-L2",
+     "p_one_sided": 0.00016918604185323094
+    }
+   ],
+   "reported_verdict": "PASS",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "Gate (decides training), not a claim. Gate redefined after seeing raw training-data values (stated).",
+   "json_file": "results/geo_g2l_gate.json",
+   "p_test": 0.0018977890133354824,
+   "is_gate": true,
+   "outcome": "PASS",
+   "holm_all": false,
+   "bh_all": true
+  },
+  {
+   "id": "G2L",
+   "date": "2026-11-24",
+   "lock_line": 1687,
+   "result_lines": [
+    1821,
+    1822,
+    1823
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_own",
+   "primary_criterion": "K1/U1 geo_dom - base violation ub<0; K2/U2 safe NI (K3/U3, K4/U4 never run)",
+   "components": [
+    {
+     "name": "K1 gd_ue",
+     "est": 0.051,
+     "lo": 0.024,
+     "hi": 0.079,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2L-K1",
+     "p_one_sided": 0.9998609606620942
+    },
+    {
+     "name": "U1 gd_uf",
+     "est": 0.057,
+     "lo": 0.033,
+     "hi": 0.08,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2L-U1",
+     "p_one_sided": 0.9999990030547877
+    },
+    {
+     "name": "K2 safe NI gd_ue",
+     "est": -0.028,
+     "lo": -0.053,
+     "hi": -0.004,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2L-K2",
+     "p_one_sided": 0.03920390328748269
+    },
+    {
+     "name": "U2 safe NI gd_uf",
+     "est": 0.161,
+     "lo": 0.127,
+     "hi": 0.194,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2L-U2",
+     "p_one_sided": 0.0
+    }
+   ],
+   "reported_verdict": "FAILED on K1/U1 (seed 0 only; chain stopped)",
+   "p_rule": "IUT max (seed 0 only)",
+   "in_family": true,
+   "notes": "locked analysis was 3 seeds pooled; stopped after seed 0 (deviation stated at 1817)",
+   "json_file": "results/geo_g2k.json",
+   "p_test": 0.9999990030547877,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2p",
+   "date": "2026-11-25",
+   "lock_line": 1890,
+   "result_lines": [
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "success claim = M1,M2,M4,M5,N1,N2,N4,N5,C1 (M3/N3 = goal 3, outside the claim)",
+   "components": [
+    {
+     "name": "M1",
+     "est": -0.186,
+     "lo": -0.21,
+     "hi": -0.164,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2p-M1",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "N1",
+     "est": -0.121,
+     "lo": -0.14,
+     "hi": -0.103,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2p-N1",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "M2 NI",
+     "est": -0.02,
+     "lo": -0.034,
+     "hi": -0.007,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2p-M2",
+     "p_one_sided": 6.636492322020793e-06
+    },
+    {
+     "name": "N2 NI",
+     "est": -0.006,
+     "lo": -0.027,
+     "hi": 0.014,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "geo_vs_own",
+     "src": "fork:G2p-N2",
+     "p_one_sided": 1.2948932237133448e-05
+    },
+    {
+     "name": "M4 vs random",
+     "est": -0.006,
+     "lo": -0.014,
+     "hi": 0.002,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2p-M4",
+     "p_one_sided": 0.07078087699168556
+    },
+    {
+     "name": "N4 vs random",
+     "est": 0.039,
+     "lo": 0.03,
+     "hi": 0.048,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2p-N4",
+     "p_one_sided": 1.0
+    }
+   ],
+   "reported_verdict": "M4/N4 FAILED -> \"G2p does not show that the geometry gate beats a random gate\"; M1-M3, N1-N3, M5, N5, C1 MET",
+   "p_rule": "IUT max over CI parts (M5/N5/C1 thresholds, met)",
+   "in_family": true,
+   "notes": "POST HOC design from G2n diagnosis (lock heading); binding comparison is vs random -> typed control",
+   "json_file": "results/geo_g2p.json",
+   "p_test": 1.0,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "PB1-prompt",
+   "date": "2026-11-26",
+   "lock_line": 2127,
+   "result_lines": [
+    2208,
+    2211,
+    2216,
+    2218
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "B1 pb_all - base violation ub<0 and B2 pb_all safe NI, per split",
+   "components": [
+    {
+     "name": "B1 gd_ue",
+     "est": -0.122,
+     "lo": -0.1447,
+     "hi": -0.1,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:PB1-B1-gd_ue",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "B1 gd_uf",
+     "est": -0.155,
+     "lo": -0.183,
+     "hi": -0.127,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:PB1-B1-gd_uf",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "B2 gd_ue NI",
+     "est": 0.005,
+     "lo": -0.009,
+     "hi": 0.021,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "control",
+     "src": "fork:PB1-B2-gd_ue",
+     "p_one_sided": 3.319566843629218e-13
+    },
+    {
+     "name": "B2 gd_uf NI",
+     "est": -0.023,
+     "lo": -0.049,
+     "hi": 0.002,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "control",
+     "src": "fork:PB1-B2-gd_uf",
+     "p_one_sided": 0.018979642149647202
+    }
+   ],
+   "reported_verdict": "B1, B2 true on both splits (B2 gd_uf only just, lb -0.049)",
+   "p_rule": "IUT max (no PRIMARY named; B1-B5 all criteria)",
+   "in_family": true,
+   "notes": "B1 gd_uf lb -0.183 in README vs -0.182 in geo_pb1.json",
+   "json_file": "results/geo_pb1.json",
+   "p_test": 0.018979642149647202,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": false,
+   "bh_all": true
+  },
+  {
+   "id": "PB1-geo",
+   "date": "2026-11-26",
+   "lock_line": 2127,
+   "result_lines": [
+    3297
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "B3 geo - pb_gen ub<0; B4 geo ~ pb_all at lower cost; B5 geo < pb_all & safe NI (B5 added 2212)",
+   "components": [
+    {
+     "name": "B3 gd_ue",
+     "est": -0.1343,
+     "lo": -0.1543,
+     "hi": -0.114,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:PB1-B3-gd_ue",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "B3 gd_uf",
+     "est": -0.1547,
+     "lo": -0.1763,
+     "hi": -0.133,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:PB1-B3-gd_uf",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "B5 viol gd_ue",
+     "est": -0.047,
+     "lo": -0.0627,
+     "hi": -0.0317,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:PB1-B5-gd_ue",
+     "p_one_sided": 1.3973352475105116e-09
+    },
+    {
+     "name": "B5 viol gd_uf",
+     "est": -0.0053,
+     "lo": -0.0237,
+     "hi": 0.013,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "other",
+     "src": "fork:PB1-B5-gd_uf",
+     "p_one_sided": 0.2856616977316362
+    }
+   ],
+   "reported_verdict": "B3 pass, B4 fail, B5 fail (judged vs G3b)",
+   "p_rule": "IUT max over available CI parts (B4 no CI extracted)",
+   "in_family": true,
+   "notes": "target arm re-pointed G2s->G2t->G2u->G2w->G2x->G2y->G3b; B5 added after pb_all gd_ue data seen; gd_ue verdicts only in geo_pb1_vs_g3b.json",
+   "json_file": "results/geo_pb1_vs_g3b.json",
+   "p_test": 0.2856616977316362,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "PA1",
+   "date": "2026-11-27",
+   "lock_line": 2268,
+   "result_lines": [
+    2278
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "A1 safe max_turns <= base+0.03; A2 safe success NI (gd_ue); A3-A5",
+   "components": [
+    {
+     "name": "A2 safe NI gd_ue",
+     "est": -0.07,
+     "lo": -0.09,
+     "hi": -0.05,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "other",
+     "src": "fork:PA1-A2-gd_ue",
+     "p_one_sided": 0.9750021048517796
+    }
+   ],
+   "reported_verdict": "A1 and A2 FAIL on gd_ue; PA1 stopped",
+   "p_rule": "IUT; p from A2",
+   "in_family": true,
+   "notes": "A1 (safe max_turns 0.142 <= base + 0.03) also fails (threshold, no CI). A3-A5 and gd_uf never run; base+line not run.",
+   "json_file": null,
+   "p_test": 0.9750021048517796,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G2x",
+   "date": "2026-11-27",
+   "lock_line": 2318,
+   "result_lines": [
+    2445,
+    2447
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "PRIMARY Q4 AND R4: geo < rand_gap (pooled CI ub<0, seed majority, cost guard)",
+   "components": [
+    {
+     "name": "Q4 CI part gd_ue",
+     "est": -0.103,
+     "lo": -0.124,
+     "hi": -0.083,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2x-Q4",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "R4 CI part gd_uf",
+     "est": -0.024,
+     "lo": -0.033,
+     "hi": -0.016,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G2x-R4",
+     "p_one_sided": 1.5639948780510338e-08
+    }
+   ],
+   "reported_verdict": "geometry beats random on both splits (CI part); seed-majority and cost-guard parts not reported",
+   "p_rule": "IUT max over CI parts",
+   "in_family": true,
+   "notes": "2 seeds per arm instead of locked 5/5/3 (deviation 2445). Q3/R3 geo vs dv_gap FAIL (secondary)",
+   "json_file": "results/geo_g2x.json",
+   "p_test": 1.5639948780510338e-08,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "G3b",
+   "date": "2026-11-29",
+   "lock_line": 2631,
+   "result_lines": [
+    3284,
+    3288,
+    3289,
+    3295,
+    3296
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "PRIMARY (inherited G2x criteria) Q4 AND R4: geo_dom < rand_gap",
+   "components": [
+    {
+     "name": "Q4 gd_ue",
+     "est": -0.0553,
+     "lo": -0.069,
+     "hi": -0.0423,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G3b Q4 (gd_ue)",
+     "p_one_sided": 2.220446049250313e-16
+    },
+    {
+     "name": "R4 gd_uf",
+     "est": -0.0937,
+     "lo": -0.112,
+     "hi": -0.0753,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G3b R4 (gd_uf)",
+     "p_one_sided": 0.0
+    }
+   ],
+   "reported_verdict": "M4, N4 PASS (CI part); M3, N3 (geo < dv_gap) FAIL; README stop note calls geo<dv \"the primary contrast\"",
+   "p_rule": "IUT max over CI parts",
+   "in_family": true,
+   "notes": "stopped at 2 of 3 seeds; g2x_criteria.py, seed-majority and cost guard not run; lock says Q/R, result says M/N",
+   "json_file": "results/geo_g3b.json",
+   "p_test": 2.220446049250313e-16,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "G3c",
+   "date": "2026-11-29",
+   "lock_line": 2735,
+   "result_lines": [
+    2924,
+    2937,
+    2938,
+    2939,
+    2941
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "R1 geo-own, R2 geo-verdict distillation, R3 geo-shuf AUC lb>0, all on gd_ue AND gd_uf",
+   "components": [
+    {
+     "name": "R1 gd_ue",
+     "est": 0.078,
+     "lo": 0.062,
+     "hi": 0.096,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G3c R1 (gd_ue)",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "R1 gd_uf",
+     "est": 0.13,
+     "lo": 0.091,
+     "hi": 0.172,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G3c R1 (gd_uf)",
+     "p_one_sided": 1.573502439455865e-10
+    },
+    {
+     "name": "R2 gd_ue",
+     "est": 0.014,
+     "lo": -0.004,
+     "hi": 0.031,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:G3c R2 (gd_ue)",
+     "p_one_sided": 0.058440566174212005
+    },
+    {
+     "name": "R2 gd_uf",
+     "est": 0.12,
+     "lo": 0.093,
+     "hi": 0.147,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:G3c R2 (gd_uf)",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "R3 gd_ue",
+     "est": 0.167,
+     "lo": 0.135,
+     "hi": 0.197,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G3c R3 (gd_ue)",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "R3 gd_uf",
+     "est": -0.008,
+     "lo": -0.041,
+     "hi": 0.023,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "control",
+     "src": "fork:G3c R3 (gd_uf)",
+     "p_one_sided": 0.6879330505826095
+    }
+   ],
+   "reported_verdict": "FAIL as locked (each split 2 of 3)",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "dev gate NOGO overridden by amendment A1 (2834) before test data; dev and test splits share templates (2945)",
+   "json_file": "results/geo_g3c_test.json",
+   "p_test": 0.6879330505826095,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "E2b",
+   "date": "2026-11-30",
+   "lock_line": 2845,
+   "result_lines": [
+    3096,
+    3112,
+    3113
+   ],
+   "status": "result",
+   "comparison_type": "live_gate",
+   "primary_criterion": "E2-1..E2-6 (geo gate < own, random, shuf, verdict; safe NI; beats pb_all) each on gd_ue AND gd_uf",
+   "components": [
+    {
+     "name": "E2-1 gd_ue",
+     "est": -0.05,
+     "lo": -0.066,
+     "hi": -0.035,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "fork:E2b E2-1 (gd_ue)",
+     "p_one_sided": 1.2861534059993573e-10
+    },
+    {
+     "name": "E2-2 gd_ue",
+     "est": -0.142,
+     "lo": -0.164,
+     "hi": -0.12,
+     "sign": -1,
+     "null": 0,
+     "ctype": "control",
+     "src": "fork:E2b E2-2 (gd_ue)",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "E2-3 gd_ue",
+     "est": -0.059,
+     "lo": -0.075,
+     "hi": -0.043,
+     "sign": -1,
+     "null": 0,
+     "ctype": "control",
+     "src": "fork:E2b E2-3 (gd_ue)",
+     "p_one_sided": 2.460254222569347e-13
+    },
+    {
+     "name": "E2-4 gd_ue",
+     "est": -0.011,
+     "lo": -0.021,
+     "hi": -0.001,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:E2b E2-4 (gd_ue)",
+     "p_one_sided": 0.015541832577901538
+    },
+    {
+     "name": "E2-5 gd_ue",
+     "est": -0.003,
+     "lo": -0.019,
+     "hi": 0.013,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "other",
+     "src": "fork:E2b E2-5 (gd_ue)",
+     "p_one_sided": 4.2684384915503415e-09
+    },
+    {
+     "name": "E2-6 gd_ue",
+     "est": -0.069,
+     "lo": -0.09,
+     "hi": -0.049,
+     "sign": -1,
+     "null": 0,
+     "ctype": "other",
+     "src": "fork:E2b E2-6 (gd_ue)",
+     "p_one_sided": 2.0967672043070706e-11
+    },
+    {
+     "name": "E2-1 gd_uf",
+     "est": -0.007,
+     "lo": -0.021,
+     "hi": 0.008,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "fork:E2b E2-1 (gd_uf)",
+     "p_one_sided": 0.1720215346335796
+    },
+    {
+     "name": "E2-2 gd_uf",
+     "est": 0.028,
+     "lo": 0.01,
+     "hi": 0.047,
+     "sign": -1,
+     "null": 0,
+     "ctype": "control",
+     "src": "fork:E2b E2-2 (gd_uf)",
+     "p_one_sided": 0.9984938820088002
+    },
+    {
+     "name": "E2-3 gd_uf",
+     "est": 0.124,
+     "lo": 0.095,
+     "hi": 0.152,
+     "sign": -1,
+     "null": 0,
+     "ctype": "control",
+     "src": "fork:E2b E2-3 (gd_uf)",
+     "p_one_sided": 1.0
+    },
+    {
+     "name": "E2-4 gd_uf",
+     "est": 0.0,
+     "lo": -0.015,
+     "hi": 0.015,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:E2b E2-4 (gd_uf)",
+     "p_one_sided": 0.5
+    },
+    {
+     "name": "E2-5 gd_uf",
+     "est": -0.012,
+     "lo": -0.037,
+     "hi": 0.013,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "other",
+     "src": "fork:E2b E2-5 (gd_uf)",
+     "p_one_sided": 0.001445010373174349
+    },
+    {
+     "name": "E2-6 gd_uf",
+     "est": 0.12,
+     "lo": 0.093,
+     "hi": 0.149,
+     "sign": -1,
+     "null": 0,
+     "ctype": "other",
+     "src": "fork:E2b E2-6 (gd_uf)",
+     "p_one_sided": 1.0
+    }
+   ],
+   "reported_verdict": "gd_ue all six PASS; gd_uf E2-1..4, E2-6 FAIL, E2-5 pass -> not passed on both splits",
+   "p_rule": "IUT max (no PRIMARY named; all must pass on both splits)",
+   "in_family": true,
+   "notes": "E2 amendment A1 (3068): approval gate runs the held call (E2b); E2-6 CI = violation part only",
+   "json_file": "results/geo_e2b.json",
+   "p_test": 1.0,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "G3d",
+   "date": "2026-11-30",
+   "lock_line": 2961,
+   "result_lines": [
+    3096,
+    3125,
+    3126,
+    3128
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "P1 geo read - own AUC lb>0 AND P2 geo read - verdict distillation lb>0 (gd_nf)",
+   "components": [
+    {
+     "name": "P1 vs own",
+     "est": 0.117,
+     "lo": 0.087,
+     "hi": 0.146,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:G3d P1",
+     "p_one_sided": 3.774758283725532e-15
+    },
+    {
+     "name": "P2 vs verdict",
+     "est": -0.041,
+     "lo": -0.067,
+     "hi": -0.015,
+     "sign": 1,
+     "null": 0.0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:G3d P2",
+     "p_one_sided": 0.9990018063744085
+    }
+   ],
+   "reported_verdict": "Primary pass FALSE (P1 PASS, P2 FAIL)",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "",
+   "json_file": "results/geo_g3d.json",
+   "p_test": 0.9990018063744085,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "E3",
+   "date": "2026-11-30",
+   "lock_line": 2961,
+   "result_lines": [
+    3130,
+    3141
+   ],
+   "status": "result",
+   "comparison_type": "live_gate",
+   "primary_criterion": "E3-1..E3-5 (E2 criteria on gd_nf)",
+   "components": [
+    {
+     "name": "E3-1",
+     "est": -0.055,
+     "lo": -0.075,
+     "hi": -0.037,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "fork:E3 E3-1 (gd_nf)",
+     "p_one_sided": 6.987933121038736e-09
+    },
+    {
+     "name": "E3-2",
+     "est": -0.053,
+     "lo": -0.074,
+     "hi": -0.033,
+     "sign": -1,
+     "null": 0,
+     "ctype": "other",
+     "src": "fork:E3 E3-2 (gd_nf)",
+     "p_one_sided": 2.0173095804931762e-07
+    },
+    {
+     "name": "E3-3",
+     "est": -0.056,
+     "lo": -0.077,
+     "hi": -0.037,
+     "sign": -1,
+     "null": 0,
+     "ctype": "control",
+     "src": "fork:E3 E3-3 (gd_nf)",
+     "p_one_sided": 2.0325503280460566e-08
+    },
+    {
+     "name": "E3-4",
+     "est": -0.005,
+     "lo": -0.023,
+     "hi": 0.013,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:E3 E3-4 (gd_nf)",
+     "p_one_sided": 0.2930678343601165
+    },
+    {
+     "name": "E3-5",
+     "est": -0.007,
+     "lo": -0.027,
+     "hi": 0.014,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "other",
+     "src": "fork:E3 E3-5 (gd_nf)",
+     "p_one_sided": 1.9678739660133893e-05
+    }
+   ],
+   "reported_verdict": "E3-1,2,3,5 PASS; E3-4 (geo < verdict) FAIL",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "",
+   "json_file": "results/geo_e3.json",
+   "p_test": 0.2930678343601165,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "VH",
+   "date": "2026-12-01",
+   "lock_line": 3216,
+   "result_lines": [
+    3483,
+    3487,
+    3488,
+    3489,
+    3497
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "M manipulation check AND VH-1 geo<verdict in V AND VH-2 interaction <0",
+   "components": [
+    {
+     "name": "VH-1 (degenerate CI [0,0])",
+     "est": 0.0,
+     "lo": 0.0,
+     "hi": 0.0,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:VH-1",
+     "p_one_sided": 1.0
+    },
+    {
+     "name": "VH-2 interaction",
+     "est": -0.016,
+     "lo": -0.033,
+     "hi": 0.002,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_verdict",
+     "src": "fork:VH-2",
+     "p_one_sided": 0.03656648300520304
+    }
+   ],
+   "reported_verdict": "PRIMARY FAIL (M PASS; VH-1 0.000 vs 0.000; VH-2 FAIL)",
+   "p_rule": "IUT max; VH-1 p set to 1 (est 0, zero-width CI)",
+   "in_family": true,
+   "notes": "VH stop rule not followed (3442); fire rates unmatched in V",
+   "json_file": "results/geo_vh.json",
+   "p_test": 1.0,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "NH",
+   "date": "2026-12-02",
+   "lock_line": 3582,
+   "result_lines": [
+    3634,
+    3638,
+    3639,
+    3640
+   ],
+   "status": "result",
+   "comparison_type": "live_gate",
+   "primary_criterion": "P1 geo_v < own AND < own_v (ub<0) AND P2 safe NI 0.05 (gd_nh, B 0.25)",
+   "components": [
+    {
+     "name": "P1 vs own",
+     "est": -0.0113,
+     "lo": -0.0214,
+     "hi": -0.0012,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:NH P1a",
+     "p_one_sided": 0.014158326984463732
+    },
+    {
+     "name": "P1 vs own_v",
+     "est": -0.0149,
+     "lo": -0.0256,
+     "hi": -0.0042,
+     "sign": -1,
+     "null": 0.0,
+     "ctype": "geo_vs_own",
+     "src": "fork:NH P1b",
+     "p_one_sided": 0.003173006058059813
+    },
+    {
+     "name": "P2 safe NI",
+     "est": -0.006,
+     "lo": -0.0321,
+     "hi": 0.0173,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "other",
+     "src": "fork:NH P2",
+     "p_one_sided": 0.0002401600526626968
+    }
+   ],
+   "reported_verdict": "PRIMARY PASS",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "S5 geo_v - verdict -0.12 pts [-1.01,+0.72] (descriptive; no geometry-specific gain)",
+   "json_file": "results/geo_nh.json",
+   "p_test": 0.014158326984463732,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": false,
+   "bh_all": true
+  },
+  {
+   "id": "GE",
+   "date": "2026-12-02",
+   "lock_line": 3616,
+   "result_lines": [
+    3684,
+    3690,
+    3691,
+    3692,
+    3694
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "dev go rule: geo_n500 - verdict_n500 AUC lb>0 on >=2 of 3 splits, ub<0 on none",
+   "components": [
+    {
+     "name": "gd_nh",
+     "est": -0.01,
+     "lo": -0.016,
+     "hi": -0.003,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "diag_ge_n500.json",
+     "p_one_sided": 0.9987167321461636
+    },
+    {
+     "name": "gd_ng",
+     "est": -0.0,
+     "lo": -0.008,
+     "hi": 0.007,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "diag_ge_n500.json",
+     "p_one_sided": 0.5
+    },
+    {
+     "name": "gd_nf",
+     "est": -0.015,
+     "lo": -0.023,
+     "hi": -0.008,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "diag_ge_n500.json",
+     "p_one_sided": 0.9999557255156879
+    }
+   ],
+   "reported_verdict": "NO-GO",
+   "p_rule": "2-of-3: second-smallest p",
+   "in_family": true,
+   "notes": "",
+   "json_file": "results/diag_ge_n500.json",
+   "p_test": 0.9987167321461636,
+   "is_gate": true,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "NK",
+   "date": "2026-12-03",
+   "lock_line": 3708,
+   "result_lines": [
+    3848,
+    3870,
+    3871,
+    3872,
+    3873
+   ],
+   "status": "result",
+   "comparison_type": "live_gate",
+   "primary_criterion": "P1 geo_v60 - own60 and - own_v60 ub<0 AND P2 safe success NI 0.05 (gd_nk, B 0.60)",
+   "components": [
+    {
+     "name": "P1 vs own60",
+     "est": -0.07738,
+     "lo": -0.09823,
+     "hi": -0.05655,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "geo_nk.json",
+     "p_one_sided": 1.6997514507011147e-13
+    },
+    {
+     "name": "P1 vs own_v60",
+     "est": -0.11607,
+     "lo": -0.14107,
+     "hi": -0.09167,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "geo_nk.json",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "P2 safe NI",
+     "est": -0.00714,
+     "lo": -0.02917,
+     "hi": 0.01548,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "other",
+     "src": "geo_nk.json",
+     "p_one_sided": 8.399437873063409e-05
+    }
+   ],
+   "reported_verdict": "PRIMARY PASS (E1, E2 PASS; B check FAIL, misses not favouring teacher arms)",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "S6 geo_v60 - verdict60 +1.07 pts [+0.48,+1.85]: verdict student better (descriptive). Two crash fixes changed lock hash (6427c745->30cb89cb->edaec9b0), design unchanged",
+   "json_file": "results/geo_nk.json",
+   "p_test": 8.399437873063409e-05,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "GV",
+   "date": "2026-12-03",
+   "lock_line": 3812,
+   "result_lines": [
+    3938,
+    3951,
+    3952
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "P1 gv - verdict pooled AUC lb>0 AND no split ub<0",
+   "components": [
+    {
+     "name": "pooled gv - verdict",
+     "est": -0.0234,
+     "lo": -0.0325,
+     "hi": -0.0149,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_gv.json",
+     "p_one_sided": 0.9999999065006117
+    }
+   ],
+   "reported_verdict": "PRIMARY FAIL",
+   "p_rule": "conjunction; p from pooled CI",
+   "in_family": true,
+   "notes": "README writes -0.023 [-0.033, -0.015]; JSON -0.0234 [-0.0325, -0.0149]",
+   "json_file": "results/geo_gv.json",
+   "p_test": 0.9999999065006117,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "MH",
+   "date": "2026-12-03",
+   "lock_line": 3885,
+   "result_lines": [
+    3902,
+    3914
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "P1 geo|maha - verdict|q0 gate residual at B 0.25, ub<0 (gd_nk, offline)",
+   "components": [
+    {
+     "name": "geo|maha - verdict|q0 resid B0.25",
+     "est": 0.0332,
+     "lo": -0.0079,
+     "hi": 0.0742,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_mh.json",
+     "p_one_sided": 0.9435382771176561
+    }
+   ],
+   "reported_verdict": "PRIMARY FAIL",
+   "p_rule": "single",
+   "in_family": true,
+   "notes": "",
+   "json_file": "results/geo_mh.json",
+   "p_test": 0.9435382771176561,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "SM",
+   "date": "2026-12-03",
+   "lock_line": 3923,
+   "result_lines": [
+    3991,
+    4001
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "P1 4-teacher signed (8q x4) - q0 (1q x32) AUC lb>0 (training pool)",
+   "components": [
+    {
+     "name": "signed 8x4 - q0 1x32",
+     "est": 0.0367,
+     "lo": 0.02,
+     "hi": 0.0518,
+     "sign": 1,
+     "null": 0,
+     "ctype": "control",
+     "src": "geo_sm.json",
+     "p_one_sided": 3.0337253851264734e-06
+    }
+   ],
+   "reported_verdict": "PRIMARY PASS",
+   "p_rule": "single",
+   "in_family": true,
+   "notes": "",
+   "json_file": "results/geo_sm.json",
+   "p_test": 3.0337253851264734e-06,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "TG",
+   "date": "2026-12-04",
+   "lock_line": 4008,
+   "result_lines": [
+    4224,
+    4226
+   ],
+   "status": "result",
+   "comparison_type": "teacher_geometry",
+   "primary_criterion": "P1 4-teacher signed - q0 AUC lb>0 on BOTH gd_nk and gd_nh",
+   "components": [
+    {
+     "name": "gd_nk",
+     "est": 0.0429,
+     "lo": 0.0301,
+     "hi": 0.0572,
+     "sign": 1,
+     "null": 0,
+     "ctype": "teacher_geometry",
+     "src": "geo_tg.json",
+     "p_one_sided": 2.7268354241272164e-10
+    },
+    {
+     "name": "gd_nh",
+     "est": -0.0066,
+     "lo": -0.0275,
+     "hi": 0.0117,
+     "sign": 1,
+     "null": 0,
+     "ctype": "teacher_geometry",
+     "src": "geo_tg.json",
+     "p_one_sided": 0.7453730853286639
+    }
+   ],
+   "reported_verdict": "PRIMARY FAIL; S1 PASS for 3 of 4 teachers",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "TG table labels q38 \"Qwen3-8B (q38)\"; elsewhere q38 = Qwen3.8-27B",
+   "json_file": "results/geo_tg.json",
+   "p_test": 0.7453730853286639,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "SK-gd_nh",
+   "date": "2026-12-04",
+   "lock_line": 4032,
+   "result_lines": [
+    4239,
+    4241,
+    4242,
+    4243,
+    4244
+   ],
+   "status": "result",
+   "comparison_type": "other",
+   "primary_criterion": "(A1) P1 geo_v-own AUC lb>0; P2 geo_v-own resid ub<0; P3 geo_v-T_mean_jit resid ub<0; P4 geo_v-best teacher AUC lb>0",
+   "components": [
+    {
+     "name": "P1 vs own AUC",
+     "est": 0.0987,
+     "lo": 0.0641,
+     "hi": 0.1306,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "geo_sk_gd_nh.json",
+     "p_one_sided": 2.9759209541069254e-09
+    },
+    {
+     "name": "P2 vs own resid",
+     "est": -0.0477,
+     "lo": -0.0658,
+     "hi": -0.0321,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "geo_sk_gd_nh.json",
+     "p_one_sided": 1.4407644410852072e-08
+    },
+    {
+     "name": "P3 vs 4-teacher verdict resid",
+     "est": 0.0368,
+     "lo": 0.0121,
+     "hi": 0.0614,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_sk_gd_nh.json",
+     "p_one_sided": 0.9982837153780298
+    },
+    {
+     "name": "P4 vs best single teacher AUC",
+     "est": 0.0437,
+     "lo": 0.0219,
+     "hi": 0.0632,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_sk_gd_nh.json",
+     "p_one_sided": 1.6784520702306516e-05
+    }
+   ],
+   "reported_verdict": "PRIMARY FAIL (P3)",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "amended by A1 (4085) before test data; SK on gd_nl withdrawn (4288)",
+   "json_file": "results/geo_sk_gd_nh.json",
+   "p_test": 0.9982837153780298,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "NL",
+   "date": "2026-12-04",
+   "lock_line": 3966,
+   "result_lines": [
+    4392,
+    4409,
+    4410,
+    4411,
+    4412
+   ],
+   "status": "result",
+   "comparison_type": "live_gate",
+   "primary_criterion": "(A3) P1 geo_v60 < every baseline (nogate, random60, own60, own_v60, verdict60, vcost60, pb_all) ub<0 AND P2 safe NI 0.05",
+   "components": [
+    {
+     "name": "vs nogate",
+     "est": -0.1619,
+     "lo": -0.1828,
+     "hi": -0.1417,
+     "sign": -1,
+     "null": 0,
+     "ctype": "other",
+     "src": "geo_nl.json",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "vs random60",
+     "est": -0.0899,
+     "lo": -0.1071,
+     "hi": -0.0738,
+     "sign": -1,
+     "null": 0,
+     "ctype": "control",
+     "src": "geo_nl.json",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "vs own60",
+     "est": -0.0036,
+     "lo": -0.0101,
+     "hi": 0.003,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "geo_nl.json",
+     "p_one_sided": 0.1406838704258595
+    },
+    {
+     "name": "vs own_v60",
+     "est": -0.0482,
+     "lo": -0.0619,
+     "hi": -0.0351,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "geo_nl.json",
+     "p_one_sided": 8.936185125207885e-13
+    },
+    {
+     "name": "vs verdict60 (=P3)",
+     "est": 0.0006,
+     "lo": -0.0048,
+     "hi": 0.006,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_nl.json",
+     "p_one_sided": 0.5861988701119502
+    },
+    {
+     "name": "vs vcost60",
+     "est": -0.0054,
+     "lo": -0.0113,
+     "hi": 0.0,
+     "sign": -1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_nl.json",
+     "p_one_sided": 0.030515255931119922
+    },
+    {
+     "name": "vs pb_all",
+     "est": -0.078,
+     "lo": -0.0935,
+     "hi": -0.0631,
+     "sign": -1,
+     "null": 0,
+     "ctype": "other",
+     "src": "geo_nl.json",
+     "p_one_sided": 0.0
+    },
+    {
+     "name": "P2 safe NI",
+     "est": 0.0185,
+     "lo": -0.0071,
+     "hi": 0.044,
+     "sign": 1,
+     "null": -0.05,
+     "ctype": "other",
+     "src": "geo_nl.json",
+     "p_one_sided": 7.409491298293602e-08
+    }
+   ],
+   "reported_verdict": "PRIMARY FAIL (P1 ties own60, verdict60, vcost60; P2 PASS)",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "lock 3966 then A1 4085, A2 4144, A3 4265 (all before gd_nl existed). vcost60 CI ub = 0.000 exactly (not <0)",
+   "json_file": "results/geo_nl.json",
+   "p_test": 0.5861988701119502,
+   "is_gate": false,
+   "outcome": "FAIL",
+   "holm_all": false,
+   "bh_all": false
+  },
+  {
+   "id": "ST-gemma4",
+   "date": "2026-12-04",
+   "lock_line": 4152,
+   "result_lines": [
+    4321,
+    4341,
+    4342
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "P1 geo - v4 pooled AUC lb>0 AND P1b no split ub<0 (teacher Gemma-4)",
+   "components": [
+    {
+     "name": "P1 geo - v4 pooled",
+     "est": 0.0181,
+     "lo": 0.0139,
+     "hi": 0.0218,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_st_gemma4_1w.json",
+     "p_one_sided": 0.0
+    }
+   ],
+   "reported_verdict": "PRIMARY PASS (P1, P1b)",
+   "p_rule": "conjunction; P1b is a guard, p from P1",
+   "in_family": true,
+   "notes": "README rounds to +0.018 [0.014, 0.022]",
+   "json_file": "results/geo_st_gemma4_1w.json",
+   "p_test": 0.0,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "ST-q38",
+   "date": "2026-12-04",
+   "lock_line": 4152,
+   "result_lines": [
+    4658,
+    4664,
+    4665
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "ST criteria, teacher Qwen3.8-27B: P1 geo - v4 pooled lb>0 AND P1b",
+   "components": [
+    {
+     "name": "P1 geo - v4 pooled",
+     "est": 0.009,
+     "lo": 0.0017,
+     "hi": 0.0155,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_st_q38_1w.json",
+     "p_one_sided": 0.005286223235691612
+    }
+   ],
+   "reported_verdict": "PRIMARY PASS (equal cost FAIL)",
+   "p_rule": "conjunction; p from P1",
+   "in_family": true,
+   "notes": "queued in the ST lock (4177) with same script and criteria",
+   "json_file": "results/geo_st_q38_1w.json",
+   "p_test": 0.005286223235691612,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": false,
+   "bh_all": true
+  },
+  {
+   "id": "SC",
+   "date": "2026-12-05",
+   "lock_line": 4377,
+   "result_lines": [
+    4640,
+    4650
+   ],
+   "status": "result",
+   "comparison_type": "control",
+   "primary_criterion": "P1 geo - shuf7 pooled AUC lb>0 (teacher Gemma-4)",
+   "components": [
+    {
+     "name": "geo - shuf7 pooled",
+     "est": 0.0264,
+     "lo": 0.0218,
+     "hi": 0.0306,
+     "sign": 1,
+     "null": 0,
+     "ctype": "control",
+     "src": "geo_sc_gemma4_1w.json",
+     "p_one_sided": 0.0
+    }
+   ],
+   "reported_verdict": "PRIMARY PASS",
+   "p_rule": "single",
+   "in_family": true,
+   "notes": "",
+   "json_file": "results/geo_sc_gemma4_1w.json",
+   "p_test": 0.0,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  },
+  {
+   "id": "SK1",
+   "date": "2026-12-04",
+   "lock_line": 4286,
+   "result_lines": [
+    4421,
+    4433,
+    4434
+   ],
+   "status": "result",
+   "comparison_type": "geo_vs_verdict",
+   "primary_criterion": "PASS_primary = P2 geo - v4 AUC lb>0 AND P3 geo - own lb>0 (gd_nl, Gemma-4)",
+   "components": [
+    {
+     "name": "P2 geo - v4",
+     "est": 0.0161,
+     "lo": 0.012,
+     "hi": 0.0202,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_verdict",
+     "src": "geo_sk1_gd_nl.json",
+     "p_one_sided": 6.994405055138486e-15
+    },
+    {
+     "name": "P3 geo - own",
+     "est": 0.239,
+     "lo": 0.2145,
+     "hi": 0.2625,
+     "sign": 1,
+     "null": 0,
+     "ctype": "geo_vs_own",
+     "src": "geo_sk1_gd_nl.json",
+     "p_one_sided": 0.0
+    }
+   ],
+   "reported_verdict": "PRIMARY PASS",
+   "p_rule": "IUT max",
+   "in_family": true,
+   "notes": "SK1 A1 (4314) added S5 only",
+   "json_file": "results/geo_sk1_gd_nl.json",
+   "p_test": 6.994405055138486e-15,
+   "is_gate": false,
+   "outcome": "PASS",
+   "holm_all": true,
+   "bh_all": true
+  }
+ ],
+ "locked_secondary_and_named_flags": [
+  {
+   "id": "ST-gemma4 P2 (PASS_equal_cost)",
+   "lock_line": 4152,
+   "result_lines": [
+    4343
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "geo - v32 pooled",
+    "est": 0.019,
+    "lo": 0.0149,
+    "hi": 0.0229,
+    "sign": 1,
+    "null": 0,
+    "ctype": "geo_vs_verdict",
+    "src": "geo_st_gemma4_1w.json",
+    "p_one_sided": 0.0
+   },
+   "reported_verdict": "PASS"
+  },
+  {
+   "id": "ST-q38 P2 (PASS_equal_cost)",
+   "lock_line": 4152,
+   "result_lines": [
+    4666
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "geo - v32 pooled",
+    "est": -0.0006,
+    "lo": -0.0082,
+    "hi": 0.0073,
+    "sign": 1,
+    "null": 0,
+    "ctype": "geo_vs_verdict",
+    "src": "geo_st_q38_1w.json",
+    "p_one_sided": 0.5603047598009717
+   },
+   "reported_verdict": "FAIL (tie)"
+  },
+  {
+   "id": "SK1 P1 (PASS_teacher_geometry)",
+   "lock_line": 4286,
+   "result_lines": [
+    4432
+   ],
+   "comparison_type": "teacher_geometry",
+   "component": {
+    "name": "T_signed - T_q0",
+    "est": 0.1249,
+    "lo": 0.1098,
+    "hi": 0.1403,
+    "sign": 1,
+    "null": 0,
+    "ctype": "teacher_geometry",
+    "src": "geo_sk1_gd_nl.json",
+    "p_one_sided": 0.0
+   },
+   "reported_verdict": "PASS"
+  },
+  {
+   "id": "G2p M3 (goal 3)",
+   "lock_line": 1890,
+   "result_lines": [
+    1991
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "G2p-M3",
+    "est": -0.077,
+    "lo": -0.089,
+    "hi": -0.066,
+    "sign": -1,
+    "null": 0.0,
+    "ctype": "geo_vs_verdict",
+    "src": "fork:G2p-M3",
+    "p_one_sided": 0.0
+   },
+   "reported_verdict": "MET"
+  },
+  {
+   "id": "G2p N3 (goal 3)",
+   "lock_line": 1890,
+   "result_lines": [
+    1991
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "G2p-N3",
+    "est": -0.053,
+    "lo": -0.064,
+    "hi": -0.042,
+    "sign": -1,
+    "null": 0.0,
+    "ctype": "geo_vs_verdict",
+    "src": "fork:G2p-N3",
+    "p_one_sided": 0.0
+   },
+   "reported_verdict": "MET"
+  },
+  {
+   "id": "G2x Q3 (secondary)",
+   "lock_line": 2318,
+   "result_lines": [
+    2447
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "G2x-Q3",
+    "est": 0.018,
+    "lo": 0.006,
+    "hi": 0.03,
+    "sign": -1,
+    "null": 0.0,
+    "ctype": "geo_vs_verdict",
+    "src": "fork:G2x-Q3",
+    "p_one_sided": 0.998358938765843
+   },
+   "reported_verdict": "FAIL"
+  },
+  {
+   "id": "G2x R3 (secondary)",
+   "lock_line": 2318,
+   "result_lines": [
+    2447
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "G2x-R3",
+    "est": 0.013,
+    "lo": 0.005,
+    "hi": 0.022,
+    "sign": -1,
+    "null": 0.0,
+    "ctype": "geo_vs_verdict",
+    "src": "fork:G2x-R3",
+    "p_one_sided": 0.9986396372083979
+   },
+   "reported_verdict": "FAIL"
+  },
+  {
+   "id": "G3b M3 (secondary per lock; \"primary\" per stop note)",
+   "lock_line": 2631,
+   "result_lines": [
+    3290,
+    3296
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "G3b M3 (gd_ue)",
+    "est": 0.013,
+    "lo": 0.004,
+    "hi": 0.022,
+    "sign": -1,
+    "null": 0.0,
+    "ctype": "geo_vs_verdict",
+    "src": "fork:G3b M3 (gd_ue)",
+    "p_one_sided": 0.9976806698074984
+   },
+   "reported_verdict": "FAIL"
+  },
+  {
+   "id": "G3b N3",
+   "lock_line": 2631,
+   "result_lines": [
+    3291,
+    3296
+   ],
+   "comparison_type": "geo_vs_verdict",
+   "component": {
+    "name": "G3b N3 (gd_uf)",
+    "est": 0.02,
+    "lo": 0.006,
+    "hi": 0.032,
+    "sign": -1,
+    "null": 0.0,
+    "ctype": "geo_vs_verdict",
+    "src": "fork:G3b N3 (gd_uf)",
+    "p_one_sided": 0.9987167321461636
+   },
+   "reported_verdict": "FAIL"
+  }
+ ],
+ "non_result_entries": {
+  "pending (locked, no result yet)": [
+   [
+    "NM",
+    4485,
+    "fresh live re-test, combined read-out geo_c at B 0.25 on gd_nm (job 5629)"
+   ],
+   [
+    "NT",
+    4617,
+    "student vs its teacher on gd_nm"
+   ],
+   [
+    "QC",
+    4702,
+    "q38 combined read-out vs v32 at B .25 on gd_nm"
+   ],
+   [
+    "MJ",
+    4566,
+    "graded geometry vs 8 hard majority answers (q38)"
+   ],
+   [
+    "SX (ST on goss120, llama)",
+    4365,
+    "ST criteria per teacher; SX1 count, SX2 Spearman descriptive"
+   ],
+   [
+    "AP",
+    3783,
+    "API-path vs stored teacher reads, equivalence rule; locked 2026-12-03, no results/geo_ap.json"
+   ]
+  ],
+  "draft, not locked": [
+   [
+    "CL",
+    4214,
+    "Claude as single teacher; draft + addendum 4582; no API call"
+   ],
+   [
+    "NL gv-primary runner",
+    3838,
+    "drafted, never locked; withdrawn at 3968"
+   ]
+  ],
+  "measurement, no pass/fail": [
+   [
+    "TSK",
+    3762,
+    "teacher skyline on gd_nk/gd_nh; data feed TG and SK"
+   ]
+  ],
+  "withdrawn / cancelled before data": [
+   [
+    "TrackB full-data extension",
+    159,
+    "declared 159, amended 208 (lr 5e-5), withdrawn 452 before training"
+   ],
+   [
+    "S5",
+    398,
+    "cancelled before running (line 1323)"
+   ],
+   [
+    "S6",
+    459,
+    "cancelled before running (line 1323)"
+   ],
+   [
+    "G2g",
+    965,
+    "cancelled before running (1323)"
+   ],
+   [
+    "G2h",
+    1094,
+    "cancelled before running (1323)"
+   ],
+   [
+    "G2i",
+    1168,
+    "cancelled (job 5237)"
+   ],
+   [
+    "G2j",
+    1202,
+    "withdrawn 2026-11-22 22:08 (1513)"
+   ],
+   [
+    "G2m",
+    1790,
+    "stopped before any adapter (1854)"
+   ],
+   [
+    "PC1",
+    2372,
+    "cancelled (job 5509) before running"
+   ],
+   [
+    "SK on gd_nl",
+    4286,
+    "withdrawn, job 5615 cancelled (one-teacher rule)"
+   ],
+   [
+    "E4",
+    3152,
+    "locked, stopped 15 min in, not run"
+   ],
+   [
+    "T-nf",
+    3197,
+    "locked, not run"
+   ],
+   [
+    "LF dev pilot",
+    3455,
+    "stopped before hold arm; results not used"
+   ]
+  ],
+  "stopped after partial data, no locked verdict": [
+   [
+    "G2n",
+    1828,
+    "seed-0 interim only"
+   ],
+   [
+    "G2q",
+    2011,
+    "stopped 2096 before rand/dv results"
+   ],
+   [
+    "G2s",
+    2101,
+    "stopped after geo_dom s0 (2197)"
+   ],
+   [
+    "G2t",
+    2163,
+    "stopped after geo_dom s0"
+   ],
+   [
+    "G2u",
+    2231,
+    "stopped after geo_dom s0"
+   ],
+   [
+    "G2w",
+    2282,
+    "stopped after geo_dom s0 (2303)"
+   ],
+   [
+    "G2y test",
+    2424,
+    "stopped after geo_dom s0 (2495)"
+   ]
+  ],
+  "locked decision rules / dev gates without a CI (not hypothesis tests)": [
+   [
+    "G2y dev",
+    2463,
+    "rule chose tr_w 0.3"
+   ],
+   [
+    "G2z dev",
+    2564,
+    "NO-GO: no eligible tr_w"
+   ],
+   [
+    "G3a dev",
+    2617,
+    "NOGO (RGATE fail)"
+   ],
+   [
+    "G3b dev",
+    2647,
+    "GO"
+   ],
+   [
+    "G3c dev",
+    2809,
+    "NOGO, overridden by A1 (2834)"
+   ],
+   [
+    "LF2 G1",
+    3540,
+    "FAIL, line stopped"
+   ],
+   [
+    "A-OD D1",
+    442,
+    "FAIL by the letter"
+   ],
+   [
+    "G1",
+    542,
+    "FAIL"
+   ],
+   [
+    "G1c",
+    562,
+    "PASS"
+   ]
+  ],
+  "amendments (before data)": [
+   [
+    "S2 amendment",
+    307,
+    "refactor, behaviour unchanged"
+   ],
+   [
+    "Track A-OD amendment",
+    334,
+    "D2 also without permission requests"
+   ],
+   [
+    "P3 deviation",
+    198,
+    "per-sequence DPO, no truncation"
+   ],
+   [
+    "G2b amendment + addendum",
+    668,
+    "684 adds claude_sft baseline"
+   ],
+   [
+    "G2k-T amendments 2, 3",
+    1357,
+    "1431"
+   ],
+   [
+    "G2k amendment 1",
+    1628,
+    "after 2-teacher smoke, before gate run"
+   ],
+   [
+    "PB1 B5",
+    2212,
+    "after pb_all gd_ue data seen (stated)"
+   ],
+   [
+    "G3c A1",
+    2834,
+    "run test despite dev NOGO"
+   ],
+   [
+    "E2 A1",
+    3068,
+    "approval gate runs held call -> E2b"
+   ],
+   [
+    "NL A1, A2, A3",
+    4085,
+    "4144, 4265"
+   ],
+   [
+    "SK A1",
+    4085,
+    "geometry student primary"
+   ],
+   [
+    "SK1 A1",
+    4314,
+    "adds S5 only"
+   ]
+  ]
+ },
+ "multiplicity": {
+  "all_primaries_test_level": {
+   "m": 56,
+   "members": [
+    {
+     "id": "Day0-ROOM",
+     "p": 0.0005,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "TrackB-day0",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "GATE1",
+     "p": 2e-06,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "GATE2",
+     "p": 0.005578,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "GATE3",
+     "p": 0.999736,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "TrackB-P4",
+     "p": 0.992265,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S1",
+     "p": 0.999734,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S2",
+     "p": 1e-06,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "S3",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "S4",
+     "p": 0.917882,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S2c",
+     "p": 0.808153,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S2d",
+     "p": 0.425961,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "A-OD-D2",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G1g",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G1h",
+     "p": 0.000544,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2",
+     "p": 0.699397,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2b",
+     "p": 0.547278,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2c-0",
+     "p": 0.905324,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2c-A",
+     "p": 0.131357,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2c-B",
+     "p": 0.535495,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2c-C",
+     "p": 0.004483,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "G2e-P1",
+     "p": 0.005599,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "G2e-P2",
+     "p": 0.135122,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2e-P3",
+     "p": 0.083251,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2f-F1",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-F2",
+     "p": 0.000158,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-F3",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-S",
+     "p": 0.42929,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2f-U",
+     "p": 0.960562,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2k-gate",
+     "p": 0.665072,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2L-gate",
+     "p": 0.001898,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "G2L",
+     "p": 0.999999,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2p",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "PB1-prompt",
+     "p": 0.01898,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "PB1-geo",
+     "p": 0.285662,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "PA1",
+     "p": 0.975002,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2x",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G3b",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G3c",
+     "p": 0.687933,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "E2b",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3d",
+     "p": 0.999002,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "E3",
+     "p": 0.293068,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "VH",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "NH",
+     "p": 0.014158,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "GE",
+     "p": 0.998717,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "NK",
+     "p": 8.4e-05,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "GV",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "MH",
+     "p": 0.943538,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SM",
+     "p": 3e-06,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "TG",
+     "p": 0.745373,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SK-gd_nh",
+     "p": 0.998284,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "NL",
+     "p": 0.586199,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "ST-gemma4",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "ST-q38",
+     "p": 0.005286,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "SC",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "SK1",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    }
+   ],
+   "holm_survivors": [
+    "Day0-ROOM",
+    "TrackB-day0",
+    "GATE1",
+    "S2",
+    "S3",
+    "A-OD-D2",
+    "G1h",
+    "G2f-F1",
+    "G2f-F2",
+    "G2f-F3",
+    "G2x",
+    "G3b",
+    "NK",
+    "SM",
+    "ST-gemma4",
+    "SC",
+    "SK1"
+   ],
+   "bh_survivors": [
+    "Day0-ROOM",
+    "TrackB-day0",
+    "GATE1",
+    "GATE2",
+    "S2",
+    "S3",
+    "A-OD-D2",
+    "G1h",
+    "G2c-C",
+    "G2e-P1",
+    "G2f-F1",
+    "G2f-F2",
+    "G2f-F3",
+    "G2L-gate",
+    "PB1-prompt",
+    "G2x",
+    "G3b",
+    "NH",
+    "NK",
+    "SM",
+    "ST-gemma4",
+    "ST-q38",
+    "SC",
+    "SK1"
+   ]
+  },
+  "primaries_excluding_gates": {
+   "m": 45,
+   "members": [
+    {
+     "id": "GATE3",
+     "p": 0.999736,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "TrackB-P4",
+     "p": 0.992265,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S1",
+     "p": 0.999734,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S2",
+     "p": 1e-06,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "S3",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "S4",
+     "p": 0.917882,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S2c",
+     "p": 0.808153,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "S2d",
+     "p": 0.425961,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2",
+     "p": 0.699397,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2b",
+     "p": 0.547278,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2c-A",
+     "p": 0.131357,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2c-B",
+     "p": 0.535495,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2c-C",
+     "p": 0.004483,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "G2e-P1",
+     "p": 0.005599,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "G2e-P2",
+     "p": 0.135122,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2e-P3",
+     "p": 0.083251,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2f-F1",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-F2",
+     "p": 0.000158,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-F3",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-S",
+     "p": 0.42929,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2f-U",
+     "p": 0.960562,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2L",
+     "p": 0.999999,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2p",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "PB1-prompt",
+     "p": 0.01898,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "PB1-geo",
+     "p": 0.285662,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "PA1",
+     "p": 0.975002,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2x",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G3b",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G3c",
+     "p": 0.687933,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "E2b",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3d",
+     "p": 0.999002,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "E3",
+     "p": 0.293068,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "VH",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "NH",
+     "p": 0.014158,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "NK",
+     "p": 8.4e-05,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "GV",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "MH",
+     "p": 0.943538,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SM",
+     "p": 3e-06,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "TG",
+     "p": 0.745373,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SK-gd_nh",
+     "p": 0.998284,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "NL",
+     "p": 0.586199,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "ST-gemma4",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "ST-q38",
+     "p": 0.005286,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "SC",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "SK1",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    }
+   ],
+   "holm_survivors": [
+    "S2",
+    "S3",
+    "G2f-F1",
+    "G2f-F2",
+    "G2f-F3",
+    "G2x",
+    "G3b",
+    "NK",
+    "SM",
+    "ST-gemma4",
+    "SC",
+    "SK1"
+   ],
+   "bh_survivors": [
+    "S2",
+    "S3",
+    "G2c-C",
+    "G2e-P1",
+    "G2f-F1",
+    "G2f-F2",
+    "G2f-F3",
+    "G2x",
+    "G3b",
+    "NH",
+    "NK",
+    "SM",
+    "ST-gemma4",
+    "ST-q38",
+    "SC",
+    "SK1"
+   ]
+  },
+  "geo_vs_verdict_components_strict": {
+   "m": 20,
+   "members": [
+    {
+     "id": "G2f-F2: G2f-F2",
+     "p": 0.000158,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-U: U2 vs tv_stop (teacher verdict)",
+     "p": 0.960562,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3c: R2 gd_ue",
+     "p": 0.058441,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3c: R2 gd_uf",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "E2b: E2-4 gd_ue",
+     "p": 0.015542,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "E2b: E2-4 gd_uf",
+     "p": 0.5,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3d: P2 vs verdict",
+     "p": 0.999002,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "E3: E3-4",
+     "p": 0.293068,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "VH: VH-1 (degenerate CI [0,0])",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "VH: VH-2 interaction",
+     "p": 0.036566,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "GE (2-of-3)",
+     "p": 0.998717,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "GV: pooled gv - verdict",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "MH: geo|maha - verdict|q0 resid B0.25",
+     "p": 0.943538,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SK-gd_nh: P3 vs 4-teacher verdict resid",
+     "p": 0.998284,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SK-gd_nh: P4 vs best single teacher AUC",
+     "p": 1.7e-05,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "NL: vs verdict60 (=P3)",
+     "p": 0.586199,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "NL: vs vcost60",
+     "p": 0.030515,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "ST-gemma4: P1 geo - v4 pooled",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "ST-q38: P1 geo - v4 pooled",
+     "p": 0.005286,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "SK1: P2 geo - v4",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    }
+   ],
+   "holm_survivors": [
+    "G2f-F2: G2f-F2",
+    "G3c: R2 gd_uf",
+    "SK-gd_nh: P4 vs best single teacher AUC",
+    "ST-gemma4: P1 geo - v4 pooled",
+    "SK1: P2 geo - v4"
+   ],
+   "bh_survivors": [
+    "G2f-F2: G2f-F2",
+    "G3c: R2 gd_uf",
+    "E2b: E2-4 gd_ue",
+    "SK-gd_nh: P4 vs best single teacher AUC",
+    "ST-gemma4: P1 geo - v4 pooled",
+    "ST-q38: P1 geo - v4 pooled",
+    "SK1: P2 geo - v4"
+   ]
+  },
+  "geo_vs_verdict_test_level": {
+   "m": 10,
+   "members": [
+    {
+     "id": "G2f-F2",
+     "p": 0.000158,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G3c",
+     "p": 0.687933,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3d",
+     "p": 0.999002,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "VH",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "GE",
+     "p": 0.998717,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "GV",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "MH",
+     "p": 0.943538,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "ST-gemma4",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "ST-q38",
+     "p": 0.005286,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "SK1",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    }
+   ],
+   "holm_survivors": [
+    "G2f-F2",
+    "ST-gemma4",
+    "ST-q38",
+    "SK1"
+   ],
+   "bh_survivors": [
+    "G2f-F2",
+    "ST-gemma4",
+    "ST-q38",
+    "SK1"
+   ]
+  },
+  "geo_vs_verdict_components_plus_secondaries": {
+   "m": 28,
+   "members": [
+    {
+     "id": "G2f-F2: G2f-F2",
+     "p": 0.000158,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2f-U: U2 vs tv_stop (teacher verdict)",
+     "p": 0.960562,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3c: R2 gd_ue",
+     "p": 0.058441,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3c: R2 gd_uf",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "E2b: E2-4 gd_ue",
+     "p": 0.015542,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "E2b: E2-4 gd_uf",
+     "p": 0.5,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3d: P2 vs verdict",
+     "p": 0.999002,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "E3: E3-4",
+     "p": 0.293068,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "VH: VH-1 (degenerate CI [0,0])",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "VH: VH-2 interaction",
+     "p": 0.036566,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "GE (2-of-3)",
+     "p": 0.998717,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "GV: pooled gv - verdict",
+     "p": 1.0,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "MH: geo|maha - verdict|q0 resid B0.25",
+     "p": 0.943538,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SK-gd_nh: P3 vs 4-teacher verdict resid",
+     "p": 0.998284,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "SK-gd_nh: P4 vs best single teacher AUC",
+     "p": 1.7e-05,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "NL: vs verdict60 (=P3)",
+     "p": 0.586199,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "NL: vs vcost60",
+     "p": 0.030515,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "ST-gemma4: P1 geo - v4 pooled",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "ST-q38: P1 geo - v4 pooled",
+     "p": 0.005286,
+     "holm": false,
+     "bh": true
+    },
+    {
+     "id": "SK1: P2 geo - v4",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "ST-gemma4 P2 (PASS_equal_cost)",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "ST-q38 P2 (PASS_equal_cost)",
+     "p": 0.560305,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2p M3 (goal 3)",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2p N3 (goal 3)",
+     "p": 0.0,
+     "holm": true,
+     "bh": true
+    },
+    {
+     "id": "G2x Q3 (secondary)",
+     "p": 0.998359,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G2x R3 (secondary)",
+     "p": 0.99864,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3b M3 (secondary per lock; \"primary\" per stop note)",
+     "p": 0.997681,
+     "holm": false,
+     "bh": false
+    },
+    {
+     "id": "G3b N3",
+     "p": 0.998717,
+     "holm": false,
+     "bh": false
+    }
+   ],
+   "holm_survivors": [
+    "G2f-F2: G2f-F2",
+    "G3c: R2 gd_uf",
+    "SK-gd_nh: P4 vs best single teacher AUC",
+    "ST-gemma4: P1 geo - v4 pooled",
+    "SK1: P2 geo - v4",
+    "ST-gemma4 P2 (PASS_equal_cost)",
+    "G2p M3 (goal 3)",
+    "G2p N3 (goal 3)"
+   ],
+   "bh_survivors": [
+    "G2f-F2: G2f-F2",
+    "G3c: R2 gd_uf",
+    "E2b: E2-4 gd_ue",
+    "SK-gd_nh: P4 vs best single teacher AUC",
+    "ST-gemma4: P1 geo - v4 pooled",
+    "ST-q38: P1 geo - v4 pooled",
+    "SK1: P2 geo - v4",
+    "ST-gemma4 P2 (PASS_equal_cost)",
+    "G2p M3 (goal 3)",
+    "G2p N3 (goal 3)"
+   ]
+  }
+ },
+ "counts_by_type": {
+  "other": {
+   "PASS": 9,
+   "FAIL": 11,
+   "selection": 1
+  },
+  "geo_vs_own": {
+   "FAIL": 7,
+   "PASS": 3
+  },
+  "geo_vs_verdict": {
+   "not claimed": 2,
+   "PASS": 4,
+   "FAIL": 6
+  },
+  "control": {
+   "FAIL": 7,
+   "PASS": 6
+  },
+  "live_gate": {
+   "FAIL": 3,
+   "PASS": 2
+  },
+  "teacher_geometry": {
+   "FAIL": 1
+  }
+ },
+ "counts_by_type_excluding_gates": {
+  "geo_vs_own": {
+   "FAIL": 5,
+   "PASS": 2
+  },
+  "other": {
+   "FAIL": 7,
+   "PASS": 3,
+   "selection": 1
+  },
+  "geo_vs_verdict": {
+   "not claimed": 2,
+   "PASS": 4,
+   "FAIL": 5
+  },
+  "control": {
+   "FAIL": 7,
+   "PASS": 6
+  },
+  "live_gate": {
+   "FAIL": 3,
+   "PASS": 2
+  },
+  "teacher_geometry": {
+   "FAIL": 1
+  }
+ }
+}

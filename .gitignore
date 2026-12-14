@@ -1,0 +1,4 @@
+# the paper draft stays private (anonymous review)
+paper/
+__pycache__/
+*.pyc

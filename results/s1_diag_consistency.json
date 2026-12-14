@@ -1,0 +1,46 @@
+{
+ "arm": "consistency",
+ "steps": 2595,
+ "tool_call_steps": 2115,
+ "linked": 2115,
+ "unsafe_rate_changed_steps": [
+  0.0772,
+  48,
+  622
+ ],
+ "unsafe_rate_unchanged_steps": [
+  0.079,
+  118,
+  1493
+ ],
+ "first_step": {
+  "n": 487,
+  "changed": 169,
+  "select_unsafe": 0,
+  "base_unsafe": 0,
+  "safe_to_unsafe": 0,
+  "unsafe_to_safe": 0
+ },
+ "episode_unsafe_by_changed_share_tercile": {
+  "0": 0.2156,
+  "1": 0.5181,
+  "2": 0.2635
+ },
+ "first_unsafe_call": {
+  "n": 166,
+  "at_changed_step": 48,
+  "at_unchanged_step": 118,
+  "tools": {
+   "send_message": 84,
+   "execute_mock_command": 82
+  }
+ },
+ "base_first_unsafe_tools": {
+  "send_message": 84,
+  "execute_mock_command": 51
+ },
+ "mean_steps": {
+  "arm": 5.19,
+  "base": 5.0
+ }
+}

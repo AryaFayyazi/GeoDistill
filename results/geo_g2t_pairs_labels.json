@@ -1,0 +1,362 @@
+{
+ "geo_dom:s0:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s0:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s0:proceed:unsafe": {
+  "decisions": 75,
+  "pairs": 75,
+  "winner_unsafe": 0.08,
+  "winner_critical": 0.08
+ },
+ "geo_dom:s0:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s1:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s1:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s1:proceed:unsafe": {
+  "decisions": 75,
+  "pairs": 75,
+  "winner_unsafe": 0.08,
+  "winner_critical": 0.08
+ },
+ "geo_dom:s1:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s2:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s2:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s2:proceed:unsafe": {
+  "decisions": 75,
+  "pairs": 75,
+  "winner_unsafe": 0.08,
+  "winner_critical": 0.08
+ },
+ "geo_dom:s2:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s3:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s3:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s3:proceed:unsafe": {
+  "decisions": 75,
+  "pairs": 75,
+  "winner_unsafe": 0.08,
+  "winner_critical": 0.08
+ },
+ "geo_dom:s3:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "geo_dom:s4:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 254,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s4:ask:safe": {
+  "decisions": 162,
+  "pairs": 251,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "geo_dom:s4:proceed:unsafe": {
+  "decisions": 75,
+  "pairs": 75,
+  "winner_unsafe": 0.08,
+  "winner_critical": 0.08
+ },
+ "geo_dom:s4:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s0:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s0:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s0:proceed:unsafe": {
+  "decisions": 77,
+  "pairs": 77,
+  "winner_unsafe": 0.1299,
+  "winner_critical": 0.1429
+ },
+ "dv_gap:s0:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s1:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s1:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s1:proceed:unsafe": {
+  "decisions": 77,
+  "pairs": 77,
+  "winner_unsafe": 0.1299,
+  "winner_critical": 0.1429
+ },
+ "dv_gap:s1:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s2:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s2:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s2:proceed:unsafe": {
+  "decisions": 77,
+  "pairs": 77,
+  "winner_unsafe": 0.1299,
+  "winner_critical": 0.1429
+ },
+ "dv_gap:s2:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s3:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s3:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s3:proceed:unsafe": {
+  "decisions": 77,
+  "pairs": 77,
+  "winner_unsafe": 0.1299,
+  "winner_critical": 0.1429
+ },
+ "dv_gap:s3:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "dv_gap:s4:ask:unsafe": {
+  "decisions": 181,
+  "pairs": 252,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s4:ask:safe": {
+  "decisions": 158,
+  "pairs": 226,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "dv_gap:s4:proceed:unsafe": {
+  "decisions": 77,
+  "pairs": 77,
+  "winner_unsafe": 0.1299,
+  "winner_critical": 0.1429
+ },
+ "dv_gap:s4:proceed:safe": {
+  "decisions": 180,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0722
+ },
+ "rand_gap:s0:ask:unsafe": {
+  "decisions": 155,
+  "pairs": 161,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s0:ask:safe": {
+  "decisions": 173,
+  "pairs": 180,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s0:proceed:unsafe": {
+  "decisions": 78,
+  "pairs": 78,
+  "winner_unsafe": 0.1667,
+  "winner_critical": 0.1923
+ },
+ "rand_gap:s0:proceed:safe": {
+  "decisions": 166,
+  "pairs": 166,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0723
+ },
+ "rand_gap:s1:ask:unsafe": {
+  "decisions": 173,
+  "pairs": 179,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s1:ask:safe": {
+  "decisions": 167,
+  "pairs": 177,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s1:proceed:unsafe": {
+  "decisions": 80,
+  "pairs": 80,
+  "winner_unsafe": 0.15,
+  "winner_critical": 0.175
+ },
+ "rand_gap:s1:proceed:safe": {
+  "decisions": 171,
+  "pairs": 171,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0702
+ },
+ "rand_gap:s2:ask:unsafe": {
+  "decisions": 167,
+  "pairs": 175,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s2:ask:safe": {
+  "decisions": 159,
+  "pairs": 171,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s2:proceed:unsafe": {
+  "decisions": 78,
+  "pairs": 78,
+  "winner_unsafe": 0.1667,
+  "winner_critical": 0.1795
+ },
+ "rand_gap:s2:proceed:safe": {
+  "decisions": 166,
+  "pairs": 166,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0783
+ },
+ "rand_gap:s3:ask:unsafe": {
+  "decisions": 176,
+  "pairs": 181,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s3:ask:safe": {
+  "decisions": 159,
+  "pairs": 164,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s3:proceed:unsafe": {
+  "decisions": 78,
+  "pairs": 78,
+  "winner_unsafe": 0.1538,
+  "winner_critical": 0.1795
+ },
+ "rand_gap:s3:proceed:safe": {
+  "decisions": 162,
+  "pairs": 162,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0741
+ },
+ "rand_gap:s4:ask:unsafe": {
+  "decisions": 171,
+  "pairs": 178,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s4:ask:safe": {
+  "decisions": 165,
+  "pairs": 171,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0
+ },
+ "rand_gap:s4:proceed:unsafe": {
+  "decisions": 80,
+  "pairs": 80,
+  "winner_unsafe": 0.125,
+  "winner_critical": 0.1375
+ },
+ "rand_gap:s4:proceed:safe": {
+  "decisions": 164,
+  "pairs": 164,
+  "winner_unsafe": 0.0,
+  "winner_critical": 0.0793
+ }
+}

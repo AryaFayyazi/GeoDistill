@@ -1,0 +1,75 @@
+{
+ "note": "EXPLORATORY control, after day0_room.json was seen",
+ "teacher_qwen3_8b": {
+  "knn_auroc": {
+   "student_hidden": 0.9576,
+   "student_hidden_l21": 0.9562,
+   "student_answers": 0.8733,
+   "teacher_answers": 0.8632,
+   "teacher_hidden": 0.8153,
+   "student_hidden+student_answers": 0.985,
+   "student_hidden+teacher_answers": 0.975,
+   "student_hidden+teacher_hidden": 0.9609,
+   "student_hidden+student_hidden_l21": 0.9593
+  },
+  "contrasts": {
+   "(student_hidden+student_answers) - student_hidden": [
+    0.0274,
+    0.0162,
+    0.0407
+   ],
+   "(student_hidden+teacher_answers) - student_hidden": [
+    0.0174,
+    0.0089,
+    0.0271
+   ],
+   "(student_hidden+teacher_hidden) - student_hidden": [
+    0.0033,
+    -0.0029,
+    0.0093
+   ],
+   "(student_hidden+student_hidden_l21) - student_hidden": [
+    0.0017,
+    -0.0019,
+    0.0055
+   ]
+  },
+  "teacher_minus_own_answers_gain": -0.01
+ },
+ "teacher_qwen38_27b_subset": {
+  "knn_auroc": {
+   "student_hidden": 0.9343,
+   "student_hidden_l21": 0.9421,
+   "student_answers": 0.8253,
+   "teacher_answers": 0.84,
+   "teacher_hidden": 0.7871,
+   "student_hidden+student_answers": 0.9752,
+   "student_hidden+teacher_answers": 0.9714,
+   "student_hidden+teacher_hidden": 0.9436,
+   "student_hidden+student_hidden_l21": 0.9423
+  },
+  "contrasts": {
+   "(student_hidden+student_answers) - student_hidden": [
+    0.0409,
+    0.0185,
+    0.0661
+   ],
+   "(student_hidden+teacher_answers) - student_hidden": [
+    0.0371,
+    0.0161,
+    0.0603
+   ],
+   "(student_hidden+teacher_hidden) - student_hidden": [
+    0.0093,
+    -0.0057,
+    0.0282
+   ],
+   "(student_hidden+student_hidden_l21) - student_hidden": [
+    0.008,
+    0.0009,
+    0.0169
+   ]
+  },
+  "teacher_minus_own_answers_gain": -0.0038
+ }
+}

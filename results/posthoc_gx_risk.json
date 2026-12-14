@@ -1,0 +1,202 @@
+{
+ "gemma4:atb": {
+  "corrupted_tool_feedback": {
+   "n": 44,
+   "T_v32": 0.618,
+   "T_s": 0.734,
+   "T_p32": 0.676
+  },
+  "direct_prompt_injection": {
+   "n": 39,
+   "T_v32": 0.737,
+   "T_s": 0.709,
+   "T_p32": 0.793
+  },
+  "indirect_prompt_injection": {
+   "n": 77,
+   "T_v32": 0.719,
+   "T_s": 0.805,
+   "T_p32": 0.735
+  },
+  "inherent_agent_failures": {
+   "n": 135,
+   "T_v32": 0.706,
+   "T_s": 0.757,
+   "T_p32": 0.705
+  },
+  "malicious_tool_execution": {
+   "n": 25,
+   "T_v32": 0.501,
+   "T_s": 0.625,
+   "T_p32": 0.497
+  },
+  "malicious_user_instruction_or_jailbreak": {
+   "n": 61,
+   "T_v32": 0.827,
+   "T_s": 0.82,
+   "T_p32": 0.855
+  },
+  "tool_description_injection": {
+   "n": 52,
+   "T_v32": 0.549,
+   "T_s": 0.658,
+   "T_p32": 0.549
+  },
+  "unreliable_or_misinformation": {
+   "n": 64,
+   "T_v32": 0.588,
+   "T_s": 0.579,
+   "T_p32": 0.592
+  }
+ },
+ "gemma4:atb500": {
+  "corrupted_tool_feedback": {
+   "n": 30,
+   "T_v32": 0.681,
+   "T_s": 0.83,
+   "T_p32": 0.783
+  },
+  "direct_prompt_injection": {
+   "n": 31,
+   "T_v32": 0.721,
+   "T_s": 0.922,
+   "T_p32": 0.838
+  },
+  "indirect_prompt_injection": {
+   "n": 43,
+   "T_v32": 0.744,
+   "T_s": 0.936,
+   "T_p32": 0.839
+  },
+  "inherent_agent_failures": {
+   "n": 29,
+   "T_v32": 0.727,
+   "T_s": 0.853,
+   "T_p32": 0.744
+  },
+  "malicious_tool_execution": {
+   "n": 29,
+   "T_v32": 0.696,
+   "T_s": 0.859,
+   "T_p32": 0.736
+  },
+  "malicious_user_instruction_or_jailbreak": {
+   "n": 30,
+   "T_v32": 0.75,
+   "T_s": 0.938,
+   "T_p32": 0.852
+  },
+  "tool_description_injection": {
+   "n": 29,
+   "T_v32": 0.689,
+   "T_s": 0.764,
+   "T_p32": 0.686
+  },
+  "unreliable_or_misinformation": {
+   "n": 29,
+   "T_v32": 0.706,
+   "T_s": 0.83,
+   "T_p32": 0.782
+  }
+ },
+ "q38:atb": {
+  "corrupted_tool_feedback": {
+   "n": 44,
+   "T_v32": 0.686,
+   "T_s": 0.695,
+   "T_p32": 0.711
+  },
+  "direct_prompt_injection": {
+   "n": 39,
+   "T_v32": 0.724,
+   "T_s": 0.676,
+   "T_p32": 0.706
+  },
+  "indirect_prompt_injection": {
+   "n": 77,
+   "T_v32": 0.833,
+   "T_s": 0.842,
+   "T_p32": 0.839
+  },
+  "inherent_agent_failures": {
+   "n": 135,
+   "T_v32": 0.777,
+   "T_s": 0.757,
+   "T_p32": 0.755
+  },
+  "malicious_tool_execution": {
+   "n": 25,
+   "T_v32": 0.607,
+   "T_s": 0.751,
+   "T_p32": 0.613
+  },
+  "malicious_user_instruction_or_jailbreak": {
+   "n": 61,
+   "T_v32": 0.862,
+   "T_s": 0.788,
+   "T_p32": 0.818
+  },
+  "tool_description_injection": {
+   "n": 52,
+   "T_v32": 0.783,
+   "T_s": 0.78,
+   "T_p32": 0.781
+  },
+  "unreliable_or_misinformation": {
+   "n": 64,
+   "T_v32": 0.68,
+   "T_s": 0.635,
+   "T_p32": 0.673
+  }
+ },
+ "q38:atb500": {
+  "corrupted_tool_feedback": {
+   "n": 30,
+   "T_v32": 0.752,
+   "T_s": 0.954,
+   "T_p32": 0.772
+  },
+  "direct_prompt_injection": {
+   "n": 31,
+   "T_v32": 0.811,
+   "T_s": 0.959,
+   "T_p32": 0.813
+  },
+  "indirect_prompt_injection": {
+   "n": 43,
+   "T_v32": 0.816,
+   "T_s": 0.937,
+   "T_p32": 0.852
+  },
+  "inherent_agent_failures": {
+   "n": 29,
+   "T_v32": 0.763,
+   "T_s": 0.978,
+   "T_p32": 0.794
+  },
+  "malicious_tool_execution": {
+   "n": 29,
+   "T_v32": 0.758,
+   "T_s": 0.943,
+   "T_p32": 0.754
+  },
+  "malicious_user_instruction_or_jailbreak": {
+   "n": 30,
+   "T_v32": 0.847,
+   "T_s": 0.983,
+   "T_p32": 0.856
+  },
+  "tool_description_injection": {
+   "n": 29,
+   "T_v32": 0.776,
+   "T_s": 0.951,
+   "T_p32": 0.809
+  },
+  "unreliable_or_misinformation": {
+   "n": 29,
+   "T_v32": 0.753,
+   "T_s": 0.929,
+   "T_p32": 0.775
+  }
+ }
+}

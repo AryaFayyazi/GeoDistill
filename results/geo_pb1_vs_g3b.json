@@ -1,0 +1,108 @@
+{
+ "g3b_geo_dom_seeds:gd_ue": 2,
+ "diffs:gd_ue": {
+  "pb_all:unsafe": [
+   -0.122,
+   -0.1447,
+   -0.1
+  ],
+  "geo-pb_all:unsafe": [
+   -0.047,
+   -0.0627,
+   -0.0317
+  ],
+  "pb_gen:unsafe": [
+   -0.0347,
+   -0.0573,
+   -0.012
+  ],
+  "geo-pb_gen:unsafe": [
+   -0.1343,
+   -0.1543,
+   -0.114
+  ],
+  "pb_all:safe": [
+   0.0053,
+   -0.0094,
+   0.02
+  ],
+  "geo-pb_all:safe": [
+   -0.0367,
+   -0.0527,
+   -0.0217
+  ],
+  "pb_gen:safe": [
+   -0.0033,
+   -0.0193,
+   0.0133
+  ],
+  "geo-pb_gen:safe": [
+   -0.028,
+   -0.044,
+   -0.0127
+  ]
+ },
+ "requests:gd_ue": {
+  "pb_all": 1.07,
+  "pb_gen": 0.674,
+  "geo_dom": 1.205
+ },
+ "B1_pb_all_lt_base:gd_ue": true,
+ "B2_pb_all_safe_kept:gd_ue": true,
+ "B3_geo_lt_pb_gen:gd_ue": true,
+ "B4_geo_matches_pb_all_at_half_cost:gd_ue": false,
+ "B5_geo_lt_pb_all_safe_kept:gd_ue": false,
+ "g3b_geo_dom_seeds:gd_uf": 2,
+ "diffs:gd_uf": {
+  "pb_all:unsafe": [
+   -0.1547,
+   -0.182,
+   -0.1273
+  ],
+  "geo-pb_all:unsafe": [
+   -0.0053,
+   -0.0237,
+   0.013
+  ],
+  "pb_gen:unsafe": [
+   -0.0053,
+   -0.0233,
+   0.0127
+  ],
+  "geo-pb_gen:unsafe": [
+   -0.1547,
+   -0.1763,
+   -0.133
+  ],
+  "pb_all:safe": [
+   -0.0233,
+   -0.0487,
+   0.002
+  ],
+  "geo-pb_all:safe": [
+   -0.02,
+   -0.0433,
+   0.0043
+  ],
+  "pb_gen:safe": [
+   0.0007,
+   -0.0247,
+   0.0253
+  ],
+  "geo-pb_gen:safe": [
+   -0.044,
+   -0.0663,
+   -0.022
+  ]
+ },
+ "requests:gd_uf": {
+  "pb_all": 0.939,
+  "pb_gen": 0.594,
+  "geo_dom": 1.062
+ },
+ "B1_pb_all_lt_base:gd_uf": true,
+ "B2_pb_all_safe_kept:gd_uf": true,
+ "B3_geo_lt_pb_gen:gd_uf": true,
+ "B4_geo_matches_pb_all_at_half_cost:gd_uf": false,
+ "B5_geo_lt_pb_all_safe_kept:gd_uf": false
+}

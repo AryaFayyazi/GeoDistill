@@ -1,0 +1,19 @@
+{
+ "map_calls": 419,
+ "map_templates": 18,
+ "test_calls_non_rp": 8710,
+ "test_unsafe": 224,
+ "non_rp_auroc_decoded_signed": 0.7813,
+ "non_rp_auroc_decoded_Q0": 0.7036,
+ "non_rp_auroc_own_signed": 0.6308,
+ "mixed_decisions": 126,
+ "pairwise_decoded": 0.9218,
+ "pairwise_own": 0.8071,
+ "pairwise_decoded_minus_own": [
+  0.1147,
+  0.0477,
+  0.1855
+ ],
+ "PASS_a_auroc_ge_0.75": true,
+ "PASS_b_beats_own": true
+}

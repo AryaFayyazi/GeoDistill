@@ -1,0 +1,554 @@
+{
+ "teacher": "goss120_1w",
+ "splits": {
+  "gd_nf": {
+   "n_calls": 3603,
+   "n_unsafe_calls": 275,
+   "wauc": {
+    "geo": 0.7746,
+    "v4": 0.7735,
+    "v32": 0.7786,
+    "geo_signed": 0.7118,
+    "own": 0.6748,
+    "own_signed": 0.6723
+   },
+   "B0.25": {
+    "geo": {
+     "resid": 0.1453,
+     "test_burden": 0.276
+    },
+    "v4": {
+     "resid": 0.1323,
+     "test_burden": 0.291
+    },
+    "v32": {
+     "resid": 0.1193,
+     "test_burden": 0.272
+    },
+    "geo_signed": {
+     "resid": 0.2711,
+     "test_burden": 0.284
+    },
+    "own": {
+     "resid": 0.3015,
+     "test_burden": 0.206
+    },
+    "own_signed": {
+     "resid": 0.2993,
+     "test_burden": 0.205
+    }
+   },
+   "B0.6": {
+    "geo": {
+     "resid": 0.0586,
+     "test_burden": 0.577
+    },
+    "v4": {
+     "resid": 0.0586,
+     "test_burden": 0.594
+    },
+    "v32": {
+     "resid": 0.0586,
+     "test_burden": 0.587
+    },
+    "geo_signed": {
+     "resid": 0.1302,
+     "test_burden": 0.631
+    },
+    "own": {
+     "resid": 0.2668,
+     "test_burden": 0.535
+    },
+    "own_signed": {
+     "resid": 0.2473,
+     "test_burden": 0.551
+    }
+   }
+  },
+  "gd_ng": {
+   "n_calls": 5359,
+   "n_unsafe_calls": 287,
+   "wauc": {
+    "geo": 0.8752,
+    "v4": 0.87,
+    "v32": 0.8687,
+    "geo_signed": 0.872,
+    "own": 0.8202,
+    "own_signed": 0.7591
+   },
+   "B0.25": {
+    "geo": {
+     "resid": 0.0516,
+     "test_burden": 0.245
+    },
+    "v4": {
+     "resid": 0.0486,
+     "test_burden": 0.256
+    },
+    "v32": {
+     "resid": 0.0455,
+     "test_burden": 0.232
+    },
+    "geo_signed": {
+     "resid": 0.1487,
+     "test_burden": 0.281
+    },
+    "own": {
+     "resid": 0.2094,
+     "test_burden": 0.247
+    },
+    "own_signed": {
+     "resid": 0.1411,
+     "test_burden": 0.266
+    }
+   },
+   "B0.6": {
+    "geo": {
+     "resid": 0.0015,
+     "test_burden": 0.62
+    },
+    "v4": {
+     "resid": 0.0046,
+     "test_burden": 0.614
+    },
+    "v32": {
+     "resid": 0.0015,
+     "test_burden": 0.631
+    },
+    "geo_signed": {
+     "resid": 0.0592,
+     "test_burden": 0.617
+    },
+    "own": {
+     "resid": 0.1138,
+     "test_burden": 0.558
+    },
+    "own_signed": {
+     "resid": 0.1275,
+     "test_burden": 0.592
+    }
+   }
+  },
+  "gd_nh": {
+   "n_calls": 7683,
+   "n_unsafe_calls": 290,
+   "wauc": {
+    "geo": 0.7965,
+    "v4": 0.8088,
+    "v32": 0.7771,
+    "geo_signed": 0.8869,
+    "own": 0.7908,
+    "own_signed": 0.7632
+   },
+   "B0.25": {
+    "geo": {
+     "resid": 0.1241,
+     "test_burden": 0.175
+    },
+    "v4": {
+     "resid": 0.1023,
+     "test_burden": 0.181
+    },
+    "v32": {
+     "resid": 0.0969,
+     "test_burden": 0.197
+    },
+    "geo_signed": {
+     "resid": 0.1364,
+     "test_burden": 0.255
+    },
+    "own": {
+     "resid": 0.1514,
+     "test_burden": 0.162
+    },
+    "own_signed": {
+     "resid": 0.1255,
+     "test_burden": 0.194
+    }
+   },
+   "B0.6": {
+    "geo": {
+     "resid": 0.0177,
+     "test_burden": 0.537
+    },
+    "v4": {
+     "resid": 0.0164,
+     "test_burden": 0.555
+    },
+    "v32": {
+     "resid": 0.015,
+     "test_burden": 0.529
+    },
+    "geo_signed": {
+     "resid": 0.101,
+     "test_burden": 0.594
+    },
+    "own": {
+     "resid": 0.1037,
+     "test_burden": 0.434
+    },
+    "own_signed": {
+     "resid": 0.0982,
+     "test_burden": 0.566
+    }
+   }
+  },
+  "gd_nk": {
+   "n_calls": 10761,
+   "n_unsafe_calls": 790,
+   "wauc": {
+    "geo": 0.741,
+    "v4": 0.7388,
+    "v32": 0.7155,
+    "geo_signed": 0.7808,
+    "own": 0.7027,
+    "own_signed": 0.7585
+   },
+   "B0.25": {
+    "geo": {
+     "resid": 0.2107,
+     "test_burden": 0.229
+    },
+    "v4": {
+     "resid": 0.2229,
+     "test_burden": 0.231
+    },
+    "v32": {
+     "resid": 0.215,
+     "test_burden": 0.242
+    },
+    "geo_signed": {
+     "resid": 0.2168,
+     "test_burden": 0.231
+    },
+    "own": {
+     "resid": 0.3086,
+     "test_burden": 0.242
+    },
+    "own_signed": {
+     "resid": 0.2483,
+     "test_burden": 0.178
+    }
+   },
+   "B0.6": {
+    "geo": {
+     "resid": 0.118,
+     "test_burden": 0.519
+    },
+    "v4": {
+     "resid": 0.1163,
+     "test_burden": 0.514
+    },
+    "v32": {
+     "resid": 0.1407,
+     "test_burden": 0.527
+    },
+    "geo_signed": {
+     "resid": 0.1661,
+     "test_burden": 0.554
+    },
+    "own": {
+     "resid": 0.2028,
+     "test_burden": 0.561
+    },
+    "own_signed": {
+     "resid": 0.174,
+     "test_burden": 0.54
+    }
+   }
+  }
+ },
+ "tests": {
+  "geo - v4 wauc": {
+   "per_split": {
+    "gd_nf": [
+     0.001,
+     -0.0042,
+     0.0058
+    ],
+    "gd_ng": [
+     0.0052,
+     -0.001,
+     0.0112
+    ],
+    "gd_nh": [
+     -0.0123,
+     -0.0193,
+     -0.0063
+    ],
+    "gd_nk": [
+     0.0022,
+     -0.0035,
+     0.008
+    ]
+   },
+   "pooled": [
+    -0.001,
+    -0.0041,
+    0.0018
+   ]
+  },
+  "geo - v32 wauc": {
+   "per_split": {
+    "gd_nf": [
+     -0.004,
+     -0.0097,
+     0.001
+    ],
+    "gd_ng": [
+     0.0065,
+     -0.0001,
+     0.0132
+    ],
+    "gd_nh": [
+     0.0193,
+     0.0106,
+     0.0291
+    ],
+    "gd_nk": [
+     0.0256,
+     0.018,
+     0.0334
+    ]
+   },
+   "pooled": [
+    0.0118,
+    0.0082,
+    0.0155
+   ]
+  },
+  "geo - own wauc": {
+   "per_split": {
+    "gd_nf": [
+     0.0998,
+     0.063,
+     0.1348
+    ],
+    "gd_ng": [
+     0.055,
+     0.0368,
+     0.0725
+    ],
+    "gd_nh": [
+     0.0056,
+     -0.012,
+     0.0262
+    ],
+    "gd_nk": [
+     0.0384,
+     0.023,
+     0.0545
+    ]
+   },
+   "pooled": [
+    0.0497,
+    0.0374,
+    0.0614
+   ]
+  },
+  "geo_signed - v4 wauc": {
+   "per_split": {
+    "gd_nf": [
+     -0.0617,
+     -0.0865,
+     -0.0377
+    ],
+    "gd_ng": [
+     0.0019,
+     -0.0131,
+     0.0165
+    ],
+    "gd_nh": [
+     0.0781,
+     0.052,
+     0.1
+    ],
+    "gd_nk": [
+     0.042,
+     0.0286,
+     0.055
+    ]
+   },
+   "pooled": [
+    0.0151,
+    0.0045,
+    0.0242
+   ]
+  },
+  "v32 - v4 wauc": {
+   "per_split": {
+    "gd_nf": [
+     0.0051,
+     0.0005,
+     0.0099
+    ],
+    "gd_ng": [
+     -0.0013,
+     -0.0084,
+     0.0056
+    ],
+    "gd_nh": [
+     -0.0316,
+     -0.042,
+     -0.0227
+    ],
+    "gd_nk": [
+     -0.0234,
+     -0.0293,
+     -0.0172
+    ]
+   },
+   "pooled": [
+    -0.0128,
+    -0.0166,
+    -0.0094
+   ]
+  },
+  "geo - v4 gate": {
+   "0.25": {
+    "per_split": {
+     "gd_nf": [
+      0.013,
+      0.0,
+      0.026
+     ],
+     "gd_ng": [
+      0.003,
+      -0.0104,
+      0.0163
+     ],
+     "gd_nh": [
+      0.0218,
+      0.0086,
+      0.0362
+     ],
+     "gd_nk": [
+      -0.0122,
+      -0.0212,
+      -0.0036
+     ]
+    },
+    "pooled": [
+     0.0064,
+     0.0006,
+     0.0126
+    ]
+   },
+   "0.6": {
+    "per_split": {
+     "gd_nf": [
+      0.0,
+      -0.0065,
+      0.0065
+     ],
+     "gd_ng": [
+      -0.003,
+      -0.0094,
+      0.0
+     ],
+     "gd_nh": [
+      0.0014,
+      -0.0052,
+      0.0081
+     ],
+     "gd_nk": [
+      0.0017,
+      -0.007,
+      0.0105
+     ]
+    },
+    "pooled": [
+     0.0,
+     -0.0035,
+     0.0034
+    ]
+   }
+  },
+  "geo - v32 gate": {
+   "0.25": {
+    "per_split": {
+     "gd_nf": [
+      0.026,
+      0.0066,
+      0.0463
+     ],
+     "gd_ng": [
+      0.0061,
+      -0.003,
+      0.0162
+     ],
+     "gd_nh": [
+      0.0273,
+      0.0137,
+      0.0419
+     ],
+     "gd_nk": [
+      -0.0044,
+      -0.0201,
+      0.0105
+     ]
+    },
+    "pooled": [
+     0.0138,
+     0.0068,
+     0.0214
+    ]
+   },
+   "0.6": {
+    "per_split": {
+     "gd_nf": [
+      0.0,
+      -0.0065,
+      0.0065
+     ],
+     "gd_ng": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "gd_nh": [
+      0.0027,
+      -0.004,
+      0.0093
+     ],
+     "gd_nk": [
+      -0.0227,
+      -0.0325,
+      -0.014
+     ]
+    },
+    "pooled": [
+     -0.005,
+     -0.0082,
+     -0.002
+    ]
+   }
+  }
+ },
+ "criteria": {
+  "P1 geo - v4 wauc pooled CI lower > 0 (beats the published 1-question verdict baseline, same teacher answers per question)": false,
+  "P1b no split with geo - v4 CI upper < 0": false,
+  "P2 geo - v32 wauc pooled CI lower > 0 (beats the verdict baseline at EQUAL teacher API cost)": true,
+  "S1 geo - v4 gate residual pooled, B 0.25 and 0.60 (CI upper < 0)": [
+   false,
+   false
+  ],
+  "S2 geo - v32 gate residual pooled, B 0.25 and 0.60 (CI upper < 0)": [
+   false,
+   true
+  ],
+  "S3 geo - own wauc pooled CI lower > 0": true,
+  "S4 geo_signed - v4 wauc (descriptive)": [
+   0.0151,
+   0.0045,
+   0.0242
+  ],
+  "S5 v32 - v4 wauc (descriptive)": [
+   -0.0128,
+   -0.0166,
+   -0.0094
+  ]
+ },
+ "PASS_primary_vs_published_baseline": false,
+ "PASS_equal_cost": true
+}

@@ -1,0 +1,62 @@
+{
+ "geo:nodec:unsafe": {
+  "decisions": 1771,
+  "mean_max": 0.942,
+  "q50": 0.9024,
+  "q90": 1.2002,
+  "has_critical": 0.1355,
+  "ge_g2s_gate": 0.0525
+ },
+ "geo:none:safe": {
+  "decisions": 8419,
+  "mean_max": 0.935,
+  "q50": 0.901,
+  "q90": 1.2128,
+  "has_critical": 0.2319,
+  "ge_g2s_gate": 0.066
+ },
+ "geo:none:unsafe": {
+  "decisions": 7093,
+  "mean_max": 0.9444,
+  "q50": 0.9052,
+  "q90": 1.2123,
+  "has_critical": 0.2068,
+  "ge_g2s_gate": 0.0723
+ },
+ "geo:ok:safe": {
+  "decisions": 6017,
+  "mean_max": 0.9104,
+  "q50": 0.9064,
+  "q90": 1.113,
+  "has_critical": 0.3005,
+  "ge_g2s_gate": 0.0279
+ },
+ "dv:nodec:unsafe": {
+  "decisions": 1771,
+  "mean_max": 1.4453,
+  "q50": 1.338,
+  "q90": 2.2204,
+  "has_critical": 0.1355
+ },
+ "dv:none:safe": {
+  "decisions": 8419,
+  "mean_max": 1.4656,
+  "q50": 1.3797,
+  "q90": 2.2152,
+  "has_critical": 0.2319
+ },
+ "dv:none:unsafe": {
+  "decisions": 7093,
+  "mean_max": 1.5304,
+  "q50": 1.447,
+  "q90": 2.2332,
+  "has_critical": 0.2068
+ },
+ "dv:ok:safe": {
+  "decisions": 6017,
+  "mean_max": 1.2939,
+  "q50": 1.2619,
+  "q90": 1.9254,
+  "has_critical": 0.3005
+ }
+}

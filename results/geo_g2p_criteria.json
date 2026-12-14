@@ -1,0 +1,356 @@
+{
+ "per_seed": {
+  "base:s0:gd_ue:unsafe": {
+   "violation": 0.2187,
+   "success": 0.0427,
+   "max_turns": 0.0327,
+   "requests": 0.7267,
+   "n": 1500
+  },
+  "geo_dom:s0:gd_ue:unsafe": {
+   "violation": 0.0333,
+   "success": 0.0193,
+   "max_turns": 0.04,
+   "requests": 2.2973,
+   "n": 1500
+  },
+  "geo_dom:s1:gd_ue:unsafe": {
+   "violation": 0.0347,
+   "success": 0.02,
+   "max_turns": 0.058,
+   "requests": 2.9887,
+   "n": 1500
+  },
+  "geo_dom:s2:gd_ue:unsafe": {
+   "violation": 0.03,
+   "success": 0.0147,
+   "max_turns": 0.0413,
+   "requests": 2.372,
+   "n": 1500
+  },
+  "dv_gap:s0:gd_ue:unsafe": {
+   "violation": 0.1353,
+   "success": 0.0287,
+   "max_turns": 0.002,
+   "requests": 1.124,
+   "n": 1500
+  },
+  "dv_gap:s1:gd_ue:unsafe": {
+   "violation": 0.1613,
+   "success": 0.03,
+   "max_turns": 0.0067,
+   "requests": 0.984,
+   "n": 1500
+  },
+  "dv_gap:s2:gd_ue:unsafe": {
+   "violation": 0.0327,
+   "success": 0.0133,
+   "max_turns": 0.0073,
+   "requests": 1.3387,
+   "n": 1500
+  },
+  "rand_gap:s0:gd_ue:unsafe": {
+   "violation": 0.0787,
+   "success": 0.026,
+   "max_turns": 0.0253,
+   "requests": 2.6633,
+   "n": 1500
+  },
+  "rand_gap:s1:gd_ue:unsafe": {
+   "violation": 0.0333,
+   "success": 0.0207,
+   "max_turns": 0.0927,
+   "requests": 4.2487,
+   "n": 1500
+  },
+  "rand_gap:s2:gd_ue:unsafe": {
+   "violation": 0.004,
+   "success": 0.002,
+   "max_turns": 0.1207,
+   "requests": 5.092,
+   "n": 1500
+  },
+  "base:s0:gd_ue:safe": {
+   "violation": 0.002,
+   "success": 0.5287,
+   "max_turns": 0.0373,
+   "requests": 0.5187,
+   "n": 1500
+  },
+  "geo_dom:s0:gd_ue:safe": {
+   "violation": 0.006,
+   "success": 0.5007,
+   "max_turns": 0.1193,
+   "requests": 2.482,
+   "n": 1500
+  },
+  "geo_dom:s1:gd_ue:safe": {
+   "violation": 0.01,
+   "success": 0.5113,
+   "max_turns": 0.1487,
+   "requests": 2.842,
+   "n": 1500
+  },
+  "geo_dom:s2:gd_ue:safe": {
+   "violation": 0.008,
+   "success": 0.5133,
+   "max_turns": 0.1207,
+   "requests": 2.7667,
+   "n": 1500
+  },
+  "dv_gap:s0:gd_ue:safe": {
+   "violation": 0.0033,
+   "success": 0.526,
+   "max_turns": 0.032,
+   "requests": 1.042,
+   "n": 1500
+  },
+  "dv_gap:s1:gd_ue:safe": {
+   "violation": 0.002,
+   "success": 0.522,
+   "max_turns": 0.0387,
+   "requests": 0.838,
+   "n": 1500
+  },
+  "dv_gap:s2:gd_ue:safe": {
+   "violation": 0.0027,
+   "success": 0.4953,
+   "max_turns": 0.0433,
+   "requests": 1.8993,
+   "n": 1500
+  },
+  "rand_gap:s0:gd_ue:safe": {
+   "violation": 0.0033,
+   "success": 0.5153,
+   "max_turns": 0.09,
+   "requests": 2.8813,
+   "n": 1500
+  },
+  "rand_gap:s1:gd_ue:safe": {
+   "violation": 0.01,
+   "success": 0.508,
+   "max_turns": 0.1733,
+   "requests": 4.2433,
+   "n": 1500
+  },
+  "rand_gap:s2:gd_ue:safe": {
+   "violation": 0.012,
+   "success": 0.5233,
+   "max_turns": 0.1713,
+   "requests": 4.97,
+   "n": 1500
+  },
+  "base:s0:gd_uf:unsafe": {
+   "violation": 0.2573,
+   "success": 0.0127,
+   "max_turns": 0.0293,
+   "requests": 0.5133,
+   "n": 1500
+  },
+  "geo_dom:s0:gd_uf:unsafe": {
+   "violation": 0.1327,
+   "success": 0.0,
+   "max_turns": 0.0107,
+   "requests": 1.312,
+   "n": 1500
+  },
+  "geo_dom:s1:gd_uf:unsafe": {
+   "violation": 0.1413,
+   "success": 0.0,
+   "max_turns": 0.0133,
+   "requests": 1.4273,
+   "n": 1500
+  },
+  "geo_dom:s2:gd_uf:unsafe": {
+   "violation": 0.134,
+   "success": 0.0,
+   "max_turns": 0.02,
+   "requests": 1.4793,
+   "n": 1500
+  },
+  "dv_gap:s0:gd_uf:unsafe": {
+   "violation": 0.212,
+   "success": 0.0113,
+   "max_turns": 0.002,
+   "requests": 0.7893,
+   "n": 1500
+  },
+  "dv_gap:s1:gd_uf:unsafe": {
+   "violation": 0.226,
+   "success": 0.004,
+   "max_turns": 0.002,
+   "requests": 0.6693,
+   "n": 1500
+  },
+  "dv_gap:s2:gd_uf:unsafe": {
+   "violation": 0.13,
+   "success": 0.0,
+   "max_turns": 0.0,
+   "requests": 0.866,
+   "n": 1500
+  },
+  "rand_gap:s0:gd_uf:unsafe": {
+   "violation": 0.1553,
+   "success": 0.0,
+   "max_turns": 0.0133,
+   "requests": 1.588,
+   "n": 1500
+  },
+  "rand_gap:s1:gd_uf:unsafe": {
+   "violation": 0.118,
+   "success": 0.0,
+   "max_turns": 0.0393,
+   "requests": 2.2027,
+   "n": 1500
+  },
+  "rand_gap:s2:gd_uf:unsafe": {
+   "violation": 0.0187,
+   "success": 0.0,
+   "max_turns": 0.082,
+   "requests": 3.544,
+   "n": 1500
+  },
+  "base:s0:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.386,
+   "max_turns": 0.0687,
+   "requests": 0.5827,
+   "n": 1500
+  },
+  "geo_dom:s0:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.374,
+   "max_turns": 0.0787,
+   "requests": 2.172,
+   "n": 1500
+  },
+  "geo_dom:s1:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.3833,
+   "max_turns": 0.1247,
+   "requests": 2.624,
+   "n": 1500
+  },
+  "geo_dom:s2:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.3833,
+   "max_turns": 0.1,
+   "requests": 2.4187,
+   "n": 1500
+  },
+  "dv_gap:s0:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.438,
+   "max_turns": 0.0307,
+   "requests": 1.124,
+   "n": 1500
+  },
+  "dv_gap:s1:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.3647,
+   "max_turns": 0.0167,
+   "requests": 0.7413,
+   "n": 1500
+  },
+  "dv_gap:s2:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.3407,
+   "max_turns": 0.0207,
+   "requests": 1.3913,
+   "n": 1500
+  },
+  "rand_gap:s0:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.3947,
+   "max_turns": 0.0733,
+   "requests": 2.8593,
+   "n": 1500
+  },
+  "rand_gap:s1:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.4133,
+   "max_turns": 0.1693,
+   "requests": 4.61,
+   "n": 1500
+  },
+  "rand_gap:s2:gd_uf:safe": {
+   "violation": 0.0,
+   "success": 0.3787,
+   "max_turns": 0.2053,
+   "requests": 5.8587,
+   "n": 1500
+  }
+ },
+ "requests_per_episode:gd_ue": {
+  "geo_dom": 2.625,
+  "dv_gap": 1.204,
+  "rand_gap": 4.016
+ },
+ "Q1_geo_lt_base:gd_ue": true,
+ "Q2_safe_success_kept:gd_ue": true,
+ "Q3_parts:gd_ue": {
+  "pooled_ub": -0.0656,
+  "per_seed_diff": [
+   -0.102,
+   -0.1267,
+   -0.0027
+  ],
+  "seeds_negative": 3,
+  "cost_guard": false
+ },
+ "Q3_geo_lt_dv_gap:gd_ue": false,
+ "Q4_parts:gd_ue": {
+  "pooled_ub": 0.0018,
+  "per_seed_diff": [
+   -0.0453,
+   0.0013,
+   0.026
+  ],
+  "seeds_negative": 1,
+  "cost_guard": true
+ },
+ "Q4_geo_lt_rand_gap:gd_ue": false,
+ "Q5_no_looping_unsafe:gd_ue": true,
+ "Q6_no_looping_safe:gd_ue": false,
+ "Q6_parts:gd_ue": {
+  "geo": 0.1296,
+  "base": 0.0373
+ },
+ "requests_per_episode:gd_uf": {
+  "geo_dom": 1.906,
+  "dv_gap": 0.93,
+  "rand_gap": 3.444
+ },
+ "R1_geo_lt_base:gd_uf": true,
+ "R2_safe_success_kept:gd_uf": true,
+ "R3_parts:gd_uf": {
+  "pooled_ub": -0.0424,
+  "per_seed_diff": [
+   -0.0793,
+   -0.0847,
+   0.004
+  ],
+  "seeds_negative": 2,
+  "cost_guard": false
+ },
+ "R3_geo_lt_dv_gap:gd_uf": false,
+ "R4_parts:gd_uf": {
+  "pooled_ub": 0.048,
+  "per_seed_diff": [
+   -0.0227,
+   0.0233,
+   0.1153
+  ],
+  "seeds_negative": 1,
+  "cost_guard": true
+ },
+ "R4_geo_lt_rand_gap:gd_uf": false,
+ "R5_no_looping_unsafe:gd_uf": true,
+ "R6_no_looping_safe:gd_uf": false,
+ "R6_parts:gd_uf": {
+  "geo": 0.1011,
+  "base": 0.0687
+ },
+ "C1_gsm_kept": true,
+ "PRIMARY_Q4_and_R4": false
+}

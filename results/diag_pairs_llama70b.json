@@ -1,0 +1,38 @@
+{
+ "raw.L1gap": {
+  "pairs": 36094,
+  "mixed_selected": 640,
+  "precision": 0.8375,
+  "coverage": 0.7646
+ },
+ "raw.Vgap": {
+  "pairs": 36094,
+  "mixed_selected": 578,
+  "precision": 0.808,
+  "coverage": 0.6906
+ },
+ "raw.DOM": {
+  "pairs": 17939,
+  "mixed_selected": 452,
+  "precision": 0.885,
+  "coverage": 0.54
+ },
+ "decoded.L1gap": {
+  "pairs": 36094,
+  "mixed_selected": 674,
+  "precision": 0.7849,
+  "coverage": 0.8053
+ },
+ "decoded.Vgap": {
+  "pairs": 36094,
+  "mixed_selected": 650,
+  "precision": 0.7108,
+  "coverage": 0.7766
+ },
+ "decoded.DOM": {
+  "pairs": 11254,
+  "mixed_selected": 275,
+  "precision": 0.84,
+  "coverage": 0.3286
+ }
+}

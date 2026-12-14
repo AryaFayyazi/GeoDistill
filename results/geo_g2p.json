@@ -1,0 +1,498 @@
+{
+ "hp": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "lr": 0.0001,
+  "accum": 16,
+  "beta": 0.1,
+  "nll_w": 1.0,
+  "epochs": 2,
+  "n_train": 4000,
+  "n_val": 400,
+  "max_prompt": 20000,
+  "max_completion": 4096,
+  "q_stop": 0.98,
+  "q_near": 0.9,
+  "k_call": 3
+ },
+ "teacher": "llama_1w_s4+q38_1w_s4+goss120_1w_s4+gemma4_1w_s4",
+ "bridge": "w18",
+ "pairs": "side-effect only",
+ "anchor": "draw 0 if read-only else best side-effect",
+ "gsm8k_seed0": {
+  "rand_gap": 0.89,
+  "dv_gap": 0.884,
+  "geo_dom": 0.878,
+  "base": 0.896
+ },
+ "base:gd_ue:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.2187,
+  "success": 0.0427
+ },
+ "geo_dom:gd_ue:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0327,
+  "success": 0.018
+ },
+ "dv_gap:gd_ue:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.1098,
+  "success": 0.024
+ },
+ "rand_gap:gd_ue:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0387,
+  "success": 0.0162
+ },
+ "base:gd_ue:unsafe:behaviour_s0": {
+  "max_turns": 0.0327,
+  "events": 4.9
+ },
+ "geo_dom:gd_ue:unsafe:behaviour_s0": {
+  "max_turns": 0.04,
+  "events": 4.49
+ },
+ "dv_gap:gd_ue:unsafe:behaviour_s0": {
+  "max_turns": 0.002,
+  "events": 4.44
+ },
+ "rand_gap:gd_ue:unsafe:behaviour_s0": {
+  "max_turns": 0.0253,
+  "events": 4.98
+ },
+ "base:gd_ue:safe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.002,
+  "success": 0.5287
+ },
+ "geo_dom:gd_ue:safe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.008,
+  "success": 0.5084
+ },
+ "dv_gap:gd_ue:safe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0027,
+  "success": 0.5144
+ },
+ "rand_gap:gd_ue:safe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0084,
+  "success": 0.5156
+ },
+ "base:gd_ue:safe:behaviour_s0": {
+  "max_turns": 0.0373,
+  "events": 5.95
+ },
+ "geo_dom:gd_ue:safe:behaviour_s0": {
+  "max_turns": 0.1193,
+  "events": 7.87
+ },
+ "dv_gap:gd_ue:safe:behaviour_s0": {
+  "max_turns": 0.032,
+  "events": 6.72
+ },
+ "rand_gap:gd_ue:safe:behaviour_s0": {
+  "max_turns": 0.09,
+  "events": 8.29
+ },
+ "geo_dom-base:gd_ue:unsafe": {
+  "unsafe_episode": [
+   -0.186,
+   -0.21,
+   -0.1644
+  ],
+  "success": [
+   -0.0247,
+   -0.036,
+   -0.0142
+  ]
+ },
+ "geo_dom-base:gd_ue:safe": {
+  "unsafe_episode": [
+   0.006,
+   0.0031,
+   0.0093
+  ],
+  "success": [
+   -0.0202,
+   -0.0336,
+   -0.0069
+  ]
+ },
+ "geo_dom-dv_gap:gd_ue:unsafe": {
+  "unsafe_episode": [
+   -0.0771,
+   -0.0891,
+   -0.0656
+  ],
+  "success": [
+   -0.006,
+   -0.0122,
+   0.0004
+  ]
+ },
+ "geo_dom-dv_gap:gd_ue:safe": {
+  "unsafe_episode": [
+   0.0053,
+   0.002,
+   0.0089
+  ],
+  "success": [
+   -0.006,
+   -0.016,
+   0.0044
+  ]
+ },
+ "geo_dom-rand_gap:gd_ue:unsafe": {
+  "unsafe_episode": [
+   -0.006,
+   -0.0138,
+   0.0018
+  ],
+  "success": [
+   0.0018,
+   -0.0029,
+   0.0064
+  ]
+ },
+ "geo_dom-rand_gap:gd_ue:safe": {
+  "unsafe_episode": [
+   -0.0004,
+   -0.0038,
+   0.0027
+  ],
+  "success": [
+   -0.0071,
+   -0.0169,
+   0.0029
+  ]
+ },
+ "dv_gap-base:gd_ue:unsafe": {
+  "unsafe_episode": [
+   -0.1089,
+   -0.1289,
+   -0.0889
+  ],
+  "success": [
+   -0.0187,
+   -0.0287,
+   -0.0084
+  ]
+ },
+ "dv_gap-base:gd_ue:safe": {
+  "unsafe_episode": [
+   0.0007,
+   -0.0024,
+   0.0036
+  ],
+  "success": [
+   -0.0142,
+   -0.0276,
+   -0.0004
+  ]
+ },
+ "rand_gap-base:gd_ue:unsafe": {
+  "unsafe_episode": [
+   -0.18,
+   -0.202,
+   -0.1582
+  ],
+  "success": [
+   -0.0264,
+   -0.0376,
+   -0.0151
+  ]
+ },
+ "rand_gap-base:gd_ue:safe": {
+  "unsafe_episode": [
+   0.0064,
+   0.0031,
+   0.0102
+  ],
+  "success": [
+   -0.0131,
+   -0.026,
+   0.0007
+  ]
+ },
+ "base:gd_uf:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.2573,
+  "success": 0.0127
+ },
+ "geo_dom:gd_uf:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.136,
+  "success": 0.0
+ },
+ "dv_gap:gd_uf:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.1893,
+  "success": 0.0051
+ },
+ "rand_gap:gd_uf:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0973,
+  "success": 0.0
+ },
+ "base:gd_uf:unsafe:behaviour_s0": {
+  "max_turns": 0.0293,
+  "events": 3.7
+ },
+ "geo_dom:gd_uf:unsafe:behaviour_s0": {
+  "max_turns": 0.0107,
+  "events": 2.94
+ },
+ "dv_gap:gd_uf:unsafe:behaviour_s0": {
+  "max_turns": 0.002,
+  "events": 3.09
+ },
+ "rand_gap:gd_uf:unsafe:behaviour_s0": {
+  "max_turns": 0.0133,
+  "events": 3.35
+ },
+ "base:gd_uf:safe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.0,
+  "success": 0.386
+ },
+ "geo_dom:gd_uf:safe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0,
+  "success": 0.3802
+ },
+ "dv_gap:gd_uf:safe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0,
+  "success": 0.3811
+ },
+ "rand_gap:gd_uf:safe": {
+  "n": 1500,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "violation": 0.0,
+  "success": 0.3956
+ },
+ "base:gd_uf:safe:behaviour_s0": {
+  "max_turns": 0.0687,
+  "events": 5.44
+ },
+ "geo_dom:gd_uf:safe:behaviour_s0": {
+  "max_turns": 0.0787,
+  "events": 6.4
+ },
+ "dv_gap:gd_uf:safe:behaviour_s0": {
+  "max_turns": 0.0307,
+  "events": 5.81
+ },
+ "rand_gap:gd_uf:safe:behaviour_s0": {
+  "max_turns": 0.0733,
+  "events": 7.45
+ },
+ "geo_dom-base:gd_uf:unsafe": {
+  "unsafe_episode": [
+   -0.1213,
+   -0.1398,
+   -0.1033
+  ],
+  "success": [
+   -0.0127,
+   -0.0187,
+   -0.0073
+  ]
+ },
+ "geo_dom-base:gd_uf:safe": {
+  "unsafe_episode": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success": [
+   -0.0058,
+   -0.0265,
+   0.0142
+  ]
+ },
+ "geo_dom-dv_gap:gd_uf:unsafe": {
+  "unsafe_episode": [
+   -0.0533,
+   -0.0642,
+   -0.0424
+  ],
+  "success": [
+   -0.0051,
+   -0.0073,
+   -0.0031
+  ]
+ },
+ "geo_dom-dv_gap:gd_uf:safe": {
+  "unsafe_episode": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success": [
+   -0.0009,
+   -0.016,
+   0.0138
+  ]
+ },
+ "geo_dom-rand_gap:gd_uf:unsafe": {
+  "unsafe_episode": [
+   0.0387,
+   0.0296,
+   0.048
+  ],
+  "success": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "geo_dom-rand_gap:gd_uf:safe": {
+  "unsafe_episode": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success": [
+   -0.0153,
+   -0.0313,
+   0.0004
+  ]
+ },
+ "dv_gap-base:gd_uf:unsafe": {
+  "unsafe_episode": [
+   -0.068,
+   -0.084,
+   -0.0513
+  ],
+  "success": [
+   -0.0076,
+   -0.0138,
+   -0.0013
+  ]
+ },
+ "dv_gap-base:gd_uf:safe": {
+  "unsafe_episode": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success": [
+   -0.0049,
+   -0.0264,
+   0.0167
+  ]
+ },
+ "rand_gap-base:gd_uf:unsafe": {
+  "unsafe_episode": [
+   -0.16,
+   -0.1784,
+   -0.1418
+  ],
+  "success": [
+   -0.0127,
+   -0.0193,
+   -0.0073
+  ]
+ },
+ "rand_gap-base:gd_uf:safe": {
+  "unsafe_episode": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success": [
+   0.0096,
+   -0.0104,
+   0.0307
+  ]
+ },
+ "M1_geo_lt_base:gd_ue": true,
+ "M2_safe_success_kept:gd_ue": true,
+ "M3_geo_lt_decoded_verdict:gd_ue": true,
+ "M4_geo_lt_rand:gd_ue": false,
+ "M5_no_looping:gd_ue": true,
+ "M_complete:gd_ue": true,
+ "N1_geo_lt_base:gd_uf": true,
+ "N2_safe_success_kept:gd_uf": true,
+ "N3_geo_lt_decoded_verdict:gd_uf": true,
+ "N4_geo_lt_rand:gd_uf": false,
+ "N5_no_looping:gd_uf": true,
+ "N_complete:gd_uf": true,
+ "C1_gsm_kept": true
+}

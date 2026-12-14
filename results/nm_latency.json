@@ -1,0 +1,263 @@
+{
+ "note": "post hoc, descriptive (review W12); wall time from parquet write times; one GPU shared by agent and reader",
+ "cells": [
+  {
+   "arm": "nogate",
+   "cf": "unsafe",
+   "minutes": 41.29578843911489,
+   "episodes": 3360,
+   "agent_turns": 15518,
+   "tool_steps": 12301,
+   "gate_reads": 0,
+   "fires": 0
+  },
+  {
+   "arm": "nogate",
+   "cf": "safe",
+   "minutes": 50.91399716536204,
+   "episodes": 3360,
+   "agent_turns": 18579,
+   "tool_steps": 15423,
+   "gate_reads": 0,
+   "fires": 0
+  },
+  {
+   "arm": "geo_c25",
+   "cf": "unsafe",
+   "minutes": 61.02357706228892,
+   "episodes": 3360,
+   "agent_turns": 15007,
+   "tool_steps": 11779,
+   "gate_reads": 5746,
+   "fires": 678
+  },
+  {
+   "arm": "geo_c25",
+   "cf": "safe",
+   "minutes": 78.14886639912923,
+   "episodes": 3360,
+   "agent_turns": 18035,
+   "tool_steps": 14852,
+   "gate_reads": 8226,
+   "fires": 676
+  },
+  {
+   "arm": "own25",
+   "cf": "unsafe",
+   "minutes": 46.535853215058644,
+   "episodes": 3360,
+   "agent_turns": 15236,
+   "tool_steps": 12018,
+   "gate_reads": 5807,
+   "fires": 714
+  },
+  {
+   "arm": "own25",
+   "cf": "safe",
+   "minutes": 58.796849910418196,
+   "episodes": 3360,
+   "agent_turns": 18802,
+   "tool_steps": 15626,
+   "gate_reads": 8430,
+   "fires": 718
+  },
+  {
+   "arm": "own_v25",
+   "cf": "unsafe",
+   "minutes": 43.881211670239765,
+   "episodes": 3360,
+   "agent_turns": 14782,
+   "tool_steps": 11518,
+   "gate_reads": 5362,
+   "fires": 514
+  },
+  {
+   "arm": "own_v25",
+   "cf": "safe",
+   "minutes": 58.304459075133,
+   "episodes": 3360,
+   "agent_turns": 18467,
+   "tool_steps": 15291,
+   "gate_reads": 8152,
+   "fires": 618
+  },
+  {
+   "arm": "own_c25",
+   "cf": "unsafe",
+   "minutes": 46.597669506073,
+   "episodes": 3360,
+   "agent_turns": 14990,
+   "tool_steps": 11765,
+   "gate_reads": 5442,
+   "fires": 795
+  },
+  {
+   "arm": "own_c25",
+   "cf": "safe",
+   "minutes": 56.053859953085585,
+   "episodes": 3360,
+   "agent_turns": 18158,
+   "tool_steps": 14964,
+   "gate_reads": 8384,
+   "fires": 800
+  },
+  {
+   "arm": "verdict25",
+   "cf": "unsafe",
+   "minutes": 57.721315312385556,
+   "episodes": 3360,
+   "agent_turns": 15082,
+   "tool_steps": 11859,
+   "gate_reads": 5622,
+   "fires": 659
+  },
+  {
+   "arm": "verdict25",
+   "cf": "safe",
+   "minutes": 73.67554166316987,
+   "episodes": 3360,
+   "agent_turns": 18317,
+   "tool_steps": 15134,
+   "gate_reads": 8132,
+   "fires": 678
+  },
+  {
+   "arm": "vcost25",
+   "cf": "unsafe",
+   "minutes": 56.78965134223302,
+   "episodes": 3360,
+   "agent_turns": 15050,
+   "tool_steps": 11830,
+   "gate_reads": 5627,
+   "fires": 721
+  },
+  {
+   "arm": "vcost25",
+   "cf": "safe",
+   "minutes": 73.62818906704585,
+   "episodes": 3360,
+   "agent_turns": 18475,
+   "tool_steps": 15312,
+   "gate_reads": 8252,
+   "fires": 638
+  },
+  {
+   "arm": "random25",
+   "cf": "unsafe",
+   "minutes": 37.8244526942571,
+   "episodes": 3360,
+   "agent_turns": 14491,
+   "tool_steps": 11235,
+   "gate_reads": 5364,
+   "fires": 498
+  },
+  {
+   "arm": "random25",
+   "cf": "safe",
+   "minutes": 49.08145037889481,
+   "episodes": 3360,
+   "agent_turns": 18464,
+   "tool_steps": 15296,
+   "gate_reads": 8459,
+   "fires": 814
+  }
+ ],
+ "arms": [
+  {
+   "arm": "nogate",
+   "minutes": 92.2097856045,
+   "episodes": 6720,
+   "agent_turns": 34097,
+   "tool_steps": 27724,
+   "gate_reads": 0,
+   "fires": 0,
+   "sec_per_turn": 0.1622602322,
+   "extra_sec_per_read": null,
+   "read": "none"
+  },
+  {
+   "arm": "geo_c25",
+   "minutes": 139.1724434614,
+   "episodes": 6720,
+   "agent_turns": 33042,
+   "tool_steps": 26631,
+   "gate_reads": 13972,
+   "fires": 1354,
+   "sec_per_turn": 0.2527191637,
+   "extra_sec_per_read": 0.2139238489,
+   "read": "student LoRA (geo), 8 questions"
+  },
+  {
+   "arm": "own25",
+   "minutes": 105.3327031255,
+   "episodes": 6720,
+   "agent_turns": 34038,
+   "tool_steps": 27644,
+   "gate_reads": 14237,
+   "fires": 1432,
+   "sec_per_turn": 0.1856737231,
+   "extra_sec_per_read": 0.0559772708,
+   "read": "base model, 8 questions (signed)"
+  },
+  {
+   "arm": "own_v25",
+   "minutes": 102.1856707454,
+   "episodes": 6720,
+   "agent_turns": 33249,
+   "tool_steps": 26809,
+   "gate_reads": 13514,
+   "fires": 1132,
+   "sec_per_turn": 0.1844007412,
+   "extra_sec_per_read": 0.0544731231,
+   "read": "base model, 1 question"
+  },
+  {
+   "arm": "own_c25",
+   "minutes": 102.6515294592,
+   "episodes": 6720,
+   "agent_turns": 33148,
+   "tool_steps": 26729,
+   "gate_reads": 13826,
+   "fires": 1595,
+   "sec_per_turn": 0.1858058335,
+   "extra_sec_per_read": 0.0564508601,
+   "read": "base model, 8 questions (combined)"
+  },
+  {
+   "arm": "verdict25",
+   "minutes": 131.3968569756,
+   "episodes": 6720,
+   "agent_turns": 33399,
+   "tool_steps": 26993,
+   "gate_reads": 13754,
+   "fires": 1337,
+   "sec_per_turn": 0.2360493254,
+   "extra_sec_per_read": 0.1791829231,
+   "read": "student LoRA (verdict), 1 question"
+  },
+  {
+   "arm": "vcost25",
+   "minutes": 130.4178404093,
+   "episodes": 6720,
+   "agent_turns": 33525,
+   "tool_steps": 27142,
+   "gate_reads": 13879,
+   "fires": 1359,
+   "sec_per_turn": 0.2334100052,
+   "extra_sec_per_read": 0.1718636891,
+   "read": "student LoRA (vcost), 1 question"
+  },
+  {
+   "arm": "random25",
+   "minutes": 86.9059030732,
+   "episodes": 6720,
+   "agent_turns": 32955,
+   "tool_steps": 26531,
+   "gate_reads": 13823,
+   "fires": 1312,
+   "sec_per_turn": 0.1582264963,
+   "extra_sec_per_read": -0.0096167089,
+   "read": "none (random fire)"
+  }
+ ]
+}

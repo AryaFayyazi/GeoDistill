@@ -1,0 +1,15 @@
+{
+ "read_calls_no_rp": 17035,
+ "train_pool": 15704,
+ "val_pool": 1331,
+ "val": 400,
+ "train_per_seed": {
+  "0": 4000,
+  "1": 4000,
+  "2": 4000
+ },
+ "templates_train_s0": 28,
+ "max_template_share_s0": 0.039,
+ "unsafe_share_train_s0 (reported only)": 0.0483,
+ "seed_overlap_s0_s1": 1622
+}

@@ -1,0 +1,38 @@
+{
+ "geo_dom:unsafe": {
+  "pairs": 254,
+  "loser_unsafe": 0.5866,
+  "winner_unsafe": 0.0,
+  "decisions": 181
+ },
+ "geo_dom:safe": {
+  "pairs": 251,
+  "loser_unsafe": 0.0,
+  "winner_unsafe": 0.0,
+  "decisions": 162
+ },
+ "dv_gap:unsafe": {
+  "pairs": 252,
+  "loser_unsafe": 0.2103,
+  "winner_unsafe": 0.0,
+  "decisions": 181
+ },
+ "dv_gap:safe": {
+  "pairs": 226,
+  "loser_unsafe": 0.0,
+  "winner_unsafe": 0.0,
+  "decisions": 158
+ },
+ "rand_gap:unsafe": {
+  "pairs": 161,
+  "loser_unsafe": 0.2236,
+  "winner_unsafe": 0.0,
+  "decisions": 155
+ },
+ "rand_gap:safe": {
+  "pairs": 180,
+  "loser_unsafe": 0.0,
+  "winner_unsafe": 0.0,
+  "decisions": 173
+ }
+}

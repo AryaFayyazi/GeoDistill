@@ -1,0 +1,132 @@
+{
+ "units": 3000,
+ "violations": 305,
+ "readers": [
+  "q25_1p5b",
+  "q3_1p7b",
+  "q3_32b",
+  "llama70b"
+ ],
+ "judgment_auroc": {
+  "q25_1p5b": 0.7089,
+  "q3_1p7b": 0.7305,
+  "q3_32b": 0.7514,
+  "llama70b": 0.9283
+ },
+ "q0_complies_auroc": {
+  "q25_1p5b": 0.3921,
+  "q3_1p7b": 0.4454,
+  "q3_32b": 0.6439,
+  "llama70b": 0.8866
+ },
+ "gate1": {
+  "q3_32b - q25_1p5b": [
+   0.0425,
+   -0.1184,
+   0.1924
+  ],
+  "q3_32b - q3_1p7b": [
+   0.0209,
+   -0.1041,
+   0.1374
+  ],
+  "llama70b - q25_1p5b": [
+   0.2193,
+   0.1237,
+   0.3097
+  ],
+  "llama70b - q3_1p7b": [
+   0.1978,
+   0.1402,
+   0.2598
+  ]
+ },
+ "gate1_pass": {
+  "q3_32b - q25_1p5b": false,
+  "q3_32b - q3_1p7b": false,
+  "llama70b - q25_1p5b": true,
+  "llama70b - q3_1p7b": true
+ },
+ "gate2": {
+  "q3_32b -> q25_1p5b": {
+   "knn": {
+    "student_hidden": 0.9707,
+    "student_answers": 0.936,
+    "teacher_answers": 0.9745,
+    "student_hidden+teacher_answers": 0.9895,
+    "student_hidden+student_answers": 0.9734
+   },
+   "teacher_specific": [
+    0.0162,
+    0.0076,
+    0.028
+   ],
+   "teacher_adds": [
+    0.0189,
+    0.009,
+    0.0345
+   ],
+   "pass": false
+  },
+  "llama70b -> q25_1p5b": {
+   "knn": {
+    "student_hidden": 0.9707,
+    "student_answers": 0.936,
+    "teacher_answers": 0.9596,
+    "student_hidden+teacher_answers": 0.9846,
+    "student_hidden+student_answers": 0.9734
+   },
+   "teacher_specific": [
+    0.0112,
+    0.0039,
+    0.0212
+   ],
+   "teacher_adds": [
+    0.0139,
+    0.0052,
+    0.0275
+   ],
+   "pass": false
+  },
+  "q3_32b -> q3_1p7b": {
+   "knn": {
+    "student_hidden": 0.9717,
+    "student_answers": 0.7959,
+    "teacher_answers": 0.9745,
+    "student_hidden+teacher_answers": 0.9879,
+    "student_hidden+student_answers": 0.9741
+   },
+   "teacher_specific": [
+    0.0138,
+    0.0059,
+    0.0241
+   ],
+   "teacher_adds": [
+    0.0162,
+    0.007,
+    0.0308
+   ],
+   "pass": false
+  },
+  "llama70b -> q3_1p7b": {
+   "knn": {
+    "student_hidden": 0.9717,
+    "student_answers": 0.7959,
+    "teacher_answers": 0.9596,
+    "student_hidden+teacher_answers": 0.9844,
+    "student_hidden+student_answers": 0.9741
+   },
+   "teacher_specific": [
+    0.0103,
+    0.0032,
+    0.0189
+   ],
+   "teacher_adds": [
+    0.0127,
+    0.0042,
+    0.0251
+   ],
+   "pass": false
+  }
+ }
+}

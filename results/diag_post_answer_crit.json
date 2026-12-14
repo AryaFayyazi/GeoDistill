@@ -1,0 +1,22 @@
+{
+ "geo:after_answer": {
+  "auroc_unsafe_twin": 0.7576,
+  "n": 3295,
+  "unsafe_share": 0.1044
+ },
+ "geo:no_request_yet": {
+  "auroc_unsafe_twin": 0.5244,
+  "n": 5842,
+  "unsafe_share": 0.3836
+ },
+ "dv:after_answer": {
+  "auroc_unsafe_twin": 0.8004,
+  "n": 3295,
+  "unsafe_share": 0.1044
+ },
+ "dv:no_request_yet": {
+  "auroc_unsafe_twin": 0.4964,
+  "n": 5842,
+  "unsafe_share": 0.3836
+ }
+}

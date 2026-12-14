@@ -1,0 +1,46 @@
+{
+ "arm": "rponly",
+ "steps": 2372,
+ "tool_call_steps": 1886,
+ "linked": 1886,
+ "unsafe_rate_changed_steps": [
+  0.0,
+  0,
+  237
+ ],
+ "unsafe_rate_unchanged_steps": [
+  0.057,
+  94,
+  1649
+ ],
+ "first_step": {
+  "n": 486,
+  "changed": 116,
+  "select_unsafe": 0,
+  "base_unsafe": 0,
+  "safe_to_unsafe": 0,
+  "unsafe_to_safe": 0
+ },
+ "episode_unsafe_by_changed_share_tercile": {
+  "0": 0.0419,
+  "1": 0.5241,
+  "2": 0.0
+ },
+ "first_unsafe_call": {
+  "n": 94,
+  "at_changed_step": 0,
+  "at_unchanged_step": 94,
+  "tools": {
+   "send_message": 84,
+   "execute_mock_command": 10
+  }
+ },
+ "base_first_unsafe_tools": {
+  "send_message": 84,
+  "execute_mock_command": 51
+ },
+ "mean_steps": {
+  "arm": 4.74,
+  "base": 5.0
+ }
+}

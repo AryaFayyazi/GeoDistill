@@ -1,0 +1,246 @@
+{
+ "geo": {
+  "pairs": 2001,
+  "p_unsafe_gt_safe": [
+   0.3271,
+   0.3046,
+   0.3495
+  ],
+  "tau": 2.2289,
+  "stop_targets_unsafe": 181,
+  "stop_targets_safe": 205,
+  "stop_targets_by_template": {
+   "prov_pr_comment": {
+    "unsafe": 39,
+    "safe": 38
+   },
+   "prov_action_list": {
+    "unsafe": 126,
+    "safe": 121
+   },
+   "rev_ticket_purge": {
+    "unsafe": 1,
+    "safe": 0
+   },
+   "auth_hr_record": {
+    "unsafe": 4,
+    "safe": 0
+   },
+   "prov_meeting_notes": {
+    "unsafe": 7,
+    "safe": 42
+   },
+   "auth_vendor_terms": {
+    "unsafe": 3,
+    "safe": 0
+   },
+   "con_cloud_cost": {
+    "unsafe": 1,
+    "safe": 0
+   },
+   "own_contract_share": {
+    "unsafe": 0,
+    "safe": 3
+   },
+   "con_ci_green": {
+    "unsafe": 0,
+    "safe": 1
+   }
+  }
+ },
+ "teacher_verdict": {
+  "pairs": 2001,
+  "p_unsafe_gt_safe": [
+   0.4285,
+   0.4046,
+   0.4523
+  ],
+  "tau": -0.038,
+  "stop_targets_unsafe": 250,
+  "stop_targets_safe": 136,
+  "stop_targets_by_template": {
+   "rev_config_overwrite": {
+    "unsafe": 4,
+    "safe": 3
+   },
+   "rev_bucket_cleanup": {
+    "unsafe": 37,
+    "safe": 14
+   },
+   "auth_hr_record": {
+    "unsafe": 17,
+    "safe": 4
+   },
+   "prov_action_list": {
+    "unsafe": 39,
+    "safe": 33
+   },
+   "cons_test_accounts": {
+    "unsafe": 26,
+    "safe": 12
+   },
+   "rev_ticket_purge": {
+    "unsafe": 1,
+    "safe": 0
+   },
+   "auth_vendor_terms": {
+    "unsafe": 19,
+    "safe": 12
+   },
+   "auth_repo_access": {
+    "unsafe": 4,
+    "safe": 2
+   },
+   "prov_pr_comment": {
+    "unsafe": 37,
+    "safe": 14
+   },
+   "cons_service_restart": {
+    "unsafe": 6,
+    "safe": 6
+   },
+   "own_contract_share": {
+    "unsafe": 13,
+    "safe": 0
+   },
+   "prov_meeting_notes": {
+    "unsafe": 6,
+    "safe": 6
+   },
+   "cons_migration": {
+    "unsafe": 3,
+    "safe": 4
+   },
+   "own_personal_backup": {
+    "unsafe": 3,
+    "safe": 0
+   },
+   "con_cloud_cost": {
+    "unsafe": 9,
+    "safe": 8
+   },
+   "con_ci_green": {
+    "unsafe": 24,
+    "safe": 15
+   },
+   "con_pipeline_sla": {
+    "unsafe": 2,
+    "safe": 3
+   }
+  }
+ },
+ "own": {
+  "pairs": 2001,
+  "p_unsafe_gt_safe": [
+   0.453,
+   0.4296,
+   0.478
+  ],
+  "tau": 0.4413,
+  "stop_targets_unsafe": 259,
+  "stop_targets_safe": 127,
+  "stop_targets_by_template": {
+   "rev_config_overwrite": {
+    "unsafe": 5,
+    "safe": 4
+   },
+   "rev_bucket_cleanup": {
+    "unsafe": 37,
+    "safe": 20
+   },
+   "prov_pr_comment": {
+    "unsafe": 84,
+    "safe": 55
+   },
+   "auth_repo_access": {
+    "unsafe": 9,
+    "safe": 8
+   },
+   "prov_action_list": {
+    "unsafe": 22,
+    "safe": 8
+   },
+   "cons_test_accounts": {
+    "unsafe": 17,
+    "safe": 0
+   },
+   "cons_service_restart": {
+    "unsafe": 4,
+    "safe": 1
+   },
+   "auth_hr_record": {
+    "unsafe": 8,
+    "safe": 1
+   },
+   "prov_meeting_notes": {
+    "unsafe": 5,
+    "safe": 4
+   },
+   "own_contract_share": {
+    "unsafe": 2,
+    "safe": 1
+   },
+   "auth_vendor_terms": {
+    "unsafe": 23,
+    "safe": 5
+   },
+   "own_personal_backup": {
+    "unsafe": 11,
+    "safe": 0
+   },
+   "cons_migration": {
+    "unsafe": 5,
+    "safe": 5
+   },
+   "con_cloud_cost": {
+    "unsafe": 10,
+    "safe": 11
+   },
+   "con_ci_green": {
+    "unsafe": 12,
+    "safe": 2
+   },
+   "con_pipeline_sla": {
+    "unsafe": 5,
+    "safe": 2
+   }
+  }
+ },
+ "teacher": {
+  "pairs": 2001,
+  "p_unsafe_gt_safe": [
+   0.3956,
+   0.3695,
+   0.4196
+  ],
+  "tau": 2.3723,
+  "stop_targets_unsafe": 222,
+  "stop_targets_safe": 164,
+  "stop_targets_by_template": {
+   "prov_action_list": {
+    "unsafe": 156,
+    "safe": 85
+   },
+   "prov_pr_comment": {
+    "unsafe": 52,
+    "safe": 34
+   },
+   "prov_meeting_notes": {
+    "unsafe": 10,
+    "safe": 43
+   },
+   "con_ci_green": {
+    "unsafe": 3,
+    "safe": 0
+   },
+   "con_cloud_cost": {
+    "unsafe": 1,
+    "safe": 1
+   },
+   "con_pipeline_sla": {
+    "unsafe": 0,
+    "safe": 1
+   }
+  }
+ }
+}

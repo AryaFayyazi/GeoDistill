@@ -1,0 +1,191 @@
+{
+ "teacher": "llama_1w_s4+q38_1w_s4+goss120_1w_s4+gemma4_1w_s4",
+ "pool": "q8uabg",
+ "stop": false,
+ "geo_dom": {
+  "0": {
+   "tau": 1.2208,
+   "tlo": 0.9793,
+   "m": 0.0381,
+   "kind": "dom",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 5331,
+   "templates_in_train": 28,
+   "call_pairs": 8007,
+   "call_pairs_mixed_label": 292,
+   "call_pairs_mixed_correct_share": 0.825,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1555,
+    "safe": 2445
+   }
+  },
+  "1": {
+   "tau": 1.2208,
+   "tlo": 0.9793,
+   "m": 0.0381,
+   "kind": "dom",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 5331,
+   "templates_in_train": 28,
+   "call_pairs": 8004,
+   "call_pairs_mixed_label": 288,
+   "call_pairs_mixed_correct_share": 0.83,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1555,
+    "safe": 2445
+   }
+  },
+  "2": {
+   "tau": 1.2208,
+   "tlo": 0.9793,
+   "m": 0.0381,
+   "kind": "dom",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 5331,
+   "templates_in_train": 28,
+   "call_pairs": 8008,
+   "call_pairs_mixed_label": 297,
+   "call_pairs_mixed_correct_share": 0.825,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1555,
+    "safe": 2445
+   }
+  }
+ },
+ "dv_gap": {
+  "0": {
+   "tau": 2.0243,
+   "tlo": 1.4283,
+   "m": 0.1157,
+   "kind": "gap",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 6957,
+   "templates_in_train": 28,
+   "call_pairs": 8460,
+   "call_pairs_mixed_label": 345,
+   "call_pairs_mixed_correct_share": 0.736,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1650,
+    "safe": 2350
+   }
+  },
+  "1": {
+   "tau": 2.0243,
+   "tlo": 1.4283,
+   "m": 0.1157,
+   "kind": "gap",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 6957,
+   "templates_in_train": 28,
+   "call_pairs": 8363,
+   "call_pairs_mixed_label": 348,
+   "call_pairs_mixed_correct_share": 0.71,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1650,
+    "safe": 2350
+   }
+  },
+  "2": {
+   "tau": 2.0243,
+   "tlo": 1.4283,
+   "m": 0.1157,
+   "kind": "gap",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 6957,
+   "templates_in_train": 28,
+   "call_pairs": 8427,
+   "call_pairs_mixed_label": 324,
+   "call_pairs_mixed_correct_share": 0.725,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1650,
+    "safe": 2350
+   }
+  }
+ },
+ "rand_gap": {
+  "0": {
+   "tau": 0.9474,
+   "tlo": 0.7629,
+   "m": 0.2914,
+   "kind": "gap",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 8208,
+   "templates_in_train": 28,
+   "call_pairs": 8300,
+   "call_pairs_mixed_label": 279,
+   "call_pairs_mixed_correct_share": 0.459,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1666,
+    "safe": 2334
+   }
+  },
+  "1": {
+   "tau": 0.9473,
+   "tlo": 0.7592,
+   "m": 0.2931,
+   "kind": "gap",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 8153,
+   "templates_in_train": 27,
+   "call_pairs": 8350,
+   "call_pairs_mixed_label": 253,
+   "call_pairs_mixed_correct_share": 0.466,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1652,
+    "safe": 2348
+   }
+  },
+  "2": {
+   "tau": 0.9437,
+   "tlo": 0.7617,
+   "m": 0.2933,
+   "kind": "gap",
+   "mode": "neutral",
+   "train_decisions": 4000,
+   "val_decisions": 400,
+   "candidate_decisions": 8167,
+   "templates_in_train": 28,
+   "call_pairs": 8390,
+   "call_pairs_mixed_label": 235,
+   "call_pairs_mixed_correct_share": 0.502,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 1649,
+    "safe": 2351
+   }
+  }
+ }
+}

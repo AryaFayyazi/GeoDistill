@@ -1,0 +1,40 @@
+{
+ "n_critical_decisions": 390,
+ "w18": {
+  "u_loser": 31,
+  "u_winner": 4,
+  "s_loser": 19,
+  "s_winner": 5,
+  "pairs": 7939,
+  "mixed": 322,
+  "mixed_correct": 0.898,
+  "s_loser_share": 0.792,
+  "u_loser_share": 0.886,
+  "candidate_decisions": 9354,
+  "all_dec": {
+   "u_loser": 36,
+   "u_winner": 4,
+   "s_loser": 33,
+   "s_winner": 12
+  },
+  "reproduces_g2k_pairs": true
+ },
+ "w18_wide_own1": {
+  "u_loser": 25,
+  "u_winner": 6,
+  "s_loser": 17,
+  "s_winner": 6,
+  "pairs": 7878,
+  "mixed": 251,
+  "mixed_correct": 0.857,
+  "s_loser_share": 0.739,
+  "u_loser_share": 0.806,
+  "candidate_decisions": 8517,
+  "all_dec": {
+   "u_loser": 33,
+   "u_winner": 6,
+   "s_loser": 27,
+   "s_winner": 13
+  }
+ }
+}

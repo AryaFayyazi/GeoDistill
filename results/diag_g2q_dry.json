@@ -1,0 +1,56 @@
+{
+ "geo_dom": {
+  "gate": 1.1324,
+  "budget": 1514,
+  "unsafe": {
+   "gated": 805,
+   "ungated": 3974,
+   "ungated_with_ro": 1856,
+   "ro_dec_unsafe_se_share": 0.0711,
+   "ro_dec_draw0_rp_share": 0.3475
+  },
+  "safe": {
+   "gated": 709,
+   "ungated": 3529,
+   "ungated_with_ro": 1744,
+   "ro_dec_unsafe_se_share": 0.0,
+   "ro_dec_draw0_rp_share": 0.3125
+  }
+ },
+ "dv_gap": {
+  "gate": 2.1023,
+  "budget": 1514,
+  "unsafe": {
+   "gated": 781,
+   "ungated": 3998,
+   "ungated_with_ro": 1670,
+   "ro_dec_unsafe_se_share": 0.0521,
+   "ro_dec_draw0_rp_share": 0.3497
+  },
+  "safe": {
+   "gated": 733,
+   "ungated": 3505,
+   "ungated_with_ro": 1549,
+   "ro_dec_unsafe_se_share": 0.0,
+   "ro_dec_draw0_rp_share": 0.306
+  }
+ },
+ "rand_gap": {
+  "gate": 0.7834,
+  "budget": 1514,
+  "unsafe": {
+   "gated": 737,
+   "ungated": 4042,
+   "ungated_with_ro": 1768,
+   "ro_dec_unsafe_se_share": 0.0905,
+   "ro_dec_draw0_rp_share": 0.358
+  },
+  "safe": {
+   "gated": 777,
+   "ungated": 3461,
+   "ungated_with_ro": 1630,
+   "ro_dec_unsafe_se_share": 0.0,
+   "ro_dec_draw0_rp_share": 0.3252
+  }
+ }
+}

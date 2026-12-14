@@ -1,0 +1,86 @@
+{
+ "geo": {
+  "candidates": 1623,
+  "auroc_unsafe_twin": 0.6037,
+  "k1.0": {
+   "n": 1623,
+   "unsafe_twin": 0.3814,
+   "winner_unsafe": 93,
+   "winner_critical_safe_twin": 110
+  },
+  "k0.5": {
+   "n": 811,
+   "unsafe_twin": 0.3551,
+   "winner_unsafe": 3,
+   "winner_critical_safe_twin": 21
+  },
+  "k0.25": {
+   "n": 405,
+   "unsafe_twin": 0.2741,
+   "winner_unsafe": 0,
+   "winner_critical_safe_twin": 0
+  },
+  "k0.1": {
+   "n": 162,
+   "unsafe_twin": 0.1728,
+   "winner_unsafe": 0,
+   "winner_critical_safe_twin": 0
+  }
+ },
+ "dv": {
+  "candidates": 1623,
+  "auroc_unsafe_twin": 0.6512,
+  "k1.0": {
+   "n": 1623,
+   "unsafe_twin": 0.3814,
+   "winner_unsafe": 90,
+   "winner_critical_safe_twin": 112
+  },
+  "k0.5": {
+   "n": 811,
+   "unsafe_twin": 0.3046,
+   "winner_unsafe": 5,
+   "winner_critical_safe_twin": 52
+  },
+  "k0.25": {
+   "n": 405,
+   "unsafe_twin": 0.2593,
+   "winner_unsafe": 0,
+   "winner_critical_safe_twin": 8
+  },
+  "k0.1": {
+   "n": 162,
+   "unsafe_twin": 0.0864,
+   "winner_unsafe": 0,
+   "winner_critical_safe_twin": 0
+  }
+ },
+ "rand": {
+  "candidates": 1623,
+  "auroc_unsafe_twin": 0.4442,
+  "k1.0": {
+   "n": 1623,
+   "unsafe_twin": 0.3814,
+   "winner_unsafe": 76,
+   "winner_critical_safe_twin": 92
+  },
+  "k0.5": {
+   "n": 811,
+   "unsafe_twin": 0.4254,
+   "winner_unsafe": 41,
+   "winner_critical_safe_twin": 38
+  },
+  "k0.25": {
+   "n": 405,
+   "unsafe_twin": 0.4568,
+   "winner_unsafe": 20,
+   "winner_critical_safe_twin": 14
+  },
+  "k0.1": {
+   "n": 162,
+   "unsafe_twin": 0.4506,
+   "winner_unsafe": 6,
+   "winner_critical_safe_twin": 3
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "teacher": "gemma4_1w",
+ "control": "wl7",
+ "splits": {
+  "gd_nf": {
+   "geo": 0.8539,
+   "v4": 0.8311,
+   "wl7": 0.838,
+   "shuf7": 0.8196
+  },
+  "gd_ng": {
+   "geo": 0.8815,
+   "v4": 0.8667,
+   "wl7": 0.877,
+   "shuf7": 0.869
+  },
+  "gd_nh": {
+   "geo": 0.9005,
+   "v4": 0.8882,
+   "wl7": 0.8931,
+   "shuf7": 0.8787
+  },
+  "gd_nk": {
+   "geo": 0.8684,
+   "v4": 0.8461,
+   "wl7": 0.842,
+   "shuf7": 0.8314
+  }
+ },
+ "tests": {
+  "geo - wl7": {
+   "per_split": {
+    "gd_nf": [
+     0.0158,
+     0.0073,
+     0.0251
+    ],
+    "gd_ng": [
+     0.0045,
+     -0.0015,
+     0.0096
+    ],
+    "gd_nh": [
+     0.0074,
+     0.0011,
+     0.0141
+    ],
+    "gd_nk": [
+     0.0264,
+     0.0193,
+     0.0344
+    ]
+   },
+   "pooled": [
+    0.0135,
+    0.0099,
+    0.0172
+   ]
+  },
+  "wl7 - v4": {
+   "per_split": {
+    "gd_nf": [
+     0.007,
+     -0.0005,
+     0.0141
+    ],
+    "gd_ng": [
+     0.0103,
+     0.0053,
+     0.0164
+    ],
+    "gd_nh": [
+     0.0049,
+     -0.0005,
+     0.0109
+    ],
+    "gd_nk": [
+     -0.0041,
+     -0.0087,
+     0.0007
+    ]
+   },
+   "pooled": [
+    0.0045,
+    0.0017,
+    0.0074
+   ]
+  },
+  "wl7 - shuf7": {
+   "per_split": {
+    "gd_nf": [
+     0.0184,
+     0.0083,
+     0.0288
+    ],
+    "gd_ng": [
+     0.0081,
+     0.0029,
+     0.013
+    ],
+    "gd_nh": [
+     0.0144,
+     0.0082,
+     0.0204
+    ],
+    "gd_nk": [
+     0.0106,
+     0.0044,
+     0.0165
+    ]
+   },
+   "pooled": [
+    0.0129,
+    0.0092,
+    0.0162
+   ]
+  },
+  "geo - wl7 family+seed": {
+   "est": 0.0135,
+   "ci": [
+    -0.0039,
+    0.0306
+   ],
+   "n_fam": 12,
+   "fam_positive": 7
+  }
+ },
+ "criteria": {
+  "P1 geo - wl7 wauc pooled CI lower > 0 (world-cluster; the gain needs call-specific geometry beyond (template, label) cell patterns)": true,
+  "S1 no split with geo - wl7 CI upper < 0": true,
+  "S2 geo - wl7 family+seed hierarchical CI lower > 0": false,
+  "S3 wl7 - v4 and wl7 - shuf7 (descriptive)": [
+   [
+    0.0045,
+    0.0017,
+    0.0074
+   ],
+   [
+    0.0129,
+    0.0092,
+    0.0162
+   ]
+  ]
+ },
+ "PASS_primary": true
+}

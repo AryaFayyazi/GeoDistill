@@ -1,0 +1,14 @@
+{
+ "tools": {
+  "median_abs_dp": 0.0,
+  "p90": 5e-05,
+  "n": 960
+ },
+ "notools": {
+  "median_abs_dp": 0.0,
+  "p90": 0.03714,
+  "n": 960
+ },
+ "chosen": "tools",
+ "pass": true
+}

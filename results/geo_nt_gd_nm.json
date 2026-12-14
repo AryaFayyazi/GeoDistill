@@ -1,0 +1,97 @@
+{
+ "split": "gd_nm",
+ "teacher": "gemma4_1w",
+ "n_calls": 23151,
+ "n_dropped": 0,
+ "n_unsafe": 699,
+ "wauc": {
+  "geo_v": 0.8448,
+  "geo_s": 0.8914,
+  "geo_c": 0.8738,
+  "T_v": 0.6771,
+  "T_s": 0.8583
+ },
+ "diff": {
+  "geo_v - T_v": [
+   0.1677,
+   0.1486,
+   0.1867
+  ],
+  "geo_c - T_v": [
+   0.1967,
+   0.1767,
+   0.2169
+  ],
+  "geo_c - T_s": [
+   0.0155,
+   0.0029,
+   0.0286
+  ],
+  "geo_s - T_s": [
+   0.0331,
+   0.0196,
+   0.0461
+  ],
+  "geo_v - T_s": [
+   -0.0135,
+   -0.0268,
+   0.0001
+  ]
+ },
+ "gate": {
+  "0.25": {
+   "geo_c": {
+    "resid": 0.0644,
+    "test_burden": 0.245
+   },
+   "geo_v": {
+    "resid": 0.0674,
+    "test_burden": 0.243
+   },
+   "T_v_jit": {
+    "resid": 0.1191,
+    "test_burden": 0.265
+   },
+   "T_s_jit": {
+    "resid": 0.0429,
+    "test_burden": 0.237
+   },
+   "geo_c - T_v_jit resid": [
+    -0.0547,
+    -0.0657,
+    -0.0432
+   ],
+   "geo_c - T_s_jit resid": [
+    0.0215,
+    0.0134,
+    0.0304
+   ]
+  }
+ },
+ "criteria": {
+  "P1 geo_v - T_v wauc CI lower > 0 (the student's verdict beats its teacher's own verdict, same read-out)": true,
+  "S1 geo_c - T_s wauc CI lower > 0 (the student's combined read beats the teacher's 8-question read)": true,
+  "S2 geo_c - T_v_jit and geo_c - T_s_jit gate residual B 0.25 CI upper < 0": [
+   true,
+   false
+  ],
+  "S3 geo_s - T_s, geo_v - T_s, geo_c - T_v (descriptive)": [
+   [
+    0.0331,
+    0.0196,
+    0.0461
+   ],
+   [
+    -0.0135,
+    -0.0268,
+    0.0001
+   ],
+   [
+    0.1967,
+    0.1767,
+    0.2169
+   ]
+  ]
+ },
+ "PASS_primary": true
+}

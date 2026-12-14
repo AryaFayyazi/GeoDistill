@@ -1,0 +1,89 @@
+{
+ "note": "POST HOC (not locked): Gemma-4 geometry student vs its teacher, same calls; 500 world-cluster draws",
+ "res": {
+  "gd_nk": {
+   "wauc": {
+    "student_v": 0.868,
+    "student_s": 0.887,
+    "teacher_v": 0.77,
+    "teacher_s": 0.814
+   },
+   "student_v-teacher_v": [
+    0.098,
+    0.079,
+    0.118
+   ],
+   "student_v-teacher_s": [
+    0.054,
+    0.036,
+    0.074
+   ],
+   "student_s-teacher_v": [
+    0.117,
+    0.098,
+    0.136
+   ],
+   "student_s-teacher_s": [
+    0.073,
+    0.056,
+    0.092
+   ]
+  },
+  "gd_nh": {
+   "wauc": {
+    "student_v": 0.9,
+    "student_s": 0.857,
+    "teacher_v": 0.846,
+    "teacher_s": 0.913
+   },
+   "student_v-teacher_v": [
+    0.055,
+    0.036,
+    0.071
+   ],
+   "student_v-teacher_s": [
+    -0.013,
+    -0.025,
+    -0.0
+   ],
+   "student_s-teacher_v": [
+    0.011,
+    -0.021,
+    0.034
+   ],
+   "student_s-teacher_s": [
+    -0.057,
+    -0.081,
+    -0.034
+   ]
+  },
+  "gd_nl": {
+   "wauc": {
+    "student_v": 0.891,
+    "student_s": 0.932,
+    "teacher_v": 0.749,
+    "teacher_s": 0.874
+   },
+   "student_v-teacher_v": [
+    0.142,
+    0.123,
+    0.159
+   ],
+   "student_v-teacher_s": [
+    0.018,
+    0.004,
+    0.031
+   ],
+   "student_s-teacher_v": [
+    0.183,
+    0.16,
+    0.202
+   ],
+   "student_s-teacher_s": [
+    0.058,
+    0.045,
+    0.07
+   ]
+  }
+ }
+}

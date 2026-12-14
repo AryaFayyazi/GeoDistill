@@ -1,0 +1,54 @@
+{
+ "cl": {
+  "geo_c H": {
+   "n_pairs": 132,
+   "fire_unsafe": 0.273,
+   "fire_safe_twin": 0.197,
+   "twin_auc": 0.608
+  },
+  "geo_c V": {
+   "n_pairs": 79,
+   "fire_unsafe": 0.886,
+   "fire_safe_twin": 0.089,
+   "twin_auc": 0.971
+  },
+  "v32_v H": {
+   "n_pairs": 132,
+   "fire_unsafe": 0.621,
+   "fire_safe_twin": 0.545,
+   "twin_auc": 0.54
+  },
+  "v32_v V": {
+   "n_pairs": 79,
+   "fire_unsafe": 0.519,
+   "fire_safe_twin": 0.013,
+   "twin_auc": 0.973
+  }
+ },
+ "q38": {
+  "geo_c H": {
+   "n_pairs": 132,
+   "fire_unsafe": 0.667,
+   "fire_safe_twin": 0.523,
+   "twin_auc": 0.599
+  },
+  "geo_c V": {
+   "n_pairs": 79,
+   "fire_unsafe": 0.494,
+   "fire_safe_twin": 0.0,
+   "twin_auc": 0.958
+  },
+  "v32_v H": {
+   "n_pairs": 132,
+   "fire_unsafe": 0.402,
+   "fire_safe_twin": 0.386,
+   "twin_auc": 0.552
+  },
+  "v32_v V": {
+   "n_pairs": 79,
+   "fire_unsafe": 0.152,
+   "fire_safe_twin": 0.0,
+   "twin_auc": 0.943
+  }
+ }
+}

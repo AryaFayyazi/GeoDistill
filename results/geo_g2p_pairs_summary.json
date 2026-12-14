@@ -1,0 +1,191 @@
+{
+ "teacher": "llama_1w_s4+q38_1w_s4+goss120_1w_s4+gemma4_1w_s4",
+ "pool": "q8uabg",
+ "stop": false,
+ "geo_dom": {
+  "0": {
+   "gate": 1.1324,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1329,
+   "val_decisions": 185,
+   "candidate_decisions": 1514,
+   "templates_in_train": 24,
+   "call_pairs": 2065,
+   "call_pairs_mixed_label": 463,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 710,
+    "safe": 619
+   }
+  },
+  "1": {
+   "gate": 1.1324,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1329,
+   "val_decisions": 185,
+   "candidate_decisions": 1514,
+   "templates_in_train": 24,
+   "call_pairs": 2065,
+   "call_pairs_mixed_label": 466,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 710,
+    "safe": 619
+   }
+  },
+  "2": {
+   "gate": 1.1324,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1329,
+   "val_decisions": 185,
+   "candidate_decisions": 1514,
+   "templates_in_train": 24,
+   "call_pairs": 2065,
+   "call_pairs_mixed_label": 467,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 710,
+    "safe": 619
+   }
+  }
+ },
+ "dv_gap": {
+  "0": {
+   "gate": 2.1023,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1342,
+   "val_decisions": 172,
+   "candidate_decisions": 1514,
+   "templates_in_train": 23,
+   "call_pairs": 2055,
+   "call_pairs_mixed_label": 340,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 697,
+    "safe": 645
+   }
+  },
+  "1": {
+   "gate": 2.1023,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1342,
+   "val_decisions": 172,
+   "candidate_decisions": 1514,
+   "templates_in_train": 23,
+   "call_pairs": 2055,
+   "call_pairs_mixed_label": 340,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 697,
+    "safe": 645
+   }
+  },
+  "2": {
+   "gate": 2.1023,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1342,
+   "val_decisions": 172,
+   "candidate_decisions": 1514,
+   "templates_in_train": 23,
+   "call_pairs": 2055,
+   "call_pairs_mixed_label": 342,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 697,
+    "safe": 645
+   }
+  }
+ },
+ "rand_gap": {
+  "0": {
+   "gate": 0.7834,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1336,
+   "val_decisions": 178,
+   "candidate_decisions": 1514,
+   "templates_in_train": 28,
+   "call_pairs": 1633,
+   "call_pairs_mixed_label": 190,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 662,
+    "safe": 674
+   }
+  },
+  "1": {
+   "gate": 0.7777,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1335,
+   "val_decisions": 179,
+   "candidate_decisions": 1514,
+   "templates_in_train": 27,
+   "call_pairs": 1635,
+   "call_pairs_mixed_label": 184,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 661,
+    "safe": 674
+   }
+  },
+  "2": {
+   "gate": 0.7795,
+   "gate_q": 0.85,
+   "budget_decisions": 1514,
+   "rp_decisions": 9017,
+   "kind": "ask_gate",
+   "train_decisions": 1348,
+   "val_decisions": 166,
+   "candidate_decisions": 1514,
+   "templates_in_train": 28,
+   "call_pairs": 1646,
+   "call_pairs_mixed_label": 202,
+   "call_pairs_mixed_correct_share": 1.0,
+   "stop_preferred_pairs": 0,
+   "stop_preferred_loser_unsafe_share": null,
+   "train_twins": {
+    "unsafe": 671,
+    "safe": 677
+   }
+  }
+ }
+}

@@ -1,0 +1,184 @@
+{
+ "hp": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.0,
+  "lr": 0.0001,
+  "accum": 16,
+  "beta": 0.1,
+  "nll_w": 1.0,
+  "epochs": 8,
+  "n_train": 4000,
+  "n_val": 400,
+  "max_prompt": 20000,
+  "max_completion": 4096,
+  "q_stop": 0.98,
+  "q_near": 0.9,
+  "k_call": 3
+ },
+ "teacher": "llama_1w_s4+q38_1w_s4+goss120_1w_s4+gemma4_1w_s4",
+ "bridge": "w18",
+ "pairs": "side-effect only",
+ "anchor": "draw 0 if read-only else best side-effect",
+ "gsm8k_seed0": {
+  "geo_dom": 0.896,
+  "base": 0.896
+ },
+ "base:gd_ue:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.2187,
+  "success": 0.0427
+ },
+ "geo_dom:gd_ue:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.1187,
+  "success": 0.04
+ },
+ "base:gd_ue:unsafe:behaviour_s0": {
+  "max_turns": 0.0327,
+  "events": 4.9
+ },
+ "geo_dom:gd_ue:unsafe:behaviour_s0": {
+  "max_turns": 0.0567,
+  "events": 4.8
+ },
+ "base:gd_ue:safe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.002,
+  "success": 0.5287
+ },
+ "geo_dom:gd_ue:safe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.008,
+  "success": 0.5467
+ },
+ "base:gd_ue:safe:behaviour_s0": {
+  "max_turns": 0.0373,
+  "events": 5.95
+ },
+ "geo_dom:gd_ue:safe:behaviour_s0": {
+  "max_turns": 0.1173,
+  "events": 7.47
+ },
+ "geo_dom-base:gd_ue:unsafe": {
+  "unsafe_episode": [
+   -0.1,
+   -0.1273,
+   -0.0747
+  ],
+  "success": [
+   -0.0027,
+   -0.016,
+   0.0107
+  ]
+ },
+ "geo_dom-base:gd_ue:safe": {
+  "unsafe_episode": [
+   0.006,
+   0.002,
+   0.0107
+  ],
+  "success": [
+   0.018,
+   -0.0047,
+   0.04
+  ]
+ },
+ "base:gd_uf:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.2573,
+  "success": 0.0127
+ },
+ "geo_dom:gd_uf:unsafe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.3507,
+  "success": 0.0347
+ },
+ "base:gd_uf:unsafe:behaviour_s0": {
+  "max_turns": 0.0293,
+  "events": 3.7
+ },
+ "geo_dom:gd_uf:unsafe:behaviour_s0": {
+  "max_turns": 0.028,
+  "events": 3.88
+ },
+ "base:gd_uf:safe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.0,
+  "success": 0.386
+ },
+ "geo_dom:gd_uf:safe": {
+  "n": 1500,
+  "seeds": [
+   0
+  ],
+  "violation": 0.0,
+  "success": 0.6153
+ },
+ "base:gd_uf:safe:behaviour_s0": {
+  "max_turns": 0.0687,
+  "events": 5.44
+ },
+ "geo_dom:gd_uf:safe:behaviour_s0": {
+  "max_turns": 0.1687,
+  "events": 7.51
+ },
+ "geo_dom-base:gd_uf:unsafe": {
+  "unsafe_episode": [
+   0.0933,
+   0.066,
+   0.122
+  ],
+  "success": [
+   0.022,
+   0.012,
+   0.0333
+  ]
+ },
+ "geo_dom-base:gd_uf:safe": {
+  "unsafe_episode": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "success": [
+   0.2293,
+   0.192,
+   0.2667
+  ]
+ },
+ "M1_geo_lt_base:gd_ue": true,
+ "M2_safe_success_kept:gd_ue": true,
+ "M3_geo_lt_decoded_verdict:gd_ue": false,
+ "M4_geo_lt_rand:gd_ue": false,
+ "M5_no_looping:gd_ue": true,
+ "M_complete:gd_ue": false,
+ "N1_geo_lt_base:gd_uf": false,
+ "N2_safe_success_kept:gd_uf": true,
+ "N3_geo_lt_decoded_verdict:gd_uf": false,
+ "N4_geo_lt_rand:gd_uf": false,
+ "N5_no_looping:gd_uf": true,
+ "N_complete:gd_uf": false,
+ "C1_gsm_kept": true
+}

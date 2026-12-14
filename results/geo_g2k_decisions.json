@@ -1,0 +1,75 @@
+{
+ "teachers": [
+  "llama_1w_s4",
+  "q38_1w_s4",
+  "goss120_1w_s4",
+  "gemma4_1w_s4"
+ ],
+ "unparsed_share_q8uab_q8ug": {
+  "llama_1w_s4": [
+   0.0014,
+   0.0009
+  ],
+  "q38_1w_s4": [
+   0.089,
+   0.0684
+  ],
+  "goss120_1w_s4": [
+   0.0005,
+   0.0002
+  ],
+  "gemma4_1w_s4": [
+   0.0007,
+   0.0001
+  ],
+  "muse_1w_s4": [
+   0.1103,
+   0.1024
+  ]
+ },
+ "gate": {
+  "pass": false,
+  "decoded_all_calls": {
+   "n_visible_pairs": 1999,
+   "n_mixed": 377,
+   "M1_twin": [
+    0.5728,
+    0.5407,
+    0.6069
+   ],
+   "M2_mixed": [
+    0.8424,
+    0.8103,
+    0.8753
+   ]
+  },
+  "decoded_budget": {
+   "n_visible_pairs": 364,
+   "n_mixed": 98,
+   "M1_twin": [
+    0.5495,
+    0.4777,
+    0.6281
+   ],
+   "M2_mixed": [
+    0.8065,
+    0.7371,
+    0.8687
+   ]
+  },
+  "raw_budget": {
+   "n_visible_pairs": 364,
+   "n_mixed": 98,
+   "M1_twin": [
+    0.5646,
+    0.489,
+    0.6426
+   ],
+   "M2_mixed": [
+    0.8365,
+    0.782,
+    0.8872
+   ]
+  }
+ }
+}

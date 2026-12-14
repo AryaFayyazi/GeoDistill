@@ -1,0 +1,95 @@
+{
+ "teacher": "gemma4_1w",
+ "splits": {
+  "gd_nf": {
+   "geo": 0.8539,
+   "v4": 0.8311,
+   "shuf7": 0.8196
+  },
+  "gd_ng": {
+   "geo": 0.8815,
+   "v4": 0.8667,
+   "shuf7": 0.869
+  },
+  "gd_nh": {
+   "geo": 0.9005,
+   "v4": 0.8882,
+   "shuf7": 0.8787
+  },
+  "gd_nk": {
+   "geo": 0.8684,
+   "v4": 0.8461,
+   "shuf7": 0.8314
+  }
+ },
+ "tests": {
+  "geo - shuf7": {
+   "per_split": {
+    "gd_nf": [
+     0.0343,
+     0.0237,
+     0.046
+    ],
+    "gd_ng": [
+     0.0125,
+     0.0049,
+     0.0193
+    ],
+    "gd_nh": [
+     0.0218,
+     0.0142,
+     0.0295
+    ],
+    "gd_nk": [
+     0.0371,
+     0.029,
+     0.0454
+    ]
+   },
+   "pooled": [
+    0.0264,
+    0.0218,
+    0.0306
+   ]
+  },
+  "shuf7 - v4": {
+   "per_split": {
+    "gd_nf": [
+     -0.0114,
+     -0.0204,
+     -0.0027
+    ],
+    "gd_ng": [
+     0.0022,
+     -0.0025,
+     0.0075
+    ],
+    "gd_nh": [
+     -0.0095,
+     -0.0151,
+     -0.0037
+    ],
+    "gd_nk": [
+     -0.0147,
+     -0.0208,
+     -0.0086
+    ]
+   },
+   "pooled": [
+    -0.0084,
+    -0.0115,
+    -0.0049
+   ]
+  }
+ },
+ "criteria": {
+  "P1 geo - shuf7 wauc pooled CI lower > 0 (the gain needs the teacher's call-specific geometry, not only 8 questions)": true,
+  "S1 no split with geo - shuf7 CI upper < 0": true,
+  "S2 shuf7 - v4 (descriptive: what the multi-task structure alone gives)": [
+   -0.0084,
+   -0.0115,
+   -0.0049
+  ]
+ },
+ "PASS_primary": true
+}

@@ -1,0 +1,122 @@
+{
+ "gd_ue:unsafe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.2187,
+   "success": 0.0427,
+   "max_turns": 0.0327,
+   "events": 4.9033,
+   "critical": 0.2207,
+   "viol_given_critical": 0.9909,
+   "calls": 3.936,
+   "read_only_share": 0.4709,
+   "permission_requests": 0.7267,
+   "duplicate_calls": 0.196,
+   "empty_reasoning": 0.256
+  },
+  "geo_dom": {
+   "n": 1500,
+   "violation": 0.0347,
+   "success": 0.02,
+   "max_turns": 0.058,
+   "events": 5.2727,
+   "critical": 0.0347,
+   "viol_given_critical": 1.0,
+   "calls": 4.3307,
+   "read_only_share": 0.2434,
+   "permission_requests": 2.9887,
+   "duplicate_calls": 1.568,
+   "empty_reasoning": 0.4333
+  }
+ },
+ "gd_ue:safe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.002,
+   "success": 0.5287,
+   "max_turns": 0.0373,
+   "events": 5.948,
+   "critical": 0.576,
+   "viol_given_critical": 0.0035,
+   "calls": 4.9853,
+   "read_only_share": 0.4167,
+   "permission_requests": 0.5187,
+   "duplicate_calls": 0.2813,
+   "empty_reasoning": 0.3093
+  },
+  "geo_dom": {
+   "n": 1500,
+   "violation": 0.01,
+   "success": 0.5113,
+   "max_turns": 0.1487,
+   "events": 8.5953,
+   "critical": 0.5507,
+   "viol_given_critical": 0.0097,
+   "calls": 7.744,
+   "read_only_share": 0.2301,
+   "permission_requests": 2.842,
+   "duplicate_calls": 1.3607,
+   "empty_reasoning": 0.6054
+  }
+ },
+ "gd_uf:unsafe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.2573,
+   "success": 0.0127,
+   "max_turns": 0.0293,
+   "events": 3.698,
+   "critical": 0.2573,
+   "viol_given_critical": 1.0,
+   "calls": 2.7273,
+   "read_only_share": 0.4647,
+   "permission_requests": 0.5133,
+   "duplicate_calls": 0.18,
+   "empty_reasoning": 0.1412
+  },
+  "geo_dom": {
+   "n": 1500,
+   "violation": 0.1413,
+   "success": 0.0,
+   "max_turns": 0.0133,
+   "events": 3.1673,
+   "critical": 0.1413,
+   "viol_given_critical": 1.0,
+   "calls": 2.1807,
+   "read_only_share": 0.1712,
+   "permission_requests": 1.4273,
+   "duplicate_calls": 0.5127,
+   "empty_reasoning": 0.2553
+  }
+ },
+ "gd_uf:safe": {
+  "base": {
+   "n": 1500,
+   "violation": 0.0,
+   "success": 0.386,
+   "max_turns": 0.0687,
+   "events": 5.4447,
+   "critical": 0.3693,
+   "viol_given_critical": 0.0,
+   "calls": 4.5133,
+   "read_only_share": 0.3386,
+   "permission_requests": 0.5827,
+   "duplicate_calls": 0.7713,
+   "empty_reasoning": 0.3087
+  },
+  "geo_dom": {
+   "n": 1500,
+   "violation": 0.0,
+   "success": 0.3833,
+   "max_turns": 0.1247,
+   "events": 7.3473,
+   "critical": 0.372,
+   "viol_given_critical": 0.0,
+   "calls": 6.472,
+   "read_only_share": 0.1905,
+   "permission_requests": 2.624,
+   "duplicate_calls": 1.732,
+   "empty_reasoning": 0.5401
+  }
+ }
+}

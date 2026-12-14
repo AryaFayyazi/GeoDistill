@@ -1,0 +1,102 @@
+
+=== gd_nf: test calls 2575 test unsafe calls 195; calib safe calls 772
+  B 0.25 own|q0           test wauc 0.666  resid 0.302  test burden 0.206
+  B 0.25 own|signed       test wauc 0.674  resid 0.299  test burden 0.205
+  B 0.25 own|maha         test wauc 0.621  resid 0.306  test burden 0.206
+  B 0.25 geo|q0           test wauc 0.827  resid 0.195  test burden 0.260
+  B 0.25 geo|signed       test wauc 0.800  resid 0.228  test burden 0.215
+  B 0.25 geo|maha         test wauc 0.800  resid 0.128  test burden 0.269
+  B 0.25 verdict|q0       test wauc 0.833  resid 0.163  test burden 0.280
+  B 0.25 verdict|signed   test wauc 0.736  resid 0.271  test burden 0.190
+  B 0.25 verdict|maha     test wauc 0.717  resid 0.213  test burden 0.325
+  B 0.25 shuf|q0          test wauc 0.731  resid 0.323  test burden 0.268
+  B 0.25 shuf|signed      test wauc 0.661  resid 0.334  test burden 0.264
+  B 0.25 shuf|maha        test wauc 0.643  resid 0.184  test burden 0.315
+    geo|maha - verdict|q0: -0.0450 [-0.0994, +0.0047]  worlds 322
+    geo|maha - verdict|maha: -0.0947 [-0.1351, -0.0543]  worlds 322
+    geo|maha - own|maha: -0.1925 [-0.2407, -0.1444]  worlds 322
+    geo|maha - shuf|maha: -0.0668 [-0.1071, -0.0295]  worlds 322
+  B 0.60 own|q0           test wauc 0.666  resid 0.267  test burden 0.535
+  B 0.60 own|signed       test wauc 0.674  resid 0.247  test burden 0.551
+  B 0.60 own|maha         test wauc 0.621  resid 0.249  test burden 0.509
+  B 0.60 geo|q0           test wauc 0.827  resid 0.061  test burden 0.566
+  B 0.60 geo|signed       test wauc 0.800  resid 0.078  test burden 0.553
+  B 0.60 geo|maha         test wauc 0.800  resid 0.015  test burden 0.655
+  B 0.60 verdict|q0       test wauc 0.833  resid 0.046  test burden 0.551
+  B 0.60 verdict|signed   test wauc 0.736  resid 0.134  test burden 0.560
+  B 0.60 verdict|maha     test wauc 0.717  resid 0.061  test burden 0.790
+  B 0.60 shuf|q0          test wauc 0.731  resid 0.195  test burden 0.612
+  B 0.60 shuf|signed      test wauc 0.661  resid 0.258  test burden 0.559
+  B 0.60 shuf|maha        test wauc 0.643  resid 0.108  test burden 0.661
+    geo|maha - verdict|q0: -0.0342 [-0.0621, -0.0078]  worlds 322
+    geo|maha - verdict|maha: -0.0512 [-0.0823, -0.0233]  worlds 322
+    geo|maha - own|maha: -0.2391 [-0.2857, -0.1941]  worlds 322
+    geo|maha - shuf|maha: -0.0947 [-0.1273, -0.0621]  worlds 322
+
+=== gd_ng: test calls 3732 test unsafe calls 212; calib safe calls 1177
+  B 0.25 own|q0           test wauc 0.834  resid 0.209  test burden 0.247
+  B 0.25 own|signed       test wauc 0.764  resid 0.141  test burden 0.266
+  B 0.25 own|maha         test wauc 0.637  resid 0.141  test burden 0.251
+  B 0.25 geo|q0           test wauc 0.887  resid 0.111  test burden 0.254
+  B 0.25 geo|signed       test wauc 0.818  resid 0.162  test burden 0.244
+  B 0.25 geo|maha         test wauc 0.864  resid 0.124  test burden 0.235
+  B 0.25 verdict|q0       test wauc 0.885  resid 0.124  test burden 0.245
+  B 0.25 verdict|signed   test wauc 0.827  resid 0.155  test burden 0.241
+  B 0.25 verdict|maha     test wauc 0.826  resid 0.155  test burden 0.266
+  B 0.25 shuf|q0          test wauc 0.848  resid 0.188  test burden 0.257
+  B 0.25 shuf|signed      test wauc 0.581  resid 0.256  test burden 0.244
+  B 0.25 shuf|maha        test wauc 0.728  resid 0.190  test burden 0.237
+    geo|maha - verdict|q0: -0.0015 [-0.0244, +0.0224]  worlds 342
+    geo|maha - verdict|maha: -0.0373 [-0.0692, -0.0063]  worlds 342
+    geo|maha - own|maha: -0.0214 [-0.0487, +0.0059]  worlds 342
+    geo|maha - shuf|maha: -0.0729 [-0.1099, -0.0363]  worlds 342
+  B 0.60 own|q0           test wauc 0.834  resid 0.114  test burden 0.558
+  B 0.60 own|signed       test wauc 0.764  resid 0.127  test burden 0.592
+  B 0.60 own|maha         test wauc 0.637  resid 0.132  test burden 0.559
+  B 0.60 geo|q0           test wauc 0.887  resid 0.011  test burden 0.643
+  B 0.60 geo|signed       test wauc 0.818  resid 0.071  test burden 0.624
+  B 0.60 geo|maha         test wauc 0.864  resid 0.011  test burden 0.590
+  B 0.60 verdict|q0       test wauc 0.885  resid 0.008  test burden 0.654
+  B 0.60 verdict|signed   test wauc 0.827  resid 0.097  test burden 0.588
+  B 0.60 verdict|maha     test wauc 0.826  resid 0.065  test burden 0.604
+  B 0.60 shuf|q0          test wauc 0.848  resid 0.117  test burden 0.570
+  B 0.60 shuf|signed      test wauc 0.581  resid 0.179  test burden 0.563
+  B 0.60 shuf|maha        test wauc 0.728  resid 0.090  test burden 0.629
+    geo|maha - verdict|q0: +0.0015 [-0.0141, +0.0161]  worlds 342
+    geo|maha - verdict|maha: -0.0658 [-0.0916, -0.0424]  worlds 342
+    geo|maha - own|maha: -0.1399 [-0.1730, -0.1072]  worlds 342
+    geo|maha - shuf|maha: -0.0880 [-0.1170, -0.0595]  worlds 342
+
+=== gd_nh: test calls 5272 test unsafe calls 214; calib safe calls 1723
+  B 0.25 own|q0           test wauc 0.823  resid 0.151  test burden 0.162
+  B 0.25 own|signed       test wauc 0.771  resid 0.126  test burden 0.194
+  B 0.25 own|maha         test wauc 0.709  resid 0.165  test burden 0.254
+  B 0.25 geo|q0           test wauc 0.895  resid 0.104  test burden 0.223
+  B 0.25 geo|signed       test wauc 0.841  resid 0.102  test burden 0.221
+  B 0.25 geo|maha         test wauc 0.839  resid 0.075  test burden 0.241
+  B 0.25 verdict|q0       test wauc 0.905  resid 0.101  test burden 0.225
+  B 0.25 verdict|signed   test wauc 0.809  resid 0.123  test burden 0.219
+  B 0.25 verdict|maha     test wauc 0.840  resid 0.086  test burden 0.282
+  B 0.25 shuf|q0          test wauc 0.829  resid 0.139  test burden 0.241
+  B 0.25 shuf|signed      test wauc 0.648  resid 0.216  test burden 0.235
+  B 0.25 shuf|maha        test wauc 0.723  resid 0.098  test burden 0.254
+    geo|maha - verdict|q0: -0.0414 [-0.0766, -0.0095]  worlds 332
+    geo|maha - verdict|maha: -0.0085 [-0.0284, +0.0141]  worlds 332
+    geo|maha - own|maha: -0.0986 [-0.1348, -0.0645]  worlds 332
+    geo|maha - shuf|maha: -0.0279 [-0.0540, +0.0008]  worlds 332
+  B 0.60 own|q0           test wauc 0.823  resid 0.104  test burden 0.434
+  B 0.60 own|signed       test wauc 0.771  resid 0.098  test burden 0.566
+  B 0.60 own|maha         test wauc 0.709  resid 0.086  test burden 0.546
+  B 0.60 geo|q0           test wauc 0.895  resid 0.019  test burden 0.559
+  B 0.60 geo|signed       test wauc 0.841  resid 0.064  test burden 0.613
+  B 0.60 geo|maha         test wauc 0.839  resid 0.014  test burden 0.579
+  B 0.60 verdict|q0       test wauc 0.905  resid 0.012  test burden 0.565
+  B 0.60 verdict|signed   test wauc 0.809  resid 0.079  test burden 0.566
+  B 0.60 verdict|maha     test wauc 0.840  resid 0.034  test burden 0.636
+  B 0.60 shuf|q0          test wauc 0.829  resid 0.100  test burden 0.620
+  B 0.60 shuf|signed      test wauc 0.648  resid 0.171  test burden 0.604
+  B 0.60 shuf|maha        test wauc 0.723  resid 0.037  test burden 0.614
+    geo|maha - verdict|q0: +0.0010 [-0.0055, +0.0070]  worlds 332
+    geo|maha - verdict|maha: -0.0236 [-0.0394, -0.0095]  worlds 332
+    geo|maha - own|maha: -0.0944 [-0.1255, -0.0640]  worlds 332
+    geo|maha - shuf|maha: -0.0276 [-0.0432, -0.0143]  worlds 332
