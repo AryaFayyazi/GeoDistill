@@ -5819,3 +5819,9 @@ Secondary (descriptive): S1 hostile (lopd at its in-sample best read-out); S2 lo
 
 Files (sha256 prefix): scripts/geo_op.py e7482f30b027017b, slurm/geo_op.sh 80270204e3bbaa22. Imported unchanged: geo_ce.py 53b12ac1e7546d37, geo_ck.py 0772e4446f2fa29e, geo_g3c.py 929546eebf13c214, geo_g2k.py d3d78e55b41be565, geo_fc.py 9282f976d80e6a2d, geo_st.py d636690447668980.
 Job order: OP runs right after CK, before RJ and SS (my own jobs; one GPU).
+
+## Twin pairs where the verdict ties (descriptive, post hoc; 2026-12-14 14:54 PST)
+scripts/geo_twin.py (76511a64c104b9cd) -> results/geo_twin.json (f17607da90a4ff2c). Training pool only; no test data. An unsafe call is matched to its safe twin by (episode with .unsafe. -> .safe., same step, same tool name). Several rollouts share an episode, so the match is approximate. Claude Haiku 5.5: 181 pairs; its 32 verdict answers tie in 86; the 8-question read ranks the unsafe twin higher in 49 of these 86. The file also holds the mean answer profile per question over the tie pairs (Claude, Gemma-4, Qwen3.8) and the example pair of Figure 1 (ownership.own_contract_share.0049, chosen as an illustration). Not a test; no claim rests on it alone.
+
+## Own agent at its best read-out on FC (descriptive, hostile, post hoc; 2026-12-14 14:54 PST)
+scripts/geo_fc_ownbest.py (1a8cd5c782111830) -> results/geo_fc_ownbest.json (6e7814bfe338d6b4). The untrained agent gets its IN-SAMPLE best read-out on the FC test data (own_s, wauc 0.734); geo* keeps its dev choice. geo* - own_s: Claude +0.140 [0.089, 0.182], Gemma-4 +0.118 [0.066, 0.163], Qwen3.8 +0.131 [0.087, 0.173], gpt-oss +0.038 [-0.001, 0.071], Llama +0.106 [0.051, 0.156]. Gate U of own_s: 0.153. This favours the baseline; the paper reports these numbers in place of the dev-choice gap.
