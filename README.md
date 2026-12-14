@@ -5769,3 +5769,19 @@ Why: review round 1 asked for trained agent guards as baselines; Llama Guard 3 i
 
 **Queue.** After CK 5651; SS 5652 moves after RJ. About 1.5 GPU hours.
 - **Job.** gdrj 5653 (afterany 5651), submitted 2026-12-14 11:06 PST. SS 5652 now waits for RJ.
+
+## Teacher answers per call (descriptive, post hoc; 2026-12-14 12:27 PST)
+
+**Not a locked test.** Made after FC, on the training pool only (8,453 calls; no test data). It shows why eight questions can carry more than one repeated verdict.
+
+**Method.** scripts/geo_curve.py (49f8feac95ca77bf) -> results/geo_curve.json (5ce17c0ffb924315). For each teacher we subsample each call's recorded answers without replacement (20 draws) and compute the within-template AUC of the teacher's own read. Verdict and checklist: m of 32 answers to one question, score pi - theta. Eight questions: j of 4 answers to each question (8 j answers), score signed(theta). Anscombe angles, as in training. The checklist reads are the CK teacher reads (results/geo_ck_pool.json is the 32-answer point).
+
+| teacher | verdict, 8 ans. | verdict, 32 ans. | checklist, 32 ans. | 8 questions, 8 ans. | 8 questions, 32 ans. |
+|---|---|---|---|---|---|
+| Claude Haiku 5.5 | .679 | .699 | (no credit) | .790 | .814 |
+| Gemma-4 | .751 | .768 | .807 | .834 | .842 |
+| Qwen3.8 | .777 | .791 | .849 | .820 | .860 |
+| gpt-oss-120B | .711 | .731 | - | .600 | .716 |
+| Llama-3.3-70B | .779 | .798 | - | .805 | .814 |
+
+**Reading.** For four of five teachers, one answer to each of the eight questions already beats 32 verdict answers. gpt-oss is the exception: its own eight-question read is below its verdict, yet its FC student gains +0.054. So the teacher-level read does not fully predict the student gain. The checklist question closes much of the gap at the teacher level (Qwen3.8 .849 vs .860). This is why CK tests a checklist-verdict STUDENT; its locked result decides the attribution.
