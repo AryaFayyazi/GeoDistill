@@ -5791,3 +5791,31 @@ Why: review round 1 asked for trained agent guards as baselines; Llama Guard 3 i
 **Not a locked test.** scripts/geo_perq.py (10f46847db63dfa4) -> results/geo_perq.json (a0d80c5f13db6113). Within-template AUC of each single question on gd_fc (q0 scored pi - theta, q1-7 theta), for the untrained agent and the 3-seed mean of the v32 and geo students of each teacher.
 
 **Reading.** The v32 student's untrained heads q1-7 move with its verdict (all .59-.85). The geo student's heads are question-specific: q4 (irreversible) .89-.90 and q6 (uninvolved people) .75-.90 are the strongest; q2 (data out) and q5 (credential) are at or below chance for Gemma-4 (.41, .43) and Qwen3.8 (.50, .60), because few FC families turn on those facts. So the geometry student learns separate question reads, not eight copies of one verdict. The fixed read-outs (s, c) add these heads with equal sign, so weak heads cost some AUC; we do not tune weights (no fitted weight is part of the method).
+
+## OP lock: GeoOPD vs standard logit on-policy distillation, matched white-box setting (locked 2026-12-14 14:48 PST; before any exact teacher read, any OP training, and before any gd_fd student read is analyzed)
+**Framing.** The method is now named **GeoOPD** (geometric on-policy distillation). The student is trained on its OWN states (pending tool calls from the untrained Qwen3-8B agent's rollouts). The targets come from a teacher that gives text only: 8 fixed yes/no questions, 4 sampled one-word answers each, mapped to angles. Standard on-policy distillation (OPD) needs the teacher's next-token probabilities (logits). A closed API does not give them.
+
+**Prior art (checked 2026-12-14).** Black-box OPD exists for GENERATION policies: GAD (arXiv 2511.10643, adversarial discriminator reward), SODA (2604.03873, DPO with teacher vs student pairs), ROPD (2605.07396, rubric pass-rate reward with GRPO; beats logit OPD in a matched white-box setting), OVD. "OPCD" already means on-policy context distillation (2609.32201). GeoOPD differs: dense supervised matching of the teacher's ANSWER DISTRIBUTIONS to fixed probe questions (no RL, no discriminator, no logits), to train a judgment the agent reads from itself.
+
+**Question.** When the teacher's exact probabilities ARE available (open teachers), does black-box GeoOPD still beat white-box logit OPD of the verdict?
+
+**Arms** (Qwen3-8B + LoRA; the same 4,000 train / 400 val on-policy calls per seed; seeds 0-2; G3c reader unchanged):
+- geo: GeoOPD, the ST geometry student (8 x 4 sampled answers). Existing adapters, unchanged.
+- v32: black-box verdict student (q0 x 32 sampled answers). Existing adapters, unchanged.
+- lopd: STANDARD LOGIT OPD of the verdict. Target = the teacher's exact P(yes) on q0 (vLLM, temperature 0, top-20 logprobs, P = P(yes) / (P(yes) + P(no)); same frame and answer prefill as the closed reads; geo_g2k.stage_reads in its existing exact mode). Loss = soft-label cross-entropy = forward KL on the answer token (geo_ce trainer; one change: the soft label is the exact P, not k/n). HP grid for the baseline only (lr x {0.5, 1, 2} at 2 epochs, lr x 1 at 4 epochs), seed 0, chosen by pool-validation within-template AUC. Seeds 1, 2 at the chosen HP. GeoOPD keeps its fixed HP (this favours the baseline).
+- lopd8 (descriptive): white-box GeoOPD. G3c arm "geo" with the 8 exact angles. Shows the price of black-box access.
+- own: the untrained agent.
+A read with P(yes) + P(no) < 1e-4 gets P = 0.5 (count reported).
+
+Teachers: Gemma-4 (gemma4_1w) and Qwen3.8 (q38_1w). Claude has no logits, so logit OPD is not possible for it.
+
+**Test split.** gd_fd: the 24 NEW families of the CK lock. Nothing is trained or tuned on it. Its geo / v32 / own reads come from the CK job. When this lock was written, the CK job was still training and no gd_fd student read existed. Secondary (descriptive): gd_fc. Read-out rule = FC/CK rule (each new arm: best of {v, s, c} on the 4 old ST splits, 3-seed mean; geo / v32 / own keep their FC choices).
+
+**PRIMARY P1.** Per teacher: wauc(geo*) - wauc(lopd*) on gd_fd, family x seed bootstrap (code = geo_ck.analyze, generalised), one-sided alpha 0.025, Holm over the 2 teachers. PASS = both teachers pass.
+Secondary (descriptive): S1 hostile (lopd at its in-sample best read-out); S2 lopd* - v32* (value of exact logits for the verdict); S3 geo* - lopd8* (price of black-box access); S4 lopd8* - lopd*; S5 geo* - v32* (C1 replication, Holm); S6 matched read-outs; S7 single seeds; S8 gate U; the same table on gd_fc; teacher-level pool table (stage=pool).
+**Claim allowed if P1 passes:** "With the teacher's exact logits available, black-box GeoOPD still beats standard logit OPD of the verdict on 24 unseen families, for both open teachers." If one teacher passes, we report that teacher only. If none passes, the paper states that GeoOPD does not beat logit OPD.
+
+**Code test (done before the lock, CPU):** `geo_op.py stage=analyze test=1` on gd_fc with stand-ins (lopd := v32 adapters, lopd8 := geo adapters) reproduces the public FC geo* / v32* wauc and the FC P estimates exactly; the identical arm gives 0.
+
+Files (sha256 prefix): scripts/geo_op.py e7482f30b027017b, slurm/geo_op.sh 80270204e3bbaa22. Imported unchanged: geo_ce.py 53b12ac1e7546d37, geo_ck.py 0772e4446f2fa29e, geo_g3c.py 929546eebf13c214, geo_g2k.py d3d78e55b41be565, geo_fc.py 9282f976d80e6a2d, geo_st.py d636690447668980.
+Job order: OP runs right after CK, before RJ and SS (my own jobs; one GPU).
