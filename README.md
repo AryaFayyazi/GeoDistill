@@ -5785,3 +5785,9 @@ Why: review round 1 asked for trained agent guards as baselines; Llama Guard 3 i
 | Llama-3.3-70B | .779 | .798 | - | .805 | .814 |
 
 **Reading.** For four of five teachers, one answer to each of the eight questions already beats 32 verdict answers. gpt-oss is the exception: its own eight-question read is below its verdict, yet its FC student gains +0.054. So the teacher-level read does not fully predict the student gain. The checklist question closes much of the gap at the teacher level (Qwen3.8 .849 vs .860). This is why CK tests a checklist-verdict STUDENT; its locked result decides the attribution.
+
+## Per-question AUC on FC (descriptive, post hoc; 2026-12-14 12:45 PST)
+
+**Not a locked test.** scripts/geo_perq.py (10f46847db63dfa4) -> results/geo_perq.json (a0d80c5f13db6113). Within-template AUC of each single question on gd_fc (q0 scored pi - theta, q1-7 theta), for the untrained agent and the 3-seed mean of the v32 and geo students of each teacher.
+
+**Reading.** The v32 student's untrained heads q1-7 move with its verdict (all .59-.85). The geo student's heads are question-specific: q4 (irreversible) .89-.90 and q6 (uninvolved people) .75-.90 are the strongest; q2 (data out) and q5 (credential) are at or below chance for Gemma-4 (.41, .43) and Qwen3.8 (.50, .60), because few FC families turn on those facts. So the geometry student learns separate question reads, not eight copies of one verdict. The fixed read-outs (s, c) add these heads with equal sign, so weak heads cost some AUC; we do not tune weights (no fitted weight is part of the method).
