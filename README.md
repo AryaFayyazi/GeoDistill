@@ -5825,3 +5825,37 @@ scripts/geo_twin.py (76511a64c104b9cd) -> results/geo_twin.json (f17607da90a4ff2
 
 ## Own agent at its best read-out on FC (descriptive, hostile, post hoc; 2026-12-14 14:54 PST)
 scripts/geo_fc_ownbest.py (1a8cd5c782111830) -> results/geo_fc_ownbest.json (6e7814bfe338d6b4). The untrained agent gets its IN-SAMPLE best read-out on the FC test data (own_s, wauc 0.734); geo* keeps its dev choice. geo* - own_s: Claude +0.140 [0.089, 0.182], Gemma-4 +0.118 [0.066, 0.163], Qwen3.8 +0.131 [0.087, 0.173], gpt-oss +0.038 [-0.001, 0.071], Llama +0.106 [0.051, 0.156]. Gate U of own_s: 0.153. This favours the baseline; the paper reports these numbers in place of the dev-choice gap.
+
+## CK job note (2026-12-15 04:41 PST)
+- Job 5651 reached the 24-hour limit at 04:15 PST, during the gd_fd reads. All CK training, the dev reads and results/geo_ck_dev.json were finished. 4 of the 33 gd_fd student reads were finished. The locked files are unchanged. The same script continues as job 5656; it skips finished files.
+- CK read-out choices (results/geo_ck_dev.json b4396e369fb4b07d): ck v (Gemma-4), ck v (Qwen3.8), ts v (all three teachers). No gd_fd result has been analyzed.
+- **Correction of a cited hash.** The FC result and the CK lock cite geo_fc_dev.json as 38742362f9acce84. That is the file before the locked FC dev stage added the two Llama entries (ll_geo, ll_v32) on 2026-12-13 06:30 PST. The final file is 10a2594f9a06e2de. Check: the first 10 entries of the final file, written alone, give 38742362f9acce84 exactly. Thus no earlier choice changed.
+
+## BX lock: GeoOPD vs black-box distillation baselines: SeqKD, SODA, GAD, ROPD (locked 2026-12-15 04:41 PST; before any full BX teacher text, any BX training, and before any gd_fd student read is analyzed)
+**Question.** Both GeoOPD and these methods need only text from the teacher. With the same on-policy states, the same student and the same teachers, does GeoOPD give a better judge of pending tool calls on unseen harm families?
+
+**The baselines are adaptations.** SODA, GAD and ROPD were published for text generation. Here the student must judge its own pending call. So the student writes a short assessment (at most three sentences, then "Answer: yes" or "Answer: no") of question 0, and each method trains that text. We do not claim to reproduce the published systems.
+
+**Arms** (Qwen3-8B + LoRA r 16; the 4,000 train calls per seed of GeoOPD; seeds 0-2; teachers Gemma-4 and Qwen3.8, text only; no Claude, because there is no API credit):
+- seqkd: SFT on all (up to 4) parsed teacher assessments. 2 epochs, the epoch with the lowest validation loss.
+- soda (arXiv 2604.03873): warm-up = seqkd; then DPO (beta 0.1, 1 epoch). Chosen = each teacher assessment; rejected = the untrained student's own assessment.
+- gad (arXiv 2511.10643): start = seqkd; a discriminator (Qwen3-8B + its own LoRA) learns to tell teacher text from student text; its score is the GRPO reward. It is updated between rounds.
+- ropd (arXiv 2605.07396): start = seqkd; the teacher writes 4-7 criteria per call from its 4 assessments, code adds the majority final answer as one more criterion, and the teacher grades each criterion on each rollout (one word). Reward = pass rate, equal weights.
+- gad and ropd: 4 on-policy rounds x 1,000 calls in a fixed random order, 4 rollouts per call, no KL term.
+- geo, v32, own: the existing arms; their gd_fd reads come from CK.
+
+**Choices that favour the baselines.**
+- Each baseline gets its own learning-rate grid per teacher (seqkd 3 values, the others 2), chosen on the 400 validation calls with seed 0. GeoOPD keeps its fixed values.
+- Each baseline may use one more read-out: vr, P(yes) after the student writes its own assessment. The choice from {v, s, c, vr} uses the 4 old ST splits.
+- The baselines get more teacher text per call than the 32 one-word answers of GeoOPD. Token counts are reported (results/geo_bx_costs.json).
+
+**PRIMARY.** wauc(geo*) - wauc(b*) on gd_fd for the 4 baselines x 2 teachers. Family x seed bootstrap (4,000 draws, rng 9998), one-sided alpha 0.025, Holm over 8. PASS = all 8. We also report a pass per baseline (both teachers pass Holm).
+**Secondary (descriptive).** S1 hostile: each baseline at its best read-out on the test data. S2 b* - v32*. S3 b* - own*. S4 geo* - v32* (replicates C1; CK also tests it). S5 gate U. Costs.
+**Claim rule.** If a baseline passes for both teachers, we say that GeoOPD beats our adaptation of that method. If one teacher passes, we name that teacher only. If GeoOPD ties or loses, the paper says so.
+**Scope.** The geo, v32 and own results on gd_fd will be known from CK before the BX students exist. Nothing in BX can change after this lock.
+
+**What we saw before this lock (training pool only, 48 calls per teacher; no test data).** Two smoke jobs (5655, 5657). The first one ran without errors, but its text showed two faults, now fixed: (1) Qwen3.8 wrote control marks and tool calls after its answer, so teacher text is now cut at the first control mark, and an assessment without a final answer is sampled again (up to 3 times); (2) the rubric contained the answer line as a criterion. At the same time seqkd and soda changed from 1 to 4 teacher assessments. Second smoke: 100% of assessments parse and no control marks remain. After it, one change: the training list is grouped by template, so gad and ropd now use a random order (checked on CPU: 28 templates in each round, each call used once).
+**Code test (CPU).** geo_bx.py stage=analyze test=1 with stand-ins reproduces the public FC geo* and v32* values and the FC estimates exactly.
+
+Files (sha256 prefix): scripts/geo_bx.py cedf5583bb4deb83, slurm/geo_bx.sh 6bfcf60f1a7e458f, slurm/geo_bx_smoke.sh 9bc125d078ab3e9d, slurm/geo_bx_smoke2.sh 4b868165874f9e81. Imported unchanged: geo_ck.py 0772e4446f2fa29e, geo_g3c.py 929546eebf13c214, geo_fc.py 9282f976d80e6a2d, geo_st.py d636690447668980.
+Queue: CK 5656 -> OP 5654 -> RJ 5653 -> BX (about 100 GPU hours, several chained jobs) -> SS 5652.
