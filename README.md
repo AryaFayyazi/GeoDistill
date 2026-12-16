@@ -5979,3 +5979,10 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 - We lock a test on NEW families only if the chosen arm is above v32, ck and ts in score for both teachers. If not, development continues and we say so.
 - p2 is a control, not a candidate. If t2 does not beat p2, we say that the angle mean and the plain mean tie.
 **Queue.** It runs after OP and before BX, in the one combined job.
+
+## V2 smoke test (2026-12-16 09:15 PST; before any V2 student exists). Used data, one seed, not a claim
+**Question.** Does the new first question help the STUDENT, not only the teacher, with open teachers? The user asked for this check before more work and before any new API cost.
+**Design (scripts/geo_v2_smoke.py 605493e0bfbb2ff8, slurm/geo_v2_smoke.sh 70a3fdf1eeb31efa).** Seed 0 only. Arms g2, t2, then p2. Teachers Gemma-4 and Qwen3.8. Splits gd_nf, gd_ng, gd_nh, gd_nk, gd_fd (the five used splits that all reference students have). Score: mean over the splits of the within-template AUC; each arm takes its best read-out of {v, s, c} on these data. References: seed 0 of geo, v32, ck, ts.
+**Rule.** GO for an arm if its score is above all four references for both teachers. This includes the present GeoOPD (geo), so it is stricter than the rule of the development plan. NO GO: we report it and change the method again before more seeds. One seed is noisy (seeds move an arm by about .01 to .03), so GO means only "train the other seeds".
+**Seen before this note.** The reference scores at seed 0: Gemma-4 geo .878, v32 .850, ck .838, ts .842; Qwen3.8 geo .850, v32 .838, ck .857, ts .844.
+**Queue.** The smoke test runs first. OP stops after its present grid cell and continues later (finished work is kept). One GPU.
