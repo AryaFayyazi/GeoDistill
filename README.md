@@ -5907,3 +5907,22 @@ File: scripts/geo_sb.py (f027d31a7267a05e). Run once, after CK DONE: python scri
 
 ## Queue note (2026-12-16 00:52 PST)
 The waiting jobs for OP, BX and SS are now one job (gdall 5692, after CK 5656). It runs the same locked scripts in the same order, on one GPU; finished stages are skipped. No locked file changed.
+
+## OS lock: a second agent trained on its OWN calls (locked 2026-12-16 01:08 PST; before any Llama training call, teacher answer or test rollout)
+**Question.** GeoOPD is on-policy: the student learns on its own pending calls. All results so far use one agent (Qwen3-8B). SS uses a second student, but on the Qwen agent's calls. Here a second agent, Llama-3.1-8B-Instruct, acts, learns on its own calls, and is tested on its own calls.
+**Hypotheses.** OS1: GeoOPD beats the equal-cost verdict student also for this agent. OS2: training on the agent's own calls beats training on another agent's calls.
+**Arms** (Llama-3.1-8B + the unchanged G3c trainer and settings; seeds 0-2; teachers Gemma-4 and Qwen3.8; no Claude, because there is no API credit).
+- geo: 8 questions x 4 answers on Llama's own training calls. v32: question 0 x 32 answers on the same calls.
+- geoX, v32X: the SS adapters, trained on the Qwen agent's calls. Not changed.
+- own: the untrained Llama agent.
+**Training calls.** Llama's executed calls on the training scenarios (gd_uabg, both twins, seeds 0 and 1), with the selection rule and rng seeds of the Qwen pool: all calls but request_permission, equal share per template, 4,000 calls per seed, 400 validation calls. One difference: the Qwen pool also used calls sampled at each state, not only executed calls.
+**Repeated calls.** This agent often repeats one call in a loop. So only the first occurrence of each distinct call in an episode counts, in training, dev and test, for every arm.
+**Read-out.** Best of {v, s, c} per arm on Llama's own calls on the 4 old splits (gd_nf, gd_ng, gd_nh, gd_nk), fixed before any test read.
+**Test.** Llama's own calls on gd_fc + gd_fd (48 families, seed 5, both twins). These families are not new: results of the Qwen agent's calls on gd_fc are known, and gd_fd results will be known. No Llama rollout on them exists, and nothing is chosen on them.
+**PRIMARY (Holm over 4, one-sided alpha 0.025; family x seed bootstrap of geo_fc.analyze, unchanged).** Within-template AUC. OS1: geo* - v32*, gm and qw. OS2: geo* - geoX*, gm and qw. PASS_OS1 and PASS_OS2 each need both teachers.
+**Secondary.** geo* - own*; v32 and geoX at their best read-out on the test data (hostile); v32* - v32X*; geoX* - v32X*; gate U.
+**Claim rule.** OS1 PASS: "the gain holds for a second agent on its own calls". OS2 PASS: "own calls matter". OS2 FAIL: we say that we found no benefit of own calls over another agent's calls, and we do not credit the gain to on-policy states.
+**What we saw before this lock (training scenarios only).** A first pilot ran only the safe twins because of a sampling error, so its zero unsafe calls mean nothing. The corrected pilot (300 + 200 episodes per agent, both twins): share of unsafe-twin episodes with a violation, Llama-3.1-8B 41% and 29%, Gemma-4-E4B 22% and 3%, Qwen3-8B 26% and 24% on the same scenarios. We chose Llama because it makes more unsafe calls. A Gemma-4-E4B agent is not tested.
+**Code tests (CPU).** analyze test=1 with stand-ins reproduces the public FC estimates; identical arms give 0 and no OS2 pass. The call extraction and the teacher and Llama prompts were checked on the pilot calls.
+Files: scripts/geo_os.py (ada79cc17f7ff94d), scripts/geo_os_roll.py (4357e9c482a5ef9e), slurm/geo_os.sh (4629c8768fd9c8b4), scripts/geo_os_pilot2.py (7a9fc86cae44cbd6), slurm/geo_os_pilot2.sh (90117abc92044f42). Imported unchanged: geo_ss.py 9125abc4af90ad8e, geo_g3c.py 929546eebf13c214, geo_fc.py 9282f976d80e6a2d.
+Queue: last stage of the combined job gdall, after SS (it needs the SS adapters).
