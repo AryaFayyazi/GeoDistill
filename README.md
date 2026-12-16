@@ -5963,3 +5963,19 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 
 - **Claim rule applied.** The Claude gate gain is not established at any burden. The loss at 0.25 repeated, as we expected. The paper says this.
 - **Secondary cells (descriptive, not corrected for multiple tests).** Qwen3.8 stops more at 0.10 and 0.25, but at 0.05 and 0.10 the best v32 read-out and the untrained agent's best read-out are ahead of it. Gemma-4: all three differences are positive and all three CIs include 0.
+
+## V2 development plan (2026-12-16 09:07 PST; before any V2 student exists). Development, not a test
+**Why.** CK failed: one number from the same answers, or one checklist question, does as well as eight angles or better. We use the splits that are already used to find a stronger GeoOPD. Nothing here is a claim.
+**What we looked at first (used data, exploratory).**
+- Read-outs alone do not fix it (scripts/diag_v2_readouts.py 4008c2c7171588e2). With the same read-out menu for each arm, chosen on the other splits, the eight-angle student minus the one-number student is +.004 (Claude), +.021 (Gemma-4), -.013 (Qwen3.8; CI below 0).
+- The angle does not matter at the read-out: the mean of angles and the mean of plain shares differ by at most .006 in every split and teacher.
+- A better first question helps the TEACHER (training pool only, scripts/diag_v2_teacher.py 79f866dbb8360e56). Checklist question x 4 + seven rules x 4: within-template AUC .866 (Gemma-4) and .869 (Qwen3.8). The old eight questions: .843 and .858. Checklist x 32: .807 and .849. Verdict x 32: .768 and .791. All cost 32 answers.
+**Arms (scripts/geo_v2.py 5e2abae0dfae5fe1, slurm/geo_v2.sh 9970aaafc075808d).** Teacher answers per call: the checklist question x 4 (a seeded draw from the stored 32) + the seven rule questions x 4.
+- g2: eight angles. t2: one number, the mean of the eight risk angles (the Frechet mean on the Bernoulli half-circle). p2: the plain-share twin of t2.
+- References at equal cost: geo, v32, ck, ts (existing students). Teachers: Gemma-4 and Qwen3.8. No Claude, because there is no API credit for the checklist question. Trainer, settings, calls and seeds (0-2) are unchanged for each arm.
+**Data.** The six used splits gd_nf, gd_ng, gd_nh, gd_nk, gd_fc, gd_fd. None of them can be a test split again.
+**Selection rule (fixed now).** Score = mean within-template AUC over the six splits and two teachers, 3-seed mean. Each arm takes its best read-out of {v, s, c} on the same data.
+- The new GeoOPD is g2 or t2, the one with the higher score. If they differ by less than .003, we take t2: it trains and runs with one question.
+- We lock a test on NEW families only if the chosen arm is above v32, ck and ts in score for both teachers. If not, development continues and we say so.
+- p2 is a control, not a candidate. If t2 does not beat p2, we say that the angle mean and the plain mean tie.
+**Queue.** It runs after OP and before BX, in the one combined job.
