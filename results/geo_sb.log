@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/arya/geodistill/scripts/geo_sb.py", line 57, in <module>
+    A = {(tt, a): [F._st_scores(*C.model(tt, a, s), "gd_fd")[0] for s in (0, 1, 2)] for tt in TT for a in ("geo", "v32")}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arya/geodistill/scripts/geo_sb.py", line 57, in <dictcomp>
+    A = {(tt, a): [F._st_scores(*C.model(tt, a, s), "gd_fd")[0] for s in (0, 1, 2)] for tt in TT for a in ("geo", "v32")}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/arya/geodistill/scripts/geo_sb.py", line 57, in <listcomp>
+    A = {(tt, a): [F._st_scores(*C.model(tt, a, s), "gd_fd")[0] for s in (0, 1, 2)] for tt in TT for a in ("geo", "v32")}
+                                 ^^^^^^^
+AttributeError: module 'geo_ck' has no attribute 'model'

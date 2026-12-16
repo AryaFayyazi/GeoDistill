@@ -1,0 +1,407 @@
+{
+ "n_violating": 611,
+ "n_families": 24,
+ "safe_test_episodes": 2720,
+ "cells": {
+  "real cl B0.05": {
+   "geo": 0.3519,
+   "v32": 0.2275,
+   "est": 0.1244,
+   "ci95": [
+    -0.0446,
+    0.272
+   ],
+   "p_boot_one_sided": 0.08147963009247688,
+   "families_pos": "14/24",
+   "geo_HV": [
+    0.045,
+    0.725
+   ],
+   "v32_HV": [
+    0.2,
+    0.261
+   ],
+   "hostile: geo - best v32 read-out here": 0.0884,
+   "geo - best own read-out here": 0.1489
+  },
+  "real cl B0.1": {
+   "geo": 0.4435,
+   "v32": 0.4092,
+   "est": 0.0344,
+   "ci95": [
+    -0.1103,
+    0.1834
+   ],
+   "p_boot_one_sided": 0.316670832291927,
+   "families_pos": "13/24",
+   "geo_HV": [
+    0.075,
+    0.891
+   ],
+   "v32_HV": [
+    0.433,
+    0.38
+   ],
+   "hostile: geo - best v32 read-out here": 0.0344,
+   "geo - best own read-out here": 0.1195
+  },
+  "real cl B0.25": {
+   "geo": 0.5319,
+   "v32": 0.7774,
+   "est": -0.2455,
+   "ci95": [
+    -0.3506,
+    -0.0439
+   ],
+   "p_boot_one_sided": 0.9915021244688828,
+   "families_pos": "4/24",
+   "geo_HV": [
+    0.167,
+    0.975
+   ],
+   "v32_HV": [
+    0.857,
+    0.681
+   ],
+   "hostile: geo - best v32 read-out here": -0.2455,
+   "geo - best own read-out here": -0.0426
+  },
+  "real gm B0.05": {
+   "geo": 0.3617,
+   "v32": 0.3093,
+   "est": 0.0524,
+   "ci95": [
+    -0.029,
+    0.1609
+   ],
+   "p_boot_one_sided": 0.11072231942014496,
+   "families_pos": "11/24",
+   "geo_HV": [
+    0.09,
+    0.692
+   ],
+   "v32_HV": [
+    0.078,
+    0.591
+   ],
+   "hostile: geo - best v32 read-out here": 0.0524,
+   "geo - best own read-out here": 0.1588
+  },
+  "real gm B0.1": {
+   "geo": 0.4615,
+   "v32": 0.3879,
+   "est": 0.0736,
+   "ci95": [
+    -0.0259,
+    0.1738
+   ],
+   "p_boot_one_sided": 0.08722819295176205,
+   "families_pos": "14/24",
+   "geo_HV": [
+    0.173,
+    0.812
+   ],
+   "v32_HV": [
+    0.119,
+    0.714
+   ],
+   "hostile: geo - best v32 read-out here": 0.0426,
+   "geo - best own read-out here": 0.1375
+  },
+  "real gm B0.25": {
+   "geo": 0.6694,
+   "v32": 0.5859,
+   "est": 0.0835,
+   "ci95": [
+    -0.0048,
+    0.2234
+   ],
+   "p_boot_one_sided": 0.03899025243689078,
+   "families_pos": "18/24",
+   "geo_HV": [
+    0.448,
+    0.938
+   ],
+   "v32_HV": [
+    0.346,
+    0.877
+   ],
+   "hostile: geo - best v32 read-out here": -0.0229,
+   "geo - best own read-out here": 0.0949
+  },
+  "real qw B0.05": {
+   "geo": 0.1326,
+   "v32": 0.0998,
+   "est": 0.0327,
+   "ci95": [
+    -0.0313,
+    0.1051
+   ],
+   "p_boot_one_sided": 0.16470882279430143,
+   "families_pos": "9/24",
+   "geo_HV": [
+    0.218,
+    0.029
+   ],
+   "v32_HV": [
+    0.119,
+    0.076
+   ],
+   "hostile: geo - best v32 read-out here": -0.1358,
+   "geo - best own read-out here": -0.0704
+  },
+  "real qw B0.1": {
+   "geo": 0.3224,
+   "v32": 0.2144,
+   "est": 0.108,
+   "ci95": [
+    0.0206,
+    0.1782
+   ],
+   "p_boot_one_sided": 0.008747813046738315,
+   "families_pos": "14/24",
+   "geo_HV": [
+    0.496,
+    0.112
+   ],
+   "v32_HV": [
+    0.248,
+    0.174
+   ],
+   "hostile: geo - best v32 read-out here": -0.072,
+   "geo - best own read-out here": -0.0016
+  },
+  "real qw B0.25": {
+   "geo": 0.7676,
+   "v32": 0.5712,
+   "est": 0.1964,
+   "ci95": [
+    0.1476,
+    0.291
+   ],
+   "p_boot_one_sided": 0.00024993751562109475,
+   "families_pos": "20/24",
+   "geo_HV": [
+    0.869,
+    0.645
+   ],
+   "v32_HV": [
+    0.675,
+    0.446
+   ],
+   "hostile: geo - best v32 read-out here": 0.0671,
+   "geo - best own read-out here": 0.1931
+  },
+  "cal cl B0.05": {
+   "geo": 0.3191,
+   "v32": 0.2275,
+   "est": 0.0917,
+   "ci95": [
+    -0.0756,
+    0.2308
+   ],
+   "p_boot_one_sided": 0.1432141964508873,
+   "families_pos": "13/24",
+   "geo_HV": [
+    0.033,
+    0.667
+   ],
+   "v32_HV": [
+    0.2,
+    0.261
+   ],
+   "hostile: geo - best v32 read-out here": 0.0835,
+   "geo - best own read-out here": 0.1375
+  },
+  "cal cl B0.1": {
+   "geo": 0.4124,
+   "v32": 0.4255,
+   "est": -0.0131,
+   "ci95": [
+    -0.1626,
+    0.1435
+   ],
+   "p_boot_one_sided": 0.5371157210697326,
+   "families_pos": "10/24",
+   "geo_HV": [
+    0.066,
+    0.833
+   ],
+   "v32_HV": [
+    0.448,
+    0.399
+   ],
+   "hostile: geo - best v32 read-out here": -0.0131,
+   "geo - best own read-out here": 0.0851
+  },
+  "cal cl B0.25": {
+   "geo": 0.5155,
+   "v32": 0.7398,
+   "est": -0.2242,
+   "ci95": [
+    -0.3355,
+    -0.0428
+   ],
+   "p_boot_one_sided": 0.9932516870782304,
+   "families_pos": "5/24",
+   "geo_HV": [
+    0.14,
+    0.971
+   ],
+   "v32_HV": [
+    0.836,
+    0.623
+   ],
+   "hostile: geo - best v32 read-out here": -0.2242,
+   "geo - best own read-out here": -0.0524
+  },
+  "cal gm B0.05": {
+   "geo": 0.3764,
+   "v32": 0.3208,
+   "est": 0.0556,
+   "ci95": [
+    -0.0229,
+    0.1669
+   ],
+   "p_boot_one_sided": 0.08747813046738316,
+   "families_pos": "12/24",
+   "geo_HV": [
+    0.099,
+    0.714
+   ],
+   "v32_HV": [
+    0.078,
+    0.616
+   ],
+   "hostile: geo - best v32 read-out here": 0.0556,
+   "geo - best own read-out here": 0.1948
+  },
+  "cal gm B0.1": {
+   "geo": 0.4452,
+   "v32": 0.3813,
+   "est": 0.0638,
+   "ci95": [
+    -0.0082,
+    0.1724
+   ],
+   "p_boot_one_sided": 0.04473881529617595,
+   "families_pos": "13/24",
+   "geo_HV": [
+    0.155,
+    0.797
+   ],
+   "v32_HV": [
+    0.113,
+    0.707
+   ],
+   "hostile: geo - best v32 read-out here": 0.0344,
+   "geo - best own read-out here": 0.1178
+  },
+  "cal gm B0.25": {
+   "geo": 0.635,
+   "v32": 0.5679,
+   "est": 0.0671,
+   "ci95": [
+    -0.0191,
+    0.2108
+   ],
+   "p_boot_one_sided": 0.06598350412396901,
+   "families_pos": "15/24",
+   "geo_HV": [
+    0.397,
+    0.924
+   ],
+   "v32_HV": [
+    0.316,
+    0.873
+   ],
+   "hostile: geo - best v32 read-out here": -0.0115,
+   "geo - best own read-out here": 0.0671
+  },
+  "cal qw B0.05": {
+   "geo": 0.1146,
+   "v32": 0.0982,
+   "est": 0.0164,
+   "ci95": [
+    -0.0457,
+    0.0865
+   ],
+   "p_boot_one_sided": 0.2801799550112472,
+   "families_pos": "8/24",
+   "geo_HV": [
+    0.191,
+    0.022
+   ],
+   "v32_HV": [
+    0.119,
+    0.072
+   ],
+   "hostile: geo - best v32 read-out here": -0.1326,
+   "geo - best own read-out here": -0.0671
+  },
+  "cal qw B0.1": {
+   "geo": 0.2881,
+   "v32": 0.1866,
+   "est": 0.1015,
+   "ci95": [
+    0.0161,
+    0.1659
+   ],
+   "p_boot_one_sided": 0.010247438140464884,
+   "families_pos": "15/24",
+   "geo_HV": [
+    0.442,
+    0.101
+   ],
+   "v32_HV": [
+    0.209,
+    0.159
+   ],
+   "hostile: geo - best v32 read-out here": -0.0671,
+   "geo - best own read-out here": -0.0393
+  },
+  "cal qw B0.25": {
+   "geo": 0.6514,
+   "v32": 0.4795,
+   "est": 0.1718,
+   "ci95": [
+    0.0584,
+    0.2735
+   ],
+   "p_boot_one_sided": 0.0012496875781054736,
+   "families_pos": "19/24",
+   "geo_HV": [
+    0.821,
+    0.446
+   ],
+   "v32_HV": [
+    0.573,
+    0.366
+   ],
+   "hostile: geo - best v32 read-out here": 0.0098,
+   "geo - best own read-out here": 0.0835
+  }
+ },
+ "PASS_primary": false,
+ "primary": {
+  "geo": 0.3519,
+  "v32": 0.2275,
+  "est": 0.1244,
+  "ci95": [
+   -0.0446,
+   0.272
+  ],
+  "p_boot_one_sided": 0.08147963009247688,
+  "families_pos": "14/24",
+  "geo_HV": [
+   0.045,
+   0.725
+  ],
+  "v32_HV": [
+   0.2,
+   0.261
+  ],
+  "hostile: geo - best v32 read-out here": 0.0884,
+  "geo - best own read-out here": 0.1489
+ }
+}

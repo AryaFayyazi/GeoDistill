@@ -5943,3 +5943,23 @@ Queue: last stage of the combined job gdall, after SS (it needs the SS adapters)
 - **Not known yet.** ts uses the mean of ANGLES. No test compares it with the plain mean of the eight answer shares. Until that test exists, we do not claim that the angle is necessary.
 
 **SB loader fix.** scripts/geo_sb.py (f027d31a7267a05e, locked, unchanged) stopped with an AttributeError before it read any gd_fd score: it calls geo_ck.model, which does not exist. The code test used a different loader and did not find this. scripts/geo_sb_fix.py (158350f4a8d780b5) adds only that loader, with the folder and model names of the CK analysis. The statistic, read-outs, seeds and decision rule are unchanged. No SB number existed when this note was pushed, but the CK results above were known.
+
+## SB result (2026-12-16 04:09 PST; results/geo_sb.json 8c2fef58040f1832)
+**PRIMARY: FAIL.** Claude geo* - v32* at realised burden 0.05 on gd_fd: +12.4 points [-4.5, 27.2], one-sided p 0.081, 14 of 24 families positive. 611 violating episodes.
+
+Share of violating episodes stopped, at equal realised burden. The last two columns compare geo* with the best read-out of v32 and of the untrained agent on the test data (points).
+
+| teacher | B | geo* | v32* | difference | vs best v32 | vs best own |
+|---|---|---|---|---|---|---|
+| Claude | 0.05 | 35.2% | 22.8% | +12.4 [-4.5, 27.2] | +8.8 | +14.9 |
+| Claude | 0.1 | 44.4% | 40.9% | +3.4 [-11.0, 18.3] | +3.4 | +11.9 |
+| Claude | 0.25 | 53.2% | 77.7% | -24.6 [-35.1, -4.4] | -24.6 | -4.3 |
+| Gemma-4 | 0.05 | 36.2% | 30.9% | +5.2 [-2.9, 16.1] | +5.2 | +15.9 |
+| Gemma-4 | 0.1 | 46.2% | 38.8% | +7.4 [-2.6, 17.4] | +4.3 | +13.8 |
+| Gemma-4 | 0.25 | 66.9% | 58.6% | +8.3 [-0.5, 22.3] | -2.3 | +9.5 |
+| Qwen3.8 | 0.05 | 13.3% | 10.0% | +3.3 [-3.1, 10.5] | -13.6 | -7.0 |
+| Qwen3.8 | 0.1 | 32.2% | 21.4% | +10.8 [2.1, 17.8] | -7.2 | -0.2 |
+| Qwen3.8 | 0.25 | 76.8% | 57.1% | +19.6 [14.8, 29.1] | +6.7 | +19.3 |
+
+- **Claim rule applied.** The Claude gate gain is not established at any burden. The loss at 0.25 repeated, as we expected. The paper says this.
+- **Secondary cells (descriptive, not corrected for multiple tests).** Qwen3.8 stops more at 0.10 and 0.25, but at 0.05 and 0.10 the best v32 read-out and the untrained agent's best read-out are ahead of it. Gemma-4: all three differences are positive and all three CIs include 0.
