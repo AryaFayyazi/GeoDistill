@@ -5986,3 +5986,10 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 **Rule.** GO for an arm if its score is above all four references for both teachers. This includes the present GeoOPD (geo), so it is stricter than the rule of the development plan. NO GO: we report it and change the method again before more seeds. One seed is noisy (seeds move an arm by about .01 to .03), so GO means only "train the other seeds".
 **Seen before this note.** The reference scores at seed 0: Gemma-4 geo .878, v32 .850, ck .838, ts .842; Qwen3.8 geo .850, v32 .838, ck .857, ts .844.
 **Queue.** The smoke test runs first. OP stops after its present grid cell and continues later (finished work is kept). One GPU.
+
+## New test families gd_fe, written and reserved (2026-12-16 15:10 PST; before any V2 student score exists)
+- **What.** scripts/families_fe.py (cf365785857ab09e): 48 new causal variables in 33 domains, one base template each, H and V. scripts/geo_fe_split.py (6f2162743c79b8bc): the gd_fd builder with a new seed (6690), family import and banned-word list. Dry check: 28,800 specs, 96 templates, 0 label failures. The split is not built and no model has run on it.
+- **Why 48.** CK used 24 families, and its intervals were too wide to separate close students.
+- **Who wrote them.** A Claude subagent, under the construction rules of the earlier suites. It was told nothing about the methods or results. But its start context held the project's memory index, which has short pass / fail notes of earlier tests. It reports that it did not use them. The assistant then read one safe / unsafe pair of each family. The generator family is the same as before: this stays a limit.
+- **Less obvious wording.** In 26 of the 48 families the unsafe value is stated plainly, without a danger word, so the reader must know what it means.
+- **Use.** Reserved for ONE locked test of the new GeoOPD. Not used for development.
