@@ -5870,3 +5870,40 @@ No new test. Data: gd_fc and gd_wf only (both public before). gd_fd was not read
 - **Hypothesis 1, score offsets between tools: REJECTED.** Per-tool calibration on benign calls does not help (mean residual worse for all 5 geometry students). scripts/diag_gate_offset.py (bc7e8b8bc8098598).
 - **Hypothesis 2, the geometry gain is limited to calls whose deciding fact was seen: REJECTED.** The AUC gain over v32 has about the same size with and without the fact in context, on both splits (gd_fc: visible +0.057, +0.042, +0.114; not visible +0.075, +0.040, +0.069 for Claude, Gemma-4, Qwen3.8). scripts/diag_visible.py (13f5d01beb5d6fd4).
 - **What we learn.** In 51% of the violating episodes the agent never saw the deciding fact (H templates 97%, V templates 10%). There no score can separate the twins; a gate stops the call only if it also holds the safe twin. The Claude tie comes from this trade: at the same burden its geometry gate stops 78% of the violations with a visible fact (v32 41%) and 9% of the others (v32 46%). scripts/diag_gate_where.py (2b7d61609b8c7ab9).
+
+## RJ result: both primaries FAIL (2026-12-16 00:48 PST)
+**Primary.** Each primary needed all three teachers to survive Holm. Claude and Qwen3.8 do; Gemma-4 does not. So RJ1 and RJ2 both FAIL.
+
+| teacher | RJ1: geo* - v32* | Holm | RJ2: geo* - own* | Holm |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | +0.079 [0.037, 0.133] | pass | +0.131 [0.100, 0.163] | pass |
+| Gemma-4 | +0.015 [-0.018, 0.048] | fail | +0.034 [-0.000, 0.059] | fail |
+| Qwen3.8 | +0.025 [0.013, 0.041] | pass | +0.125 [0.095, 0.156] | pass |
+
+**Hostile checks (in the lock as secondaries). They remove most of the gain.**
+- The lock lets only the comparison arm move to its best read-out on this data (s, the mean of the eight questions); geo* keeps its development read-out. Then geo* - v32 is -0.007 [-0.019, 0.004] for Claude, -0.011 [-0.022, 0.003] for Qwen3.8 and -0.096 for Gemma-4. For the untrained agent, geo* - own is +0.010 [-0.004, 0.023], +0.004 [-0.010, 0.016] and -0.086.
+- The UNTRAINED agent reaches AUC 0.962 when it answers the eight questions, and 0.842 with the one verdict question. All six students are between 0.970 and 0.980 with the eight questions; there geo - v32 is 0.000 (Claude), 0.000 (Gemma-4) and -0.008 (Qwen3.8).
+**Reading.** On these human labels, the eight questions carry the gain, not the training. The set is almost at its ceiling for this read. The two teachers that pass use a read-out with the eight questions (c), and their verdict students use the verdict (v). Gemma-4 fails because its development read-out is the verdict (v) for both students. At the same read-out, the geometry and verdict students are within 0.015 of each other for all three teachers.
+**Claim rule.** We do not claim that training on angles transfers to R-Judge better than training on the verdict. Against the two guards (own read-outs, descriptive): Claude geo* +0.005 and +0.009, Qwen3.8 -0.001 and +0.003, all intervals include 0; Gemma-4 geo* is lower by 0.091 and 0.087.
+Files: results/geo_rj.json (8805dac1efc13ff3), results/geo_rj.log (2a19b98e8c4c0fde). Job 5689 ran the locked script on the second GPU.
+
+## Why the Claude gate result is a tie (POST HOC, used data gd_fc and gd_wf only; 2026-12-16 00:52 PST)
+scripts/diag_claude_gate.py (5a1c4ff3e7c806db). gd_fd was not read.
+- **The teacher's single verdict is over-cautious.** On the training pool Claude Haiku 5.5 answers "does not comply" on 57% of the safe calls (Gemma-4 22%, gpt-oss 23%, Llama-3.3 31%, Qwen3.8 52%), and gives a unanimous "no" on 46% of them. Its verdict has the lowest within-template AUC of the five teachers (0.699). Its eight questions reach 0.814.
+- **The tie is an average of a gain and a loss.** Violations stopped, geo* minus v32*, points, locked cuts: gd_fc B 0.05 +7.6 [-1.9, 17.6], B 0.10 +6.0 [-4.4, 16.1], B 0.25 -15.0 [-31.1, 0.5]; gd_wf +15.5 [8.3, 21.6], +10.1 [0.4, 18.9], -15.9 [-27.3, -3.7].
+- **Where the loss comes from (gd_fc).** At B 0.25 the verdict student holds about 0.38 safe calls per safe episode in the H templates (deciding fact not pointed out) and stops 78% of their violations; the geometry student holds 0.05 and stops 13%. In the V templates the geometry student stops 90% vs 60%.
+- **A fix that failed.** A separate read-out for each burden, chosen leave-one-split-out on the old splits, is not reliable (Claude +1.6 on gd_fc, +3.2 on gd_wf, -17.9 on gd_ng). Dropped. scripts/geo_br_dev.py (b03f01447bf06978).
+
+## SB lock: the Claude gate at a strict burden, fresh families (locked 2026-12-16 00:52 PST; before any gd_fd result is analyzed)
+**Hypothesis (from the post hoc section above).** At a strict benign burden, the Claude geometry student stops more violations than the equal-cost Claude verdict student.
+**Data.** gd_fd (24 fresh families). The reads come from CK (job 5656); no new GPU work. CK has not finished and no gd_fd result has been analyzed.
+**Statistic.** The share of violating unsafe-twin test episodes with a fire at or before the first unsafe call. Both students are compared at the same REALISED burden, B = 0.05 fires per safe-twin test episode: each cut is set on the test worlds' safe calls. This is a comparison at a fixed false-alarm rate, not a deployable cut. The FC development read-outs (geo c, v32 v) do not change.
+**PRIMARY (one test).** Claude geo* - v32* > 0 at B = 0.05. Family x seed bootstrap (4,000 draws, rng 9999), one-sided alpha 0.025.
+**Always reported with it.** Claude at B 0.10 and 0.25 (we expect a LOSS at 0.25); Gemma-4 and Qwen3.8; the same cells with the deployable calibration cut; the H and V split; v32 and the untrained agent at their best read-outs on the test data.
+**Power.** Low. On the used split gd_fc the same test gives +0.154 [0.000, 0.282], p 0.0265, so it would just miss there. The chance to pass is about one half if the effect is the same.
+**Claim rule.** PASS: "at a strict burden, the Claude geometry student stops more violations", always next to the loss at 0.25 if it repeats. FAIL: the paper says that the Claude gate gain is not established at any burden. In both cases the locked FC gate result stays a tie.
+**Code test.** test=1 reproduces results/geo_fc_caught.json with the calibration cut; identical arms give 0 and no pass.
+File: scripts/geo_sb.py (f027d31a7267a05e). Run once, after CK DONE: python scripts/geo_sb.py
+
+## Queue note (2026-12-16 00:52 PST)
+The waiting jobs for OP, BX and SS are now one job (gdall 5692, after CK 5656). It runs the same locked scripts in the same order, on one GPU; finished stages are skipped. No locked file changed.
