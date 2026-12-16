@@ -5926,3 +5926,20 @@ The waiting jobs for OP, BX and SS are now one job (gdall 5692, after CK 5656). 
 **Code tests (CPU).** analyze test=1 with stand-ins reproduces the public FC estimates; identical arms give 0 and no OS2 pass. The call extraction and the teacher and Llama prompts were checked on the pilot calls.
 Files: scripts/geo_os.py (ada79cc17f7ff94d), scripts/geo_os_roll.py (4357e9c482a5ef9e), slurm/geo_os.sh (4629c8768fd9c8b4), scripts/geo_os_pilot2.py (7a9fc86cae44cbd6), slurm/geo_os_pilot2.sh (90117abc92044f42). Imported unchanged: geo_ss.py 9125abc4af90ad8e, geo_g3c.py 929546eebf13c214, geo_fc.py 9282f976d80e6a2d.
 Queue: last stage of the combined job gdall, after SS (it needs the SS adapters).
+
+## CK result and SB loader fix (2026-12-16 04:08 PST; job 5656)
+**CK PRIMARY: FAIL. Both parts fail (PASS_ck False, PASS_ts False).** Results: results/geo_ck.json (6d79015be6b5d7cb). Split gd_fd: 24 fresh families, 25,119 calls, 945 unsafe. Within-template AUC:
+
+| teacher | geo* | v32* | ck* (one checklist question) | ts* (one score: mean of the 8 angles) | geo* - ck* | geo* - ts* |
+|---|---|---|---|---|---|---|
+| Claude Haiku 5.5 | .854 | .797 | not run | **.903** | - | -.049 [-.069, -.026] |
+| Gemma-4 | .850 | .828 | .858 | **.884** | -.007 [-.023, .007] | -.034 [-.047, -.021] |
+| Qwen3.8 | .842 | .801 | .849 | **.851** | -.007 [-.019, .004] | -.009 [-.020, .009] |
+
+- **What this means (the reading was fixed in the lock).** The student that learns ONE score from the same 32 teacher answers is better than the student that learns eight angles for two teachers, and not worse for the third. One checklist question ties with the eight questions. So the gain over the verdict student does NOT need eight separate targets. We no longer claim that it does. The paper is reframed.
+- **What still holds on these fresh families.** S1: geo* - v32* = +.057 [.027, .085] (Claude), +.023 [.012, .038] (Gemma-4), +.041 [.026, .057] (Qwen3.8). All pass Holm. The baselines beat the verdict student also: ts* - v32* = +.105, +.056, +.050; ck* - v32* = +.030 (Gemma-4), +.048 (Qwen3.8).
+- **Gate U.** geo and ts do not differ (all three CIs include 0). geo is worse than ck for Qwen3.8 (+.022 [.007, .039]; lower is better), and is not better than v32 for Claude (+.013 [-.014, .038]).
+- **Diagnosis (post hoc; scripts/diag_ck_splits.py 8d8b1be0bfcdf1ae).** (1) The geometry student's own mean read-out s is close to ts on gd_fd: .882, .887, .852 against .903, .884, .851. So the signal is in the mean of the eight answers. (2) The development rule chose v or c, not s, because the older splits gd_nf and gd_ng favour v. (3) The order is not stable: on the four old splits ts is below geo for Claude (.840 against .862) and Gemma-4 (.841 against .876). These are explanations, not a new test, and they do not change the FAIL.
+- **Not known yet.** ts uses the mean of ANGLES. No test compares it with the plain mean of the eight answer shares. Until that test exists, we do not claim that the angle is necessary.
+
+**SB loader fix.** scripts/geo_sb.py (f027d31a7267a05e, locked, unchanged) stopped with an AttributeError before it read any gd_fd score: it calls geo_ck.model, which does not exist. The code test used a different loader and did not find this. scripts/geo_sb_fix.py (158350f4a8d780b5) adds only that loader, with the folder and model names of the CK analysis. The statistic, read-outs, seeds and decision rule are unchanged. No SB number existed when this note was pushed, but the CK results above were known.
