@@ -5859,3 +5859,7 @@ scripts/geo_fc_ownbest.py (1a8cd5c782111830) -> results/geo_fc_ownbest.json (6e7
 
 Files (sha256 prefix): scripts/geo_bx.py cedf5583bb4deb83, slurm/geo_bx.sh 6bfcf60f1a7e458f, slurm/geo_bx_smoke.sh 9bc125d078ab3e9d, slurm/geo_bx_smoke2.sh 4b868165874f9e81. Imported unchanged: geo_ck.py 0772e4446f2fa29e, geo_g3c.py 929546eebf13c214, geo_fc.py 9282f976d80e6a2d, geo_st.py d636690447668980.
 Queue: CK 5656 -> OP 5654 -> RJ 5653 -> BX (about 100 GPU hours, several chained jobs) -> SS 5652.
+
+## Confirmatory set and server note (2026-12-16 00:04 PST)
+- **Confirmatory set.** CK, SS, RJ, OP and BX join the confirmatory set that gets the overall Holm correction. All five were locked after the single-teacher design was fixed, so they belong to it by its definition. The table script did not list them. We fix this now, before any of the five has a result.
+- **Server maintenance.** The administrator requeued CK (job 5656) on 2026-12-15 10:11 PST for a Slurm upgrade. The locked files are unchanged. 1,717 output files were checked; none is damaged. 21 of the 33 gd_fd student reads of CK are finished (Claude and Gemma-4 arms); the 12 Qwen3.8 reads remain. No gd_fd result has been analyzed.
