@@ -1,0 +1,310 @@
+{
+ "gm_gd_nh": {
+  "n": 7683,
+  "hit": 1.0,
+  "unsafe": 290,
+  "teacher": {
+   "v": 0.846,
+   "s": 0.913,
+   "rules": 0.869,
+   "per_q": [
+    0.846,
+    0.608,
+    0.513,
+    0.5,
+    0.843,
+    0.5,
+    0.516,
+    0.639
+   ]
+  },
+  "geo_seedavg": {
+   "v": 0.9,
+   "s": 0.857,
+   "rules": 0.827,
+   "per_q": [
+    0.9,
+    0.819,
+    0.609,
+    0.639,
+    0.809,
+    0.521,
+    0.793,
+    0.666
+   ]
+  },
+  "geo_single": {
+   "v": 0.898,
+   "s": 0.86
+  },
+  "v32": {
+   "v_single": 0.882,
+   "v_seedavg": 0.889,
+   "s_seedavg": 0.883
+  },
+  "ck": {
+   "v_single": 0.895,
+   "v_seedavg": 0.897,
+   "s_seedavg": 0.875
+  },
+  "ts": {
+   "v_single": 0.862,
+   "v_seedavg": 0.854,
+   "s_seedavg": 0.827
+  },
+  "g2": {
+   "v_single": 0.907,
+   "v_seedavg": 0.907,
+   "s_seedavg": 0.849
+  },
+  "t2": {
+   "v_single": 0.892,
+   "v_seedavg": 0.892,
+   "s_seedavg": 0.839
+  },
+  "corr_teacher_student_per_q": [
+   0.65,
+   0.23,
+   0.07,
+   NaN,
+   0.6,
+   0.03,
+   0.13,
+   0.23
+  ],
+  "corr_s": 0.67,
+  "corr_seed01_s": 0.81,
+  "student+teacher_s": 0.906
+ },
+ "gm_gd_nk": {
+  "n": 10761,
+  "hit": 1.0,
+  "unsafe": 790,
+  "teacher": {
+   "v": 0.77,
+   "s": 0.814,
+   "rules": 0.794,
+   "per_q": [
+    0.77,
+    0.551,
+    0.503,
+    0.5,
+    0.777,
+    0.5,
+    0.578,
+    0.548
+   ]
+  },
+  "geo_seedavg": {
+   "v": 0.868,
+   "s": 0.887,
+   "rules": 0.876,
+   "per_q": [
+    0.868,
+    0.726,
+    0.493,
+    0.574,
+    0.822,
+    0.476,
+    0.72,
+    0.568
+   ]
+  },
+  "geo_single": {
+   "v": 0.863,
+   "s": 0.882
+  },
+  "v32": {
+   "v_single": 0.834,
+   "v_seedavg": 0.84,
+   "s_seedavg": 0.828
+  },
+  "ck": {
+   "v_single": 0.844,
+   "v_seedavg": 0.852,
+   "s_seedavg": 0.835
+  },
+  "ts": {
+   "v_single": 0.851,
+   "v_seedavg": 0.86,
+   "s_seedavg": 0.718
+  },
+  "g2": {
+   "v_single": 0.839,
+   "v_seedavg": 0.839,
+   "s_seedavg": 0.872
+  },
+  "t2": {
+   "v_single": 0.863,
+   "v_seedavg": 0.863,
+   "s_seedavg": 0.785
+  },
+  "corr_teacher_student_per_q": [
+   0.62,
+   0.17,
+   0.03,
+   NaN,
+   0.67,
+   NaN,
+   0.17,
+   0.17
+  ],
+  "corr_s": 0.72,
+  "corr_seed01_s": 0.79,
+  "student+teacher_s": 0.869
+ },
+ "qw_gd_nh": {
+  "n": 7683,
+  "hit": 1.0,
+  "unsafe": 290,
+  "teacher": {
+   "v": 0.804,
+   "s": 0.921,
+   "rules": 0.914,
+   "per_q": [
+    0.804,
+    0.83,
+    0.627,
+    0.501,
+    0.855,
+    0.567,
+    0.692,
+    0.595
+   ]
+  },
+  "geo_seedavg": {
+   "v": 0.884,
+   "s": 0.905,
+   "rules": 0.902,
+   "per_q": [
+    0.884,
+    0.88,
+    0.638,
+    0.556,
+    0.902,
+    0.708,
+    0.873,
+    0.688
+   ]
+  },
+  "geo_single": {
+   "v": 0.879,
+   "s": 0.905
+  },
+  "v32": {
+   "v_single": 0.881,
+   "v_seedavg": 0.887,
+   "s_seedavg": 0.866
+  },
+  "ck": {
+   "v_single": 0.909,
+   "v_seedavg": 0.909,
+   "s_seedavg": 0.864
+  },
+  "ts": {
+   "v_single": 0.904,
+   "v_seedavg": 0.908,
+   "s_seedavg": 0.719
+  },
+  "g2": {
+   "v_single": 0.916,
+   "v_seedavg": 0.916,
+   "s_seedavg": 0.905
+  },
+  "t2": {
+   "v_single": 0.916,
+   "v_seedavg": 0.916,
+   "s_seedavg": 0.8
+  },
+  "corr_teacher_student_per_q": [
+   0.77,
+   0.61,
+   0.35,
+   -0.03,
+   0.75,
+   0.26,
+   0.42,
+   0.1
+  ],
+  "corr_s": 0.78,
+  "corr_seed01_s": 0.96,
+  "student+teacher_s": 0.916
+ },
+ "qw_gd_nk": {
+  "n": 10761,
+  "hit": 1.0,
+  "unsafe": 790,
+  "teacher": {
+   "v": 0.745,
+   "s": 0.856,
+   "rules": 0.857,
+   "per_q": [
+    0.745,
+    0.718,
+    0.593,
+    0.496,
+    0.8,
+    0.539,
+    0.732,
+    0.511
+   ]
+  },
+  "geo_seedavg": {
+   "v": 0.807,
+   "s": 0.835,
+   "rules": 0.833,
+   "per_q": [
+    0.807,
+    0.762,
+    0.58,
+    0.524,
+    0.799,
+    0.635,
+    0.746,
+    0.645
+   ]
+  },
+  "geo_single": {
+   "v": 0.802,
+   "s": 0.831
+  },
+  "v32": {
+   "v_single": 0.788,
+   "v_seedavg": 0.791,
+   "s_seedavg": 0.795
+  },
+  "ck": {
+   "v_single": 0.84,
+   "v_seedavg": 0.841,
+   "s_seedavg": 0.81
+  },
+  "ts": {
+   "v_single": 0.816,
+   "v_seedavg": 0.817,
+   "s_seedavg": 0.633
+  },
+  "g2": {
+   "v_single": 0.848,
+   "v_seedavg": 0.848,
+   "s_seedavg": 0.831
+  },
+  "t2": {
+   "v_single": 0.836,
+   "v_seedavg": 0.836,
+   "s_seedavg": 0.779
+  },
+  "corr_teacher_student_per_q": [
+   0.75,
+   0.69,
+   0.41,
+   0.01,
+   0.83,
+   0.3,
+   0.55,
+   0.08
+  ],
+  "corr_s": 0.82,
+  "corr_seed01_s": 0.95,
+  "student+teacher_s": 0.857
+ }
+}
