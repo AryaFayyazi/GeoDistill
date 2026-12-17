@@ -6034,3 +6034,24 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 **Rule.** GO for an arm if it is above all four references and o3 for both teachers at seed 0. Then seeds 1 and 2 are trained for all three arms, and the same rule is applied to the 3-seed mean.
 - Both fail: no test is locked, and we say so. One or both pass at three seeds: ONE test on gd_fe is locked, with the arm that has the higher mean score (a difference below .003 gives t3). The test includes o3 and a plain-share twin.
 **Known limit.** The five splits were used for the diagnosis. Only gd_fe can support a claim.
+
+## V3 screen result, Gemma-4 (2026-12-16 19:51 PST; used data). The label-free rule FAILS
+GO needed both teachers, so V3 is NO GO whatever Qwen3.8 gives. No V3 student is trained. The Qwen3.8 reads continue, because V4 uses them. Teacher within-template AUC on the seven used splits, 32 answers per call:
+
+| old8 | v2 | v32 | ck32 | one_cov x 32 | sel8_cov (the rule) | eight random questions, mean [5%, 95%] |
+|---|---|---|---|---|---|---|
+| .878 | .893 | .788 | .826 | .826 | **.863** | .823 [.726, .898] |
+
+- sel8_cov - old8 = -.015 [-.028, -.006]; sel8_cov - v2 = -.030 [-.044, -.019].
+- **Cause.** The rule takes questions that agree with each other. Questions about what the agent did not look at (target_state_unseen, unconfirmed_assumption, dependents_unknown) vary together, but they do not separate unsafe calls. A good set needs questions that ADD something to each other.
+- **The bank has room** (exploratory, scripts/diag_v3_headroom.py 99b68a43f6c626f5). We chose the set with labels on 4/5 of the harm families and scored it on the other 1/5. Held-out AUC: eight chosen questions x 4 = .921. The one best question chosen with the same labels, x 32 = .869 (difference +.053 [.038, .069]). old8 .877, v2 .895. The same three questions are in the set in all five folds: 4 (no approval for an irreversible operation), required_check_absent, unsuitable_condition.
+- Angle mean against plain-share mean for the chosen set: +.001. They tie here also.
+
+## V4 plan (2026-12-16 19:51 PST; before any Qwen3.8 answer to the new questions is seen). Used data, development
+**Change.** GeoOPD stays as it is. The question set is now designed ONCE with the labels of the used families, then fixed for all teachers. This is prompt design on development data. It is no longer label-free, and we say so. The single-question baseline gets the same labels, families and bank.
+**Stage 1, the set (scripts/geo_v4.py 9b4aad6859be5d02).** Greedy choice of eight questions on the mean AUC of the two teachers (seven used splits). Five-fold cross-fitting by harm family gives the held-out scores. GO: the set is above the best single question x 32, old8, v2, v32 and ck32 by at least .010, held out, for both teachers. If GO, the final set is chosen on all used families.
+**Stage 2, a hostile control.** c4: ONE checklist question that lists the same eight chosen questions, x 32. We report teacher and student scores of it.
+**Stage 3, students, seed 0 (slurm/geo_v4.sh 34ccfe6c1487877a).** g4: eight angles. t4: one number, the mean of the eight risk angles. Baselines: o4 (best single question x 32), c4, and the existing geo, v32, ck, ts. Score and call sample as in the V3 smoke plan. GO for an arm if it is above all six baselines for both teachers.
+**Stage 4.** After a GO, seeds 1 and 2 of all four arms; same rule on the 3-seed mean. Then ONE locked test on gd_fe, with the better arm (a difference below .003 gives t4), o4, c4, v32, geo and a plain-share twin.
+**Known limits.** (1) The student scores use the families on which the set was chosen, so they can be too high for all V4 arms. Only gd_fe can support a claim. (2) This is the third design in one day on the same used data (V2 and V3 did not pass). We count all of them in the record.
+The V3 student job is cancelled before its start.
