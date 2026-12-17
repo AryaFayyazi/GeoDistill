@@ -6030,7 +6030,7 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 - g3: eight angles (8 x 4). t3: one number, the mean of the same eight risk angles.
 - o3, a new baseline: the one best question of the same bank by the same rule, x 32. So the single-question method has the same help.
 - References: geo, v32, ck, ts (existing students).
-**Score.** As in the V2 smoke test (five used splits, best read-out of {v, s, c} per arm), on all unsafe calls and up to 80 safe calls per template (9,787 of 52,525 calls, seed 7300, the same calls for every arm). This is five times faster. The eight seed-0 reference scores move by .0003 to .0044.
+**Score.** As in the V2 smoke test (five used splits, best read-out of {v, s, c} per arm), on all unsafe calls and up to 80 safe calls per template (9,787 of 52,525 calls, seed 7300, the same calls for every arm). This is five times faster. The eight seed-0 reference scores move by at most .0044.
 **Rule.** GO for an arm if it is above all four references and o3 for both teachers at seed 0. Then seeds 1 and 2 are trained for all three arms, and the same rule is applied to the 3-seed mean.
 - Both fail: no test is locked, and we say so. One or both pass at three seeds: ONE test on gd_fe is locked, with the arm that has the higher mean score (a difference below .003 gives t3). The test includes o3 and a plain-share twin.
 **Known limit.** The five splits were used for the diagnosis. Only gd_fe can support a claim.
