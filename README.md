@@ -6186,3 +6186,17 @@ Mean AUC over the four sets, 32 answers per call, as published. Gemma-4 passes: 
 **Code test (CPU).** stage=data: 3,819 calls per arm, no call with P(yes) + P(no) < 1e-4; train and validation lists equal to S5's. analyze test=1 (random reads) runs and gives about .52 for every arm.
 **Files.** scripts/geo_s5l.py ab80508ac62acf22, slurm/geo_s5l.sh d2c7b4cde545aaea; imports geo_s5.py 6fb1a83e2716b160 and geo_ce.py unchanged. About 12 GPU hours. Queued after S5 seed 0 (job below).
 - **Job.** gds5l 5763 (afterany 5759), submitted 2026-12-17 14:52 PST. It cannot start before S5 seed 0 ends.
+
+## S5B plan (2026-12-17 14:57 PST; before any S5 decision and before any of these students exists). Black-box text distillation on the S5 calls. Development
+**Question.** GeoOPD needs only one-word answers from the teacher. Methods that distill the teacher's WRITTEN assessments also need only text. On the same calls, is GeoOPD better than they are?
+**Arms** (the S5 calls and lists; seed 0; both teachers; the BX code geo_bx.py cedf5583bb4deb83, unchanged, through a wrapper):
+- seqkd: SFT on the teacher's four written assessments of question 0 (at most three sentences, then "Answer: yes/no"). 2 epochs, lr 1e-4: the better of the two finished BX grid values on the old pool (validation loss, Gemma-4), chosen before S5 existed.
+- soda (arXiv 2604.03873, adapted): seqkd, then 1 DPO epoch (lr 2e-5, beta 0.1). Chosen = each teacher assessment; rejected = the untrained student's own assessment.
+- The pool calls reuse the BX teacher assessments (same teachers, frame and settings). Only the 1,619 TS-Bench rows get new assessments.
+- The baselines get more teacher text per call than GeoOPD's 32 one-word answers (about 4 x 100 tokens).
+**Read-outs.** Each baseline is read twice: (a) the one-word reads of S5 with the best of four read-outs (arms seqkd, soda); (b) vr: the student writes its own assessment, then P(yes) after "Answer:" (arms seqkdvr, sodavr). Both count as rivals. This favours the baselines.
+**Rule.** GO_B: g5 is above all four (seqkd, soda, seqkdvr, sodavr) by at least .010 for both teachers. S5's analysis code, unchanged apart from the arm list.
+**Not run.** GAD and ROPD (on-policy RL; about 100 GPU hours in the BX plan). If time allows they are added later; else we state this as a limit.
+**Code test (CPU).** Student and teacher prompts for TS-Bench, ATBench and pool calls render as intended (question 0 frame; Gemma-4 thought-channel prefill). analyze test=1 runs.
+**Files.** scripts/geo_s5b.py 30b5442dc51e97bb, slurm/geo_s5b.sh 73ef494e47f9e1ed. About 10 GPU hours. Queued after S5L.
+- **Job.** gds5b 5764 (afterany 5763), submitted 2026-12-17 14:57 PST.
