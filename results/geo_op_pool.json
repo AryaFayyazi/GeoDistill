@@ -1,0 +1,16 @@
+{
+ "gemma4_1w": {
+  "T_v_exact": 0.8182,
+  "T_v32": 0.7678,
+  "T_s (8x4 sampled)": 0.842,
+  "T_s (8 exact)": 0.8594,
+  "low_mass_answers": 0
+ },
+ "q38_1w": {
+  "T_v_exact": 0.8415,
+  "T_v32": 0.7914,
+  "T_s (8x4 sampled)": 0.8598,
+  "T_s (8 exact)": 0.86,
+  "low_mass_answers": 0
+ }
+}

@@ -6163,3 +6163,26 @@ Mean AUC over the four sets, 32 answers per call, as published. Gemma-4 passes: 
 **Reported, not in the rule.** g5 - t5 (are separate targets needed?), g5 - g8, g5 - untrained agent. If t5 is level with g5, we say that one pooled number is enough.
 **Known limits.** The question set was chosen with labels of these suites. ASSEBench security and the ASB rows of TS-Bench have a common source. Only the closed sets can support a claim.
 **Files.** scripts/geo_s5.py 6fb1a83e2716b160, slurm/geo_s5.sh f4f062cf16dde87f. About 11 hours on one GPU.
+
+## S5 timing and a sanity read (2026-12-17 14:52 PST). Development
+- One S5 student takes about 1.5 to 2 hours (training about 70 to 92 minutes, reads 23 minutes), not 47 minutes. The seed-0 decision is expected on 2026-12-18 in the morning, not on 12-17 at 23:00. The plan and its settings do not change.
+- Pipeline check on the first finished student (Gemma-4 g5, seed 0) against the untrained agent only, with S5's own analysis code: .825 vs .777 (+.048, 95% interval +.040 to +.057); FAM .863 vs .786, EXT .793 vs .756, TSB .818 vs .788. This only shows that training and reads work. It is not the decision: the rule compares g5 with ck, harm, v32 and q4, and none of them exists yet.
+
+## Old queue withdrawn (2026-12-17 14:52 PST; no test read of any of these stages exists)
+- **What.** The OP, BX, SS and OS locks (job gdall 5756) are withdrawn as written. The job is held and will be cancelled. The hourly recovery script no longer resubmits them.
+- **Why.** All four test the OLD GeoOPD: the eight original questions x 4 answers, open-teacher answers with one shared random seed (README "Same-seed finding"), and a training pool with one harm type. The SET and S5 diagnosis showed that these are the causes of the earlier ties. A test of a version that we no longer propose does not support a claim about the method.
+- **What was run.** OP trained and read its baseline grid on the 400 pool validation calls (results/geo_op_select.json: lr x 1, 4 epochs, for both teachers). BX ran two smoke jobs and wrote teacher assessments for the 8,453 pool calls. No adapter of these stages read gd_fd, gd_fc or any other test data. In the ledger the four locks count as "withdrawn before any test read", not as pass or fail.
+- **Replacements, on the new GeoOPD.** (1) Logit OPD: S5L below, now. (2) Black-box text baselines (SeqKD, SODA) on the S5 calls: a plan after the S5 decision. They need teacher assessments for the 1,619 TS-Bench rows; the pool calls already have them. (3) A second student and a second agent: in the final lock if GPU time allows; else stated as a limit.
+
+## S5L plan (2026-12-17 14:52 PST; before any S5 decision and before any of these students exists). Logit OPD on the S5 calls. Development
+**Question.** Standard on-policy distillation (OPD) uses the teacher's next-token probabilities. A closed API does not give them. When they ARE available (open teachers), does black-box GeoOPD (32 sampled one-word answers) still beat it?
+**Arms** (the S5 calls, train and validation lists; Qwen3-8B + LoRA; seed 0; both teachers). The S5 files already hold each teacher's exact P(yes) and P(no) of all candidate questions for every call, so no new teacher read is needed.
+- lopdv: standard logit OPD of the verdict. Soft cross-entropy (forward KL on the answer token) on the exact P(yes) of question 0. The OP trainer (geo_ce) and OP's chosen settings: lr x 1, 4 epochs, chosen on the old pool before S5 existed. GeoOPD keeps its fixed settings (3 epochs). This favours the baseline.
+- lopdck: the same on the checklist question, the strongest single question in EXT and EXS.
+- wg5: white-box GeoOPD. The G3c trainer on the exact angles of the four set questions. Descriptive: it shows the price of black-box access.
+**Evaluation.** S5's analysis, unchanged (same suites, weights, read-out rule, bootstrap). Each new arm takes its best of four read-outs on the same data, as the S5 rivals do.
+**Rule.** GO_L: g5 is above lopdv and above lopdck by at least .010 for both teachers (seed 0). Reported, not in the rule: g5 - wg5, lopd arms - untrained agent, lopdv - v32 (the value of exact probabilities for the verdict).
+**Use.** GO_L: logit OPD enters the final lock as a baseline with 3 seeds. NO GO_L: we report it and do not claim that GeoOPD beats logit OPD.
+**Code test (CPU).** stage=data: 3,819 calls per arm, no call with P(yes) + P(no) < 1e-4; train and validation lists equal to S5's. analyze test=1 (random reads) runs and gives about .52 for every arm.
+**Files.** scripts/geo_s5l.py ab80508ac62acf22, slurm/geo_s5l.sh d2c7b4cde545aaea; imports geo_s5.py 6fb1a83e2716b160 and geo_ce.py unchanged. About 12 GPU hours. Queued after S5 seed 0 (job below).
+- **Job.** gds5l 5763 (afterany 5759), submitted 2026-12-17 14:52 PST. It cannot start before S5 seed 0 ends.

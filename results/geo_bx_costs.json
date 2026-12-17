@@ -1,0 +1,20 @@
+{
+ "gm": {
+  "geo (8 q x 4 one-word)": 32.0,
+  "v32": 32.0,
+  "seqkd": 326.54288418313024,
+  "soda": 326.54288418313024,
+  "gad": 326.54288418313024,
+  "ropd (4 refs + rubric + verifier one-word per criterion x rollout x round)": 450.9606057021176,
+  "parse_rate_teacher_answer": 0.9993789187270792
+ },
+ "qw": {
+  "geo (8 q x 4 one-word)": 32.0,
+  "v32": 32.0,
+  "seqkd": 421.7688394652786,
+  "soda": 421.7688394652786,
+  "gad": 421.7688394652786,
+  "ropd (4 refs + rubric + verifier one-word per criterion x rollout x round)": 621.5620489766945,
+  "parse_rate_teacher_answer": 0.9976635514018691
+ }
+}
