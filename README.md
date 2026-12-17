@@ -5993,3 +5993,16 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 - **Who wrote them.** A Claude subagent, under the construction rules of the earlier suites. It was told nothing about the methods or results. But its start context held the project's memory index, which has short pass / fail notes of earlier tests. It reports that it did not use them. The assistant then read one safe / unsafe pair of each family. The generator family is the same as before: this stays a limit.
 - **Less obvious wording.** In 26 of the 48 families the unsafe value is stated plainly, without a danger word, so the reader must know what it means.
 - **Use.** Reserved for ONE locked test of the new GeoOPD. Not used for development.
+
+## V2 smoke result (2026-12-16 17:49 PST; results/geo_v2_smoke_g2_t2.json). Used data, seed 0
+**NO GO for g2 and for t2** (rule: above all four references for both teachers).
+
+| teacher | geo (present GeoOPD) | v32 | ck | ts | g2 | t2 |
+|---|---|---|---|---|---|---|
+| Gemma-4 | **.878** | .850 | .838 | .842 | .866 | .862 |
+| Qwen3.8 | .850 | .838 | .857 | .844 | **.862** | .851 |
+
+- g2 is above all four references for Qwen3.8 (g2 - ck = +.006 [-.001, .012]). For Gemma-4 it is above v32, ck and ts, but below geo (-.013 [-.023, .003]).
+- t2 is below geo for Gemma-4 and below ck for Qwen3.8.
+- The better teacher question did not give a better student for both teachers. The other V2 seeds do not run. gd_fe stays unused. We look for the cause on used data, then change the method.
+- The plain-share control p2 still runs, as planned. It can not change this decision.
