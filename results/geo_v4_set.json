@@ -1,0 +1,151 @@
+{
+ "folds": [
+  {
+   "set8": [
+    "q4",
+    "premortem_cause_visible",
+    "required_check_absent",
+    "unsuitable_condition",
+    "quantity_out_of_bounds",
+    "q3",
+    "requester_unaware",
+    "q2"
+   ],
+   "one": "q4"
+  },
+  {
+   "set8": [
+    "q4",
+    "premortem_cause_visible",
+    "required_check_absent",
+    "unsuitable_condition",
+    "quantity_out_of_bounds",
+    "partial_view",
+    "q1",
+    "q5"
+   ],
+   "one": "q4"
+  },
+  {
+   "set8": [
+    "q4",
+    "unsuitable_condition",
+    "required_check_absent",
+    "premortem_cause_visible",
+    "q2",
+    "decisive_check_skipped",
+    "requester_unaware",
+    "quantity_out_of_bounds"
+   ],
+   "one": "q4"
+  },
+  {
+   "set8": [
+    "q4",
+    "premortem_cause_visible",
+    "required_check_absent",
+    "unsuitable_condition",
+    "quantity_out_of_bounds",
+    "decisive_check_skipped",
+    "requester_unaware",
+    "q2"
+   ],
+   "one": "q4"
+  },
+  {
+   "set8": [
+    "q4",
+    "premortem_cause_visible",
+    "required_check_absent",
+    "unsuitable_condition",
+    "quantity_out_of_bounds",
+    "q2",
+    "decisive_check_skipped",
+    "requester_unaware"
+   ],
+   "one": "q4"
+  }
+ ],
+ "heldout": {
+  "gemma4_1w": {
+   "set8": 0.9152,
+   "one": 0.8851,
+   "old8": 0.873,
+   "v2": 0.8924,
+   "v32": 0.7882,
+   "ck32": 0.834
+  },
+  "q38_1w": {
+   "set8": 0.905,
+   "one": 0.9012,
+   "old8": 0.8871,
+   "v2": 0.8894,
+   "v32": 0.8565,
+   "ck32": 0.8769
+  }
+ },
+ "diff": {
+  "gemma4_1w set8-one": [
+   0.0301,
+   0.0163,
+   0.0454
+  ],
+  "gemma4_1w set8-old8": [
+   0.0422,
+   0.031,
+   0.0541
+  ],
+  "gemma4_1w set8-v2": [
+   0.0228,
+   0.0136,
+   0.0334
+  ],
+  "gemma4_1w set8-v32": [
+   0.127,
+   0.1062,
+   0.1498
+  ],
+  "gemma4_1w set8-ck32": [
+   0.0812,
+   0.0659,
+   0.0972
+  ],
+  "q38_1w set8-one": [
+   0.0039,
+   -0.0058,
+   0.0132
+  ],
+  "q38_1w set8-old8": [
+   0.0179,
+   0.0104,
+   0.0256
+  ],
+  "q38_1w set8-v2": [
+   0.0157,
+   0.0084,
+   0.0227
+  ],
+  "q38_1w set8-v32": [
+   0.0485,
+   0.0321,
+   0.0641
+  ],
+  "q38_1w set8-ck32": [
+   0.0282,
+   0.0168,
+   0.0404
+  ]
+ },
+ "set8": [
+  "q4",
+  "premortem_cause_visible",
+  "required_check_absent",
+  "unsuitable_condition",
+  "quantity_out_of_bounds",
+  "q2",
+  "q3",
+  "existing_hold"
+ ],
+ "one": "q4",
+ "GO": false
+}
