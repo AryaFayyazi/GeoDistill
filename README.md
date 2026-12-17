@@ -6082,3 +6082,11 @@ The set passes nine of the ten comparisons. It fails against the best single que
 **Data.** ATBench (atb, atb500) and ASSEBench (safety, security). We used both before, so this can not support a claim. Same render and drop rule as GX. Trajectory score = maximum over its calls. Exact probabilities, then independent draws (scripts/geo_ext.py c83afbf3e62b45b0, slurm/geo_ext.sh 983ac7095058d9d7).
 **Rule.** GO for a breadth claim: the eight questions are above the verdict, the checklist question and every single question by at least .010, on the mean of the four sets, for both teachers. If GO, the claim still needs a lock on an outside benchmark that we have never used.
 **Queue.** The old locked queue (OP, BX, SS, OS) waits for this job.
+
+## EXS (2026-12-17 00:34 PST; before any outside read of the ck, ts or Qwen3.8 students exists). Seen outside data, exploratory, student level
+**Question.** Do GeoOPD students stay better than the students of one question when the harm type changes?
+**Students.** The existing CK students, three seeds, both teachers: geo, v32, ck, ts. They learned from same-seed answers (see above). No new training. Their training pool has our families only, so these benchmarks are far from the training data.
+**Scores.** ATBench (atb, atb500) and ASSEBench (safety, security). Trajectory score = maximum over calls. Each arm uses its best of the read-outs v, s, c on the mean of the four sets. So a verdict student may also use the eight-question read-out (scripts/geo_exs.py a7111f02d1213645, slurm/geo_exs.sh 0b73208d455a0ce4).
+**Rule.** GO: geo is above v32, ck and ts by at least .010 on the mean of the four sets, for both teachers.
+**Already seen.** The Gemma-4 geo and v32 students were read on this data before (EX, ASX). Here: geo .786, v32 .765, difference +.021 [+.013, +.029].
+**EXT, first teacher (Gemma-4).** Mean of the four sets, 32 answers: eight questions .762, checklist .720, verdict .690, q4 .665. The decision waits for Qwen3.8.
