@@ -45,7 +45,7 @@ def stage_reads(teacher, limit=0):
         for x in set(d.instance_id): assert x not in sp_ or sp_[x] == S[x], x; sp_[x] = S[x]
     EP = pd.concat(fr); assert EP.index.is_unique and set(EP.index) == ids, (len(EP), len(ids))
     CB.rollouts, CB.specs = (lambda n: EP), (lambda n: sp_); K.draw_keys = lambda d: sorted(r["k"] for r in rows)
-    K.CHUNK = 500; K.stage_reads(f"{teacher}_s{N}", draws="v3screen", rset="v3", bench="v3", limit=limit, tag="_lim" if limit else "", warm=64 if teacher == "q38_1w" else 0)
+    K.CHUNK = 500; import geo_exact; geo_exact.reads(K, teacher, N, "v3screen", "v3", "v3")   # independent draws (README "Same-seed finding")
 def wcov(X, tm):
     Z = X.astype(float).copy()
     for t in np.unique(tm): Z[tm == t] -= Z[tm == t].mean(0)

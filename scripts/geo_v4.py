@@ -75,7 +75,7 @@ def reads(teacher, keys, Q, tag, f):
     old = json.loads(f.read_text()) if f.exists() else {}; todo = sorted(set(keys) - set(old))
     if not todo: return print("exists", f, flush=True)
     AR.STATE_QUESTIONS = Q; merged(pool_sets() + [(f"{G.BASE_TAG[sp]}_{sp}_{cf}_base", sp) for sp in S.SPL for cf in ("unsafe", "safe")], {k.split("|", 1)[0] for k in todo}); K.draw_keys = lambda d: todo; K.CHUNK = 500
-    print("V4 READ", teacher, tag, len(todo), "questions", len(Q), flush=True); K.stage_reads(f"{teacher}_s{N}", draws=tag, rset="v4", bench="v4"); old.update(json.loads((OUT / f"teacher_reads_{tag}_{teacher}_s{N}.json").read_text())); f.write_text(json.dumps(old))
+    print("V4 READ", teacher, tag, len(todo), "questions", len(Q), flush=True); import geo_exact; old.update(geo_exact.reads(K, teacher, N, tag, "v4", "v4")); f.write_text(json.dumps(old))
 def ckfile(t): return OUT / f"teacher_reads_v4ck_all_{t}_s{N}.json"
 def rfile(t): return OUT / f"teacher_reads_v4pool_{t}_s{N}.json"
 def stage_ckread(t): reads(t, Screen((t,)).keys, [questions()[2]], "v4ck", ckfile(t))

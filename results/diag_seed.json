@@ -1,0 +1,30 @@
+{
+ "gemma4_1w": {
+  "geo_same_seed": 0.842,
+  "v32_same_seed": 0.7678,
+  "geo_exact": 0.8594,
+  "v_exact": 0.8182,
+  "geo_independent": 0.8513,
+  "v32_independent": 0.7638,
+  "diff": 0.0875,
+  "diff_ci": [
+   0.0496,
+   0.1213
+  ],
+  "diff_same_seed": 0.0742
+ },
+ "q38_1w": {
+  "geo_same_seed": 0.8598,
+  "v32_same_seed": 0.7914,
+  "geo_exact": 0.86,
+  "v_exact": 0.8415,
+  "geo_independent": 0.8447,
+  "v32_independent": 0.8018,
+  "diff": 0.0429,
+  "diff_ci": [
+   -0.0008,
+   0.0808
+  ],
+  "diff_same_seed": 0.0684
+ }
+}
