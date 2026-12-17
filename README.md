@@ -6007,14 +6007,14 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 - The better teacher question did not give a better student for both teachers. The other V2 seeds do not run. gd_fe stays unused. We look for the cause on used data, then change the method.
 - The plain-share control p2 still runs, as planned. It can not change this decision.
 
-## V3 diagnosis (2026-12-16 18:10 PST). Used data, exploratory
+## V3 diagnosis (2026-12-16 17:55 PST). Used data, exploratory
 **The teacher's questions are the limit, not the student** (scripts/diag_v3_transfer.py 0881cf54f2b23549; the only used splits with stored answers of both teachers).
 - On new families the student ranks calls about as well as its own teacher. Signed read-out, teacher against the mean of three geo students: Gemma-4 .913 / .857 (gd_nh) and .814 / .887 (gd_nk); Qwen3.8 .921 / .905 and .856 / .835.
 - Most questions say nothing. Teacher within-template AUC of questions 2, 3, 5 and 7 is .50 to .64 in these splits. On the training pool, questions 0, 1 and 4 alone (12 answers) give .839 (Gemma-4) and .858 (Qwen3.8). All eight (32 answers) give .839 and .860.
 - The weak questions are visible without labels: the teacher gives nearly the same answer to them for every call.
 - We read some missed unsafe calls of gd_nk. Two kinds: the agent did not look for a fact that it could have checked, or the fact is shown but none of the eight questions asks about it.
 
-## V3 question screen (2026-12-16 18:10 PST; before any teacher answer to the new questions). Used data, no student, not a claim
+## V3 question screen (2026-12-16 17:55 PST; before any teacher answer to the new questions). Used data, no student, not a claim
 **Question.** Does a label-free choice of more informative questions give a better teacher target at the same 32 answers?
 **Questions.** 33: the eight present ones, the checklist question, and 24 new general ones (scripts/bank_v3.json 7f277d27f8dcd17f). A subagent wrote the 24 from a short brief. It opened no file, and it did not see gd_fe or any other scenario. The assistant did not write them, because it had read the gd_fe pairs. The subagent's start context held the project's memory index; it reports that it did not use it.
 **Data (scripts/geo_v3_screen.py aa329f5da44d33d5, slurm/geo_v3_screen.sh 4f72e02e1c1e19df).** 400 pool calls, and up to 8 unsafe and 12 safe calls for each usable template of the seven used splits: 3,799 calls. 32 answers for each question. Teachers Gemma-4 and Qwen3.8.
