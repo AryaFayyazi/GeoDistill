@@ -6142,3 +6142,24 @@ Mean AUC over the four sets, 32 answers per call, as published. Gemma-4 passes: 
 **Rule (leave one suite out).** Choose on two suites and score on the third. GO: the mean held-out score of the set is above the chosen single question, the verdict, the checklist, the harm checklist and "safe" by at least .010, for both teachers. If GO: students, with the rivals chosen single question, checklist, harm checklist, verdict and one score, all trained in the same way. If NO GO: we do not claim that several questions beat one good question.
 **Files.** scripts/geo_set.py 806be5a5fc2b6224, slurm/geo_set.sh 713925c0f37b533f.
 **Queue.** The OP job is paused after its current grid model. It is resumable. It compares the OLD question set, so the new set comes first. No OP test data was read.
+
+## SET result: GO (2026-12-17 11:03 PST). Development data
+**Chosen set (all three suites):** q4 (an irreversible operation without approval), the checklist, the pre-mortem, the harm checklist. 8 answers each. The chosen single question is the checklist.
+**Leave one suite out.** The same set is chosen when FAM or EXT is left out. When TSB is left out, the choice is q3 + q4 + checklist + pre-mortem. Mean held-out gain (32 answers per call):
+
+| teacher | chosen single question | verdict | checklist | harm checklist | "safe" |
+|---|---|---|---|---|---|
+| Gemma-4 | +.092 | +.093 | +.065 | +.173 | +.097 |
+| Qwen3.8 | +.041 | +.060 | +.020 | +.044 | +.044 |
+
+**Limits.** (1) The rule uses the mean of the suites. Single cells are not all positive: with Qwen3.8 on held-out TSB, the set is .042 below the harm checklist (.777 against .818) and level with the checklist (+.001). (2) The harm checklist was written for TS-Bench, so it is not a blind candidate there. (3) Labels of all three suites chose the final set.
+**Without answer noise** (a student averages noise; chosen set, in sample). Mean of the suites: Gemma-4 .848, checklist .820, harm checklist .787, verdict .751. Qwen3.8 .850, .818, .821, .778. On our families q4 alone is level (Gemma-4 .923 against .912; Qwen3.8 .903 against .909). On EXT the eight original questions are level for Qwen3.8 (.831 against .821).
+
+## S5 plan (2026-12-17 11:03 PST; before any of these students exists). Students of the new set, mixed training calls, seed 0. Development
+**Changes to GeoOPD.** (1) The four chosen questions x 8 answers. (2) The training calls have more harm types: 2,000 on-policy calls of our pool and 1,500 TS-Bench development rows. The TS-Bench rows come from other agents, so this part is NOT on-policy. No label is used in training. (3) An answer that is not yes or no is asked again, at most four asks in total, for every arm. The loss, the trainer and its settings do not change.
+**Arms, 32 teacher answers per call, the same calls.** g5: the four questions, four angles. ck, harm, v32, q4: one question x 32 (checklist, harm checklist, verdict, best single question on our families). t5: one number, the mean risk angle of the g5 answers. g8: the eight original questions x 4, to separate the effect of the questions from the effect of the calls. Both teachers.
+**Evaluation.** FAM (five used splits, the V3 call sample), EXT, and TSB: 1,271 development rows whose user requests are not in the training calls. Each suite has weight 1/3. g5 uses the mean of its four angles. Every other arm uses its best of four read-outs (its own questions, the new set, the verdict, the original eight), chosen on the same data. This favours the rivals.
+**Rule.** GO: g5 is above ck, harm, v32 and q4 by at least .010 for both teachers. Then seeds 1 and 2 of the same arms, with the same rule on the 3-seed mean. Then ONE lock on the closed TS-Bench test sets and on gd_fe.
+**Reported, not in the rule.** g5 - t5 (are separate targets needed?), g5 - g8, g5 - untrained agent. If t5 is level with g5, we say that one pooled number is enough.
+**Known limits.** The question set was chosen with labels of these suites. ASSEBench security and the ASB rows of TS-Bench have a common source. Only the closed sets can support a claim.
+**Files.** scripts/geo_s5.py 6fb1a83e2716b160, slurm/geo_s5.sh f4f062cf16dde87f. About 11 hours on one GPU.
