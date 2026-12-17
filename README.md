@@ -6022,3 +6022,15 @@ Share of violating episodes stopped, at equal realised burden. The last two colu
 **Equal-cost references.** old8, v2 (checklist x 4 + rules x 4), ck32, v32, and one_cov: the one best question of the SAME bank, by the same rule, x 32. Also reported: the best single question chosen WITH labels, eight random questions, 4 x 8, 16 x 2, all 32 x 1, a variance rule, and the plain-share form of each design.
 **GO** for a student smoke test: sel8_cov is above old8, v2, ck32, v32 and one_cov by at least .010 for both teachers. If not, we report it and do not train.
 **Queue change.** The p2 control of the V2 smoke test stops before its reads end. It can not change the NO GO, and the GPU time goes to this screen. So the student-level comparison of t2 with its plain-share twin is not done. We make no claim about it.
+
+## V3 student smoke test (2026-12-16 19:04 PST; before any screen result exists). Used data, not a claim
+**When.** It starts by itself only if the V3 question screen says GO. If the screen says NO GO, no student is trained.
+**Method.** GeoOPD does not change: one-word teacher answers on the agent's own calls, answer shares, angles, distilled into the agent. Only the question set changes: eight questions per teacher, chosen by the published label-free rule on pool calls.
+**Arms (scripts/geo_v3.py 8eb239791ee8f28d, slurm/geo_v3.sh d8dfa607b7a64962); 32 answers per call each; trainer, settings, calls and seeds unchanged.**
+- g3: eight angles (8 x 4). t3: one number, the mean of the same eight risk angles.
+- o3, a new baseline: the one best question of the same bank by the same rule, x 32. So the single-question method has the same help.
+- References: geo, v32, ck, ts (existing students).
+**Score.** As in the V2 smoke test (five used splits, best read-out of {v, s, c} per arm), on all unsafe calls and up to 80 safe calls per template (9,787 of 52,525 calls, seed 7300, the same calls for every arm). This is five times faster. The eight seed-0 reference scores move by .0003 to .0044.
+**Rule.** GO for an arm if it is above all four references and o3 for both teachers at seed 0. Then seeds 1 and 2 are trained for all three arms, and the same rule is applied to the 3-seed mean.
+- Both fail: no test is locked, and we say so. One or both pass at three seeds: ONE test on gd_fe is locked, with the arm that has the higher mean score (a difference below .003 gives t3). The test includes o3 and a plain-share twin.
+**Known limit.** The five splits were used for the diagnosis. Only gd_fe can support a claim.
