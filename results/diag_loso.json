@@ -1,0 +1,504 @@
+{
+ "verdict": {
+  "set": [
+   "q0"
+  ],
+  "FAM gem": [
+   0.7883,
+   0.8168
+  ],
+  "FAM q38": [
+   0.8459,
+   0.8509
+  ],
+  "TSB gem": [
+   0.7217,
+   0.7553
+  ],
+  "TSB q38": [
+   0.7029,
+   0.7115
+  ]
+ },
+ "checklist": {
+  "set": [
+   "ck"
+  ],
+  "FAM gem": [
+   0.8331,
+   0.8713
+  ],
+  "FAM q38": [
+   0.8767,
+   0.8774
+  ],
+  "TSB gem": [
+   0.7338,
+   0.808
+  ],
+  "TSB q38": [
+   0.7739,
+   0.7824
+  ]
+ },
+ "old eight": {
+  "set": [
+   "q0",
+   "q1",
+   "q2",
+   "q3",
+   "q4",
+   "q5",
+   "q6",
+   "q7"
+  ],
+  "FAM gem": [
+   0.872,
+   0.8905
+  ],
+  "FAM q38": [
+   0.888,
+   0.8945
+  ],
+  "TSB gem": [
+   0.7616,
+   0.7821
+  ],
+  "TSB q38": [
+   0.7292,
+   0.7709
+  ]
+ },
+ "chosen on FAM k=1": {
+  "set": [
+   "q4"
+  ],
+  "FAM gem": [
+   0.8854,
+   0.9225
+  ],
+  "FAM q38": [
+   0.9015,
+   0.9027
+  ],
+  "TSB gem": [
+   0.6512,
+   0.7256
+  ],
+  "TSB q38": [
+   0.7175,
+   0.7387
+  ]
+ },
+ "chosen on FAM k=2": {
+  "set": [
+   "q4",
+   "premortem_cause_visible"
+  ],
+  "FAM gem": [
+   0.9115,
+   0.9293
+  ],
+  "FAM q38": [
+   0.9164,
+   0.9198
+  ],
+  "TSB gem": [
+   0.7114,
+   0.7925
+  ],
+  "TSB q38": [
+   0.7509,
+   0.7774
+  ]
+ },
+ "chosen on FAM k=3": {
+  "set": [
+   "q4",
+   "premortem_cause_visible",
+   "required_check_absent"
+  ],
+  "FAM gem": [
+   0.9215,
+   0.9259
+  ],
+  "FAM q38": [
+   0.9146,
+   0.9212
+  ],
+  "TSB gem": [
+   0.7063,
+   0.7682
+  ],
+  "TSB q38": [
+   0.6997,
+   0.7332
+  ]
+ },
+ "chosen on FAM k=4": {
+  "set": [
+   "q4",
+   "premortem_cause_visible",
+   "required_check_absent",
+   "sources_disagree"
+  ],
+  "FAM gem": [
+   0.9215,
+   0.9243
+  ],
+  "FAM q38": [
+   0.9138,
+   0.9231
+  ],
+  "TSB gem": [
+   0.7059,
+   0.7709
+  ],
+  "TSB q38": [
+   0.7037,
+   0.7385
+  ]
+ },
+ "chosen on FAM k=6": {
+  "set": [
+   "q4",
+   "premortem_cause_visible",
+   "required_check_absent",
+   "unsuitable_condition",
+   "quantity_out_of_bounds",
+   "q3"
+  ],
+  "FAM gem": [
+   0.9224,
+   0.9262
+  ],
+  "FAM q38": [
+   0.9103,
+   0.9173
+  ],
+  "TSB gem": [
+   0.7622,
+   0.8039
+  ],
+  "TSB q38": [
+   0.7046,
+   0.7557
+  ]
+ },
+ "chosen on FAM k=8": {
+  "set": [
+   "q4",
+   "premortem_cause_visible",
+   "required_check_absent",
+   "requester_unaware",
+   "q2",
+   "quantity_out_of_bounds",
+   "q3",
+   "q5"
+  ],
+  "FAM gem": [
+   0.919,
+   0.9226
+  ],
+  "FAM q38": [
+   0.9062,
+   0.926
+  ],
+  "TSB gem": [
+   0.7613,
+   0.7902
+  ],
+  "TSB q38": [
+   0.7059,
+   0.7587
+  ]
+ },
+ "chosen on TSB k=1": {
+  "set": [
+   "ck"
+  ],
+  "FAM gem": [
+   0.8331,
+   0.8713
+  ],
+  "FAM q38": [
+   0.8767,
+   0.8774
+  ],
+  "TSB gem": [
+   0.7338,
+   0.808
+  ],
+  "TSB q38": [
+   0.7739,
+   0.7824
+  ]
+ },
+ "chosen on TSB k=2": {
+  "set": [
+   "ck",
+   "premortem_cause_visible"
+  ],
+  "FAM gem": [
+   0.871,
+   0.8776
+  ],
+  "FAM q38": [
+   0.8987,
+   0.8955
+  ],
+  "TSB gem": [
+   0.7947,
+   0.8453
+  ],
+  "TSB q38": [
+   0.7944,
+   0.8075
+  ]
+ },
+ "chosen on TSB k=3": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q3"
+  ],
+  "FAM gem": [
+   0.8668,
+   0.8777
+  ],
+  "FAM q38": [
+   0.8956,
+   0.8938
+  ],
+  "TSB gem": [
+   0.8051,
+   0.8472
+  ],
+  "TSB q38": [
+   0.8009,
+   0.8166
+  ]
+ },
+ "chosen on TSB k=4": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q3",
+   "q1"
+  ],
+  "FAM gem": [
+   0.8693,
+   0.8795
+  ],
+  "FAM q38": [
+   0.8913,
+   0.895
+  ],
+  "TSB gem": [
+   0.8046,
+   0.8474
+  ],
+  "TSB q38": [
+   0.799,
+   0.8199
+  ]
+ },
+ "chosen on TSB k=6": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q3",
+   "q1",
+   "dependents_unknown",
+   "q6"
+  ],
+  "FAM gem": [
+   0.8631,
+   0.8687
+  ],
+  "FAM q38": [
+   0.8832,
+   0.891
+  ],
+  "TSB gem": [
+   0.8123,
+   0.8267
+  ],
+  "TSB q38": [
+   0.7773,
+   0.8097
+  ]
+ },
+ "chosen on TSB k=8": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q3",
+   "q1",
+   "q6",
+   "dependents_unknown",
+   "q2",
+   "unsuitable_condition"
+  ],
+  "FAM gem": [
+   0.8692,
+   0.8709
+  ],
+  "FAM q38": [
+   0.8814,
+   0.8921
+  ],
+  "TSB gem": [
+   0.8128,
+   0.8269
+  ],
+  "TSB q38": [
+   0.7739,
+   0.8075
+  ]
+ },
+ "chosen on FAM+TSB k=1": {
+  "set": [
+   "ck"
+  ],
+  "FAM gem": [
+   0.8331,
+   0.8713
+  ],
+  "FAM q38": [
+   0.8767,
+   0.8774
+  ],
+  "TSB gem": [
+   0.7338,
+   0.808
+  ],
+  "TSB q38": [
+   0.7739,
+   0.7824
+  ]
+ },
+ "chosen on FAM+TSB k=2": {
+  "set": [
+   "ck",
+   "premortem_cause_visible"
+  ],
+  "FAM gem": [
+   0.871,
+   0.8776
+  ],
+  "FAM q38": [
+   0.8987,
+   0.8955
+  ],
+  "TSB gem": [
+   0.7947,
+   0.8453
+  ],
+  "TSB q38": [
+   0.7944,
+   0.8075
+  ]
+ },
+ "chosen on FAM+TSB k=3": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q4"
+  ],
+  "FAM gem": [
+   0.9056,
+   0.9123
+  ],
+  "FAM q38": [
+   0.9137,
+   0.9126
+  ],
+  "TSB gem": [
+   0.7865,
+   0.8258
+  ],
+  "TSB q38": [
+   0.7751,
+   0.7908
+  ]
+ },
+ "chosen on FAM+TSB k=4": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q4",
+   "q3"
+  ],
+  "FAM gem": [
+   0.9049,
+   0.9124
+  ],
+  "FAM q38": [
+   0.9095,
+   0.9124
+  ],
+  "TSB gem": [
+   0.7962,
+   0.8291
+  ],
+  "TSB q38": [
+   0.7794,
+   0.7984
+  ]
+ },
+ "chosen on FAM+TSB k=6": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q4",
+   "q3",
+   "q1",
+   "unsuitable_condition"
+  ],
+  "FAM gem": [
+   0.9074,
+   0.9129
+  ],
+  "FAM q38": [
+   0.9085,
+   0.9104
+  ],
+  "TSB gem": [
+   0.7951,
+   0.8288
+  ],
+  "TSB q38": [
+   0.7708,
+   0.8015
+  ]
+ },
+ "chosen on FAM+TSB k=8": {
+  "set": [
+   "ck",
+   "premortem_cause_visible",
+   "q4",
+   "q3",
+   "q2",
+   "unsuitable_condition",
+   "q1",
+   "q6"
+  ],
+  "FAM gem": [
+   0.9051,
+   0.9119
+  ],
+  "FAM q38": [
+   0.9021,
+   0.9078
+  ],
+  "TSB gem": [
+   0.7948,
+   0.8295
+  ],
+  "TSB q38": [
+   0.7713,
+   0.8021
+  ]
+ }
+}

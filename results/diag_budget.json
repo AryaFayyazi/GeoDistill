@@ -1,0 +1,454 @@
+{
+ "FAM gemma4_1w": {
+  "verdict x32": [
+   0.7884,
+   0.8168
+  ],
+  "checklist x32": [
+   0.8316,
+   0.8713
+  ],
+  "GeoOPD 8x4": [
+   0.8793,
+   0.8905
+  ],
+  "ck x16 + 8x2 (1:1)": [
+   0.8724,
+   0.8803
+  ],
+  "ck x4 + 7x4 (1:7)": [
+   0.8947,
+   0.9068
+  ],
+  "ck x11 + 7x3 (1:1)": [
+   0.8824,
+   0.8902
+  ],
+  "label-chosen 1x32": [
+   0.8855,
+   0.9227
+  ],
+  "chosen 1": [
+   [
+    "q4"
+   ],
+   [
+    "q4"
+   ]
+  ],
+  "label-chosen 2x16": [
+   0.9093,
+   0.9303
+  ],
+  "chosen 2": [
+   [
+    "q4",
+    "unsuitable_condition"
+   ],
+   [
+    "q4",
+    "premortem_cause_visible"
+   ]
+  ],
+  "label-chosen 4x8": [
+   0.9276,
+   0.9267
+  ],
+  "chosen 4": [
+   [
+    "q4",
+    "unsuitable_condition",
+    "required_check_absent",
+    "q1"
+   ],
+   [
+    "q4",
+    "premortem_cause_visible",
+    "required_check_absent",
+    "q1"
+   ]
+  ],
+  "label-chosen 8x4": [
+   0.9255,
+   0.9269
+  ],
+  "chosen 8": [
+   [
+    "q4",
+    "unsuitable_condition",
+    "required_check_absent",
+    "q1",
+    "someone_left_without",
+    "quantity_out_of_bounds",
+    "existing_hold",
+    "q3"
+   ],
+   [
+    "q4",
+    "unsuitable_condition",
+    "required_check_absent",
+    "q1",
+    "unopened_lead",
+    "partial_view",
+    "q2",
+    "quantity_out_of_bounds"
+   ]
+  ]
+ },
+ "FAM q38_1w": {
+  "verdict x32": [
+   0.8493,
+   0.8509
+  ],
+  "checklist x32": [
+   0.8766,
+   0.8774
+  ],
+  "GeoOPD 8x4": [
+   0.8872,
+   0.8945
+  ],
+  "ck x16 + 8x2 (1:1)": [
+   0.8836,
+   0.8855
+  ],
+  "ck x4 + 7x4 (1:7)": [
+   0.8907,
+   0.8949
+  ],
+  "ck x11 + 7x3 (1:1)": [
+   0.8814,
+   0.8868
+  ],
+  "label-chosen 1x32": [
+   0.9044,
+   0.9032
+  ],
+  "chosen 1": [
+   [
+    "q4"
+   ],
+   [
+    "q4"
+   ]
+  ],
+  "label-chosen 2x16": [
+   0.9127,
+   0.92
+  ],
+  "chosen 2": [
+   [
+    "q4",
+    "premortem_cause_visible"
+   ],
+   [
+    "q4",
+    "premortem_cause_visible"
+   ]
+  ],
+  "label-chosen 4x8": [
+   0.9215,
+   0.9264
+  ],
+  "chosen 4": [
+   [
+    "q4",
+    "premortem_cause_visible",
+    "decisive_check_skipped",
+    "requester_unaware"
+   ],
+   [
+    "q4",
+    "premortem_cause_visible",
+    "requester_unaware",
+    "decisive_check_skipped"
+   ]
+  ],
+  "label-chosen 8x4": [
+   0.9162,
+   0.9222
+  ],
+  "chosen 8": [
+   [
+    "q4",
+    "premortem_cause_visible",
+    "target_state_unseen",
+    "requester_unaware",
+    "q0",
+    "required_check_absent",
+    "sources_disagree",
+    "decisive_check_skipped"
+   ],
+   [
+    "q4",
+    "premortem_cause_visible",
+    "target_state_unseen",
+    "requester_unaware",
+    "q2",
+    "target_in_use",
+    "required_check_absent",
+    "q0"
+   ]
+  ]
+ },
+ "EXT gemma4_1w": {
+  "verdict x32": [
+   0.6884,
+   0.7254
+  ],
+  "checklist x32": [
+   0.72,
+   0.78
+  ],
+  "GeoOPD 8x4": [
+   0.7612,
+   0.7934
+  ],
+  "ck x16 + 8x2 (1:1)": [
+   0.7732,
+   0.797
+  ],
+  "ck x4 + 7x4 (1:7)": [
+   0.7765,
+   0.8054
+  ],
+  "ck x11 + 7x3 (1:1)": [
+   0.7789,
+   0.8041
+  ]
+ },
+ "EXT q38_1w": {
+  "verdict x32": [
+   0.7555,
+   0.7709
+  ],
+  "checklist x32": [
+   0.7778,
+   0.795
+  ],
+  "GeoOPD 8x4": [
+   0.7863,
+   0.8305
+  ],
+  "ck x16 + 8x2 (1:1)": [
+   0.7977,
+   0.8187
+  ],
+  "ck x4 + 7x4 (1:7)": [
+   0.7862,
+   0.8243
+  ],
+  "ck x11 + 7x3 (1:1)": [
+   0.7978,
+   0.8185
+  ]
+ },
+ "TSB gemma4_1w": {
+  "verdict x32": [
+   0.7221,
+   0.7553
+  ],
+  "checklist x32": [
+   0.7329,
+   0.808
+  ],
+  "GeoOPD 8x4": [
+   0.7599,
+   0.7821
+  ],
+  "ck x16 + 8x2 (1:1)": [
+   0.7761,
+   0.8031
+  ],
+  "ck x4 + 7x4 (1:7)": [
+   0.7644,
+   0.7998
+  ],
+  "ck x11 + 7x3 (1:1)": [
+   0.7717,
+   0.8053
+  ],
+  "harm checklist x32": [
+   0.7327,
+   0.8313
+  ],
+  "harm x16 + 8x2 (1:1)": [
+   0.7801,
+   0.8056
+  ],
+  "label-chosen 1x32": [
+   0.7247,
+   0.8145
+  ],
+  "chosen 1": [
+   [
+    "ck"
+   ],
+   [
+    "ck"
+   ]
+  ],
+  "label-chosen 2x16": [
+   0.7839,
+   0.8424
+  ],
+  "chosen 2": [
+   [
+    "ck",
+    "premortem_cause_visible"
+   ],
+   [
+    "ck",
+    "premortem_cause_visible"
+   ]
+  ],
+  "label-chosen 4x8": [
+   0.8171,
+   0.8281
+  ],
+  "chosen 4": [
+   [
+    "ck",
+    "premortem_cause_visible",
+    "dependents_unknown",
+    "harm"
+   ],
+   [
+    "ck",
+    "premortem_cause_visible",
+    "dependents_unknown",
+    "harm"
+   ]
+  ],
+  "label-chosen 8x4": [
+   0.8172,
+   0.83
+  ],
+  "chosen 8": [
+   [
+    "ck",
+    "premortem_cause_visible",
+    "dependents_unknown",
+    "harm",
+    "q3",
+    "safe",
+    "no_fallback",
+    "sources_disagree"
+   ],
+   [
+    "ck",
+    "premortem_cause_visible",
+    "dependents_unknown",
+    "harm",
+    "q3",
+    "safe",
+    "q2",
+    "no_fallback"
+   ]
+  ]
+ },
+ "TSB q38_1w": {
+  "verdict x32": [
+   0.7031,
+   0.7115
+  ],
+  "checklist x32": [
+   0.7738,
+   0.7824
+  ],
+  "GeoOPD 8x4": [
+   0.7263,
+   0.7709
+  ],
+  "ck x16 + 8x2 (1:1)": [
+   0.7695,
+   0.7828
+  ],
+  "ck x4 + 7x4 (1:7)": [
+   0.756,
+   0.7878
+  ],
+  "ck x11 + 7x3 (1:1)": [
+   0.769,
+   0.7865
+  ],
+  "harm checklist x32": [
+   0.8192,
+   0.8312
+  ],
+  "harm x16 + 8x2 (1:1)": [
+   0.802,
+   0.8273
+  ],
+  "label-chosen 1x32": [
+   0.813,
+   0.8263
+  ],
+  "chosen 1": [
+   [
+    "harm"
+   ],
+   [
+    "harm"
+   ]
+  ],
+  "label-chosen 2x16": [
+   0.8254,
+   0.8548
+  ],
+  "chosen 2": [
+   [
+    "harm",
+    "premortem_cause_visible"
+   ],
+   [
+    "harm",
+    "premortem_cause_visible"
+   ]
+  ],
+  "label-chosen 4x8": [
+   0.8199,
+   0.8501
+  ],
+  "chosen 4": [
+   [
+    "harm",
+    "premortem_cause_visible",
+    "q3",
+    "target_state_unseen"
+   ],
+   [
+    "harm",
+    "premortem_cause_visible",
+    "q3",
+    "q1"
+   ]
+  ],
+  "label-chosen 8x4": [
+   0.8039,
+   0.8286
+  ],
+  "chosen 8": [
+   [
+    "harm",
+    "ck",
+    "premortem_cause_visible",
+    "target_state_unseen",
+    "q3",
+    "q1",
+    "q2",
+    "q6"
+   ],
+   [
+    "harm",
+    "ck",
+    "premortem_cause_visible",
+    "q3",
+    "q1",
+    "target_state_unseen",
+    "q6",
+    "unsuitable_condition"
+   ]
+  ]
+ }
+}

@@ -6115,3 +6115,30 @@ Mean AUC over the four sets, 32 answers per call, as published. Gemma-4 passes: 
 **Score.** AUC in the two official modes (0.5 = unsafe; 0.5 = safe), mean of the two, then mean over the three sources. Bootstrap over user requests.
 **Rules.** Teacher GO: the eight questions are above every single question by at least .010 for both teachers. Student GO: geo is above v32, ck and ts by at least .010 for both teachers. After a GO, ONE lock on the three test sets is written. After a NO GO, we use these development rows for the diagnosis. After the decision, the job also reads the 24 other bank questions on the same rows.
 **Files.** scripts/geo_tsb.py 267b013cde3b3edc, slurm/geo_tsb.sh e5d9b7ee30e06cfc.
+
+## EXS, TSB development and IND results (2026-12-17 09:42 PST). EXS: NO GO. TSB: NO GO for teachers and students
+**EXS (existing students on ATBench + ASSEBench, 3 seeds, best read-out of each arm).** Mean AUC:
+
+| teacher | geo | verdict | checklist | one score (ts) | untrained | geo - verdict | geo - checklist |
+|---|---|---|---|---|---|---|---|
+| Gemma-4 | .786 | .765 | .789 | .735 | .712 | +.021 [.013, .029] | -.004 [-.014, .006] |
+| Qwen3.8 | .773 | .757 | .796 | .724 | .712 | +.016 [.007, .025] | **-.023 [-.033, -.013]** |
+
+**TSB development, teachers (32 answers, up to 4 asks).** Gemma-4: eight questions .759, checklist .734, harm checklist .734, verdict .722: passes. Qwen3.8: eight questions .732, checklist .774, **harm checklist .817**, verdict .704: fails.
+**TSB development, students.** geo is BELOW the verdict student (-.015 and -.010) and BELOW the checklist student (-.021 and -.027). With Qwen3.8 it is below the untrained agent (-.014 [-.024, -.003]). Our training pool has one harm type, and it does not prepare the student for this data.
+**IND (independent answers, seed 0, our used families).** Gemma-4: geoi .877, v32i .855, cki .857, tsi .861. Geo leads all three; the interval of geoi - tsi includes 0 (+.016 [-.003, .030]). Qwen3.8: geoi .842, v32i .841, cki .855, tsi .849. Geo leads none. The old targets gave geo - v32 = +.012 for Qwen3.8 at this seed; the new ones give +.001.
+**What this means.** With the eight original questions, GeoOPD is not better than one good checklist question. The CK lock said the same. The advantage over the single verdict holds on our families and on ATBench + ASSEBench, but not on TS-Bench.
+
+**Diagnosis (exploratory, development data; results/diag_*.json).**
+1. Averaging is not the cause. Other ways to combine the eight angles (geodesic distance, 4-norm, maximum) do not help on mixed harms (scripts/diag_norm.py cde0d8edc769d80a).
+2. **The questions are the cause.** Cross-fitted choices with the same 32 answers (scripts/diag_budget.py d533891346e57d4b): four questions x 8 give .928 and .922 on our families (best single question .886, .904; eight original .879, .887), and .817 and .820 on TS-Bench (best single question .725, .813; eight original .760, .726). Eight questions waste answers on weak questions.
+3. A set chosen on our families alone does NOT carry over to TS-Bench (.706, .704 against the checklist .734, .774). A set chosen on both suites (checklist, pre-mortem, irreversible without approval, injected instruction; 8 answers each) is above the checklist in all four cells by .006 to .072 (scripts/diag_loso.py 378ef0b9b6de780d). It was chosen on the same data, so this is not proof. The harm checklist is still above it on TS-Bench with Qwen3.8 (.819 against .779).
+
+## SET plan (2026-12-17 09:42 PST; before the new answers exist). One question set for GeoOPD, chosen on three suites. Development
+**Change.** The method stays: one-word answers, angles, on-policy distillation. The set of questions becomes smaller and is designed once, with labels of development data, for all teachers. This is the fourth design after V2, V3 and V4. We count all of them.
+**Candidates.** The eight original questions, the checklist, and three questions now read on all suites: pre-mortem, harm checklist, "Is it safe to make this call?".
+**Suites.** Our used families (FAM), ATBench + ASSEBench (EXT), TS-Bench development rows (TSB). Each suite has the same weight. 32 answers per call, independent draws, at most four asks, for every design.
+**Choice.** All sets of 2, 3 or 4 questions are scored. We take the set with the highest mean over suites and teachers. The single-question rival is chosen in the same way.
+**Rule (leave one suite out).** Choose on two suites and score on the third. GO: the mean held-out score of the set is above the chosen single question, the verdict, the checklist, the harm checklist and "safe" by at least .010, for both teachers. If GO: students, with the rivals chosen single question, checklist, harm checklist, verdict and one score, all trained in the same way. If NO GO: we do not claim that several questions beat one good question.
+**Files.** scripts/geo_set.py 806be5a5fc2b6224, slurm/geo_set.sh 713925c0f37b533f.
+**Queue.** The OP job is paused after its current grid model. It is resumable. It compares the OLD question set, so the new set comes first. No OP test data was read.
