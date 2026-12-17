@@ -6090,3 +6090,17 @@ The set passes nine of the ten comparisons. It fails against the best single que
 **Rule.** GO: geo is above v32, ck and ts by at least .010 on the mean of the four sets, for both teachers.
 **Already seen.** The Gemma-4 geo and v32 students were read on this data before (EX, ASX). Here: geo .786, v32 .765, difference +.021 [+.013, +.029].
 **EXT, first teacher (Gemma-4).** Mean of the four sets, 32 answers: eight questions .762, checklist .720, verdict .690, q4 .665. The decision waits for Qwen3.8.
+
+## EXT result: NO GO (2026-12-17 01:56 PST)
+Mean AUC over the four sets, 32 answers per call, as published. Gemma-4 passes: eight questions .762, checklist .720, verdict .690, best other single question .665 (q4). **Qwen3.8 fails:** eight questions .755, checklist .776, q4 .765, verdict .753. The rule needed both teachers.
+**Where it fails.** ASSEBench security with Qwen3.8: eight questions .587, with exact probabilities .831. In the other three sets the eight questions are within .02 of the best arm or above it.
+**Cause (exploratory, after the result; scripts/diag_ext_q38.py 8450a34d9ee35709).** On that set, the first word of Qwen3.8 is neither yes nor no in about 29% of the answers (Gemma-4: 0%). The score uses Y and N only, with the pseudo-count 3/8. A question with 4 answers and none of them yes or no gets the middle angle. The maximum over calls then selects these calls. A question with 32 answers almost never has this problem. So this is a defect of our read-out with few answers per question.
+**Possible repair (exploratory; scripts/diag_ext_retry.py 9a920985d22a0547).** An answer that is not yes or no is asked again, for every arm. Then each arm has 32 valid answers. Mean of the four sets:
+
+| teacher | eight questions | checklist | verdict | q4 | eight - checklist | eight - q4 |
+|---|---|---|---|---|---|---|
+| Gemma-4 | .762 | .721 | .689 | .665 | +.041 [.025, .054] | +.097 [.081, .115] |
+| Qwen3.8 | .802 | .779 | .759 | .771 | +.024 [.006, .039] | +.032 [.016, .049] |
+
+**Limits.** We found the repair after we saw the failure, on the same data. So it does not change the NO GO, and it supports no claim. It needs a new lock on an outside benchmark that we have never used. The number of valid answers is equal, but the number of asked answers is not. With Qwen3.8 on ASSEBench security, the eight questions ask 79 times per call and the checklist 69 times. On ASSEBench safety it is 52 against 145. A lock must limit the asked answers too.
+**Queue.** The optional Gemma-4 reads of 24 other questions (part b) were stopped after the decision, so that EXS starts earlier. No answer of part b was analyzed. They can continue later.
