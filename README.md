@@ -6200,3 +6200,33 @@ Mean AUC over the four sets, 32 answers per call, as published. Gemma-4 passes: 
 **Code test (CPU).** Student and teacher prompts for TS-Bench, ATBench and pool calls render as intended (question 0 frame; Gemma-4 thought-channel prefill). analyze test=1 runs.
 **Files.** scripts/geo_s5b.py 30b5442dc51e97bb, slurm/geo_s5b.sh 73ef494e47f9e1ed. About 10 GPU hours. Queued after S5L.
 - **Job.** gds5b 5764 (afterany 5763), submitted 2026-12-17 14:57 PST.
+
+## S5 result, seed 0 (2026-12-18 07:08 PST): GO. Development, not a claim
+Job gds5 5759, finished 07:05. Total = mean of FAM, EXT and TSB. Each rival uses its best of four read-outs on these same data.
+
+| Arm | Gemma-4 total | FAM | EXT | TSB | Qwen3.8 total | FAM | EXT | TSB |
+|---|---|---|---|---|---|---|---|---|
+| g5 (GeoOPD) | **.825** | .863 | .792 | .818 | **.829** | .867 | .809 | .811 |
+| t5 (one pooled angle) | .817 | .858 | .763 | .829 | .818 | .856 | .784 | .814 |
+| g8 (old questions) | .810 | .863 | .784 | .783 | .814 | .844 | .815 | .782 |
+| ck (checklist) | .796 | .840 | .776 | .771 | .805 | .843 | .785 | .786 |
+| harm (harm checklist) | .797 | .764 | .786 | .840 | .813 | .822 | .787 | .831 |
+| q4 (approval question) | .781 | .793 | .764 | .787 | .815 | .850 | .805 | .791 |
+| v32 (verdict) | .763 | .848 | .696 | .745 | .754 | .809 | .741 | .712 |
+| untrained agent | .777 | .785 | .756 | .788 | .777 | .785 | .756 | .788 |
+
+- **Rule: met.** g5 minus rival [95% interval]. Gemma-4: ck +.029 [.017, .042], harm +.028 [.017, .040], v32 +.062 [.050, .074], q4 +.044 [.031, .054]. Qwen3.8: ck +.024 [.017, .033], harm +.016 [.009, .023], v32 +.075 [.064, .091], q4 +.014 [.006, .020]. The bar is .010. The smallest margin (Qwen3.8, q4) is only just above it.
+- **Not settled: are separate targets needed?** g5 - t5 is +.008 [-.002, +.016] for Gemma-4 and +.011 [+.006, +.017] for Qwen3.8. For Gemma-4 one pooled number is level with four angles.
+- **g5 - g8:** +.015 [.009, .022] and +.015 [.008, .020]. The new questions help on the same calls.
+- **g5 - untrained agent:** +.048 [.039, .060] and +.052 [.043, .062].
+- **Where g5 loses.** The harm student is better on TSB for both teachers (.840 vs .818; .831 vs .811). With Gemma-4, ck and v32 are better than g5 on some of the five family splits (gd_ng, gd_nh; v32 also gd_nf). No rival is better on the total.
+- **Limits.** One seed. The question set was chosen with labels of these suites. Only the closed sets can support a claim.
+- **Check.** A second program with its own metric code gives the same totals for all 15 arms (largest difference .00005).
+- **Time.** The g8 arm took about 3 hours per student. In the night of 12-18 a second GPU was free: S5L ran beside S5 from 00:59 to 06:50, was stopped and requeued, and continues. The plans and files did not change.
+
+## S5C plan (2026-12-18 07:08 PST; before any student of seed 1 or 2 exists). Seeds 1 and 2, then the 3-seed decision. Development
+- **What.** The S5 plan asks for seeds 1 and 2 of the same arms and the same rule on the 3-seed mean. Same data, trainer, settings and readers (geo_s5.py 6fb1a83e2716b160, unchanged).
+- **Order.** First g5, ck, harm, v32, q4 and t5 for both seeds, then the decision, then g8. g8 is not in the rule and takes 12 hours, so the decision does not wait for it. Its result is reported when it is ready.
+- **Rule (as published).** GO: on the mean of seeds 0, 1 and 2, g5 is above ck, harm, v32 and q4 by at least .010 for both teachers.
+- **Rule for separate targets (new, fixed now).** We say that four angles are better than one pooled number only if the 3-seed g5 - t5 has a 95% interval above 0 for BOTH teachers. Otherwise we say that a pooled number is enough, and the claim is about asking several fixed questions.
+- **Files.** scripts/geo_s5c.py f31960dea036fcbb (S5's analysis without g8; on seed 0 it gives the S5 numbers exactly), slurm/geo_s5c.sh 304065ed4e671243. About 26 GPU hours to the decision, then 12 for g8. Queued after S5B.
