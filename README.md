@@ -6251,3 +6251,21 @@ Job gds5 5759, finished 07:05. Total = mean of FAM, EXT and TSB. Each rival uses
 - **Change.** One more rival, ckx: the same checklist answers, but an answer that is still missing counts as "no" (not safe). It needs no new answers. g5 does not use this rule; it keeps the parsed ck answers.
 - **Rule, now stricter.** GO_H: g5 is above ck, ckx, harm, v32 and q4 by at least .010.
 - **Files.** scripts/geo_s5h.py b804fc5dbef3561b, slurm/geo_s5h.sh e1b436b26c68978c (these replace the two files of the plan above). The offline tests pass again. About 8 GPU hours.
+- **Jobs.** Full read started 2026-12-18 10:22 PST (hard stop USD 60). Students: gds5h 5776, after S5B. S5C (5775) now runs after gds5h.
+
+## S5L result, seed 0 (2026-12-18 10:53 PST): GO_L. Development, not a claim
+Job gds5l 5763, finished 10:52. The baselines see the teacher's exact answer probabilities. GeoOPD (g5) sees only 32 one-word answers.
+
+| Arm | Gemma-4 total | FAM | EXT | TSB | Qwen3.8 total | FAM | EXT | TSB |
+|---|---|---|---|---|---|---|---|---|
+| g5 (GeoOPD, text answers) | .825 | .863 | .792 | .818 | .829 | .867 | .809 | .811 |
+| lopdv (logit OPD, verdict) | .762 | .853 | .686 | .749 | .758 | .823 | .746 | .707 |
+| lopdck (logit OPD, checklist) | .794 | .833 | .763 | .786 | .813 | .839 | .811 | .788 |
+| wg5 (GeoOPD, exact probabilities) | .829 | .872 | .797 | .818 | .834 | .873 | .809 | .821 |
+
+- **Rule: met.** g5 - lopdv: +.062 [.051, .075] and +.071 [.059, .085]. g5 - lopdck: +.031 [.020, .043] and +.016 [.009, .024].
+- **The gain comes from the questions, not from the black-box access.** With exact probabilities, GeoOPD is a little better: g5 - wg5 is -.004 [-.007, -.001] and -.005 [-.008, -.003]. So 32 sampled answers cost about .005. We claim only that GeoOPD beats logit OPD of ONE question.
+- **Exact probabilities do not help the verdict.** lopdv - v32 is -.001 (Gemma-4) and +.004 (Qwen3.8).
+- **Where g5 does not win.** Qwen3.8 lopdck is level with g5 on EXT (.811 vs .809).
+- **Limits.** One seed, development data. lopdv and lopdck use settings chosen on the old pool.
+- **Use.** As planned, logit OPD enters the final lock as a baseline with 3 seeds.
