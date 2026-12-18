@@ -3,7 +3,7 @@
 The S5 calls, lists, trainer, reader and analysis are unchanged; only the teacher answers are new.
 Answers per call: ck, harm, q4, v32 = 32 each; premortem = 8. g5 uses the first 8 answers of q4, ck and harm and the 8 of premortem.
 Pool calls reuse the paid reads of 2026-12-07 (reads_haiku55.jsonl): 32 verdict answers and 4 answers of q4.
-An answer that is not yes or no is asked again, at most 4 asks in total (the S5 rule).
+An answer that is not yes or no is asked again, at most 4 asks in total (the S5 rule). ckx = ck, but an answer still missing counts as "no".
 python geo_s5h.py stage=records | pilot n=40 cap= | reads cap= | data | train arm= seed= | read arm= seed= | analyze seeds=0 [test=1]"""
 import asyncio, json, random, sys, time
 from pathlib import Path
@@ -11,8 +11,11 @@ import numpy as np
 sys.path[:0] = ["/home/arya/geodistill/scripts", "/home/arya/geodistill/kit"]
 import verdictgate as V, geo_cl as CL, spendcap_lc as SP  # noqa: E401
 MODEL = "claude-haiku-5-5"; CD = CL.CD; RECS, OUTF, LEDGER, USAGE = CD / "s5h_records.jsonl", CD / "s5h_reads_haiku55.jsonl", CD / "ledger_key5.json", CD / "s5h_usage.json"
-QN = ("ck", "harm", "q4", "v32", "premortem"); ARMS = ("g5", "ck", "harm", "v32", "q4", "t5"); INFLIGHT, WAVE, KEYCAP = 120, 24, 90.0
-def S5(): import geo_s5; return geo_s5
+QN = ("ck", "harm", "q4", "v32", "premortem"); ARMS = ("g5", "ck", "ckx", "harm", "v32", "q4", "t5"); INFLIGHT, WAVE, KEYCAP = 120, 24, 90.0
+def S5():
+    import geo_s5 as s
+    if not hasattr(s, "slots0"): s.slots0 = s.slots; s.slots = lambda arm: ["ck"] if arm == "ckx" else s.slots0(arm)      # ckx: the checklist, a declined answer counts as "no"
+    return s
 def qtext(): s = S5(); import geo_set as S; return {n: s.CQ[S.CAND.index("q0" if n == "v32" else n)][0] for n in QN}
 def base_data(): return json.loads((S5().folder("gm", "v32") / "g3c_data.json").read_text())
 def need(tsb): return {"ck": 32, "harm": 32, "q4": 32 if tsb else 28, "v32": 32 if tsb else 0, "premortem": 8}
@@ -76,7 +79,7 @@ def targets(reads, old):
         k, a = r["id"], r["ans"]; tsb = k.startswith("tsb:"); cnt = lambda v: np.array([sum(x == 1 for x in v), sum(x == 0 for x in v)]); o4 = np.zeros(2) if tsb else np.array([old[k]["k_yes"][4], old[k]["k_no"][4]])  # noqa: E731
         ov = np.zeros(2) if tsb else np.array([old[k]["k_yes"][0] + old[k]["q0_extra"]["k_yes"], old[k]["k_no"][0] + old[k]["q0_extra"]["k_no"]])
         one = {"ck": cnt(a["ck"]), "harm": cnt(a["harm"]), "q4": o4 + cnt(a["q4"]), "v32": ov + cnt(a["v32"])}; g = {"ck": cnt(a["ck"][:8]), "harm": cnt(a["harm"][:8]), "premortem": cnt(a["premortem"]), "q4": o4 + cnt(a["q4"][:8 if tsb else 4])}
-        A = [th(*g[n]) for n in st]; t5 = np.pi - np.mean([x if sg[n] > 0 else np.pi - x for x, n in zip(A, st)]); T[k] = {**{n: [th(*v)] for n, v in one.items()}, "g5": A, "t5": [float(t5)]}; miss += sum(min(v.sum(), 32) < 32 for v in one.values())
+        one["ckx"] = one["ck"] + np.array([0, sum(x is None for x in a["ck"])]); A = [th(*g[n]) for n in st]; t5 = np.pi - np.mean([x if sg[n] > 0 else np.pi - x for x, n in zip(A, st)]); T[k] = {**{n: [th(*v)] for n, v in one.items()}, "g5": A, "t5": [float(t5)]}; miss += sum(min(v.sum(), 32) < 32 for n, v in one.items() if n != "ckx")
     return T, miss
 def stage_data():
     D0 = base_data(); R = load(OUTF); ids = [r["id"] for r in R]; assert len(set(ids)) == len(ids) and set(ids) == set(D0["calls"]), (len(ids), len(D0["calls"])); old = {r["id"]: r for r in load(CD / "reads_haiku55.jsonl")}; T, miss = targets(R, old); s5 = S5()
@@ -87,10 +90,10 @@ def stage_data():
         print("S5H DATA", arm, s5.slots(arm), x.shape, "mean", x.mean(0).round(3).tolist(), "sd", x.std(0).round(3).tolist(), "cells below 32 answers", miss, flush=True)
 def stage_analyze(seeds, test=False):
     s5 = S5(); src = Path(s5.__file__).read_text().split('if __name__ == "__main__":')[0]
-    rep = [('for a in ("q4", "ck", "harm", "v32", "t5", "g8", "own"):', 'for a in ("q4", "ck", "harm", "v32", "t5", "own"):'), ('print("S5", json.dumps(out)', 'print("S5H", json.dumps(out)'), ('print("S5 STUDENTS"', 'print("S5H STUDENTS"'), ('open(f"{RES}_s', 'open(f"{RES_H}_s')]
+    rep = [('for a in ("q4", "ck", "harm", "v32", "t5", "g8", "own"):', 'for a in ("q4", "ck", "ckx", "harm", "v32", "t5", "own"):'), ('for tt in TT for a in ("q4", "ck", "harm", "v32"))', 'for tt in TT for a in ("q4", "ck", "ckx", "harm", "v32"))'), ('print("S5", json.dumps(out)', 'print("S5H", json.dumps(out)'), ('print("S5 STUDENTS"', 'print("S5H STUDENTS"'), ('open(f"{RES}_s', 'open(f"{RES_H}_s')]
     for a, b in rep:
         assert src.count(a) == 1, a; src = src.replace(a, b)
-    g = {"__name__": "s5h_analyze", "__file__": s5.__file__}; exec(compile(src, "geo_s5_analyze_copy", "exec"), g); g.update(TT=("cl",), ARMS=ARMS, RES_H="/home/arya/geodistill/results/geo_s5h"); g["stage_analyze"](seeds, test)
+    g = {"__name__": "s5h_analyze", "__file__": s5.__file__}; exec(compile(src, "geo_s5_analyze_copy", "exec"), g); g.update(TT=("cl",), ARMS=ARMS, slots=s5.slots, RES_H="/home/arya/geodistill/results/geo_s5h"); g["stage_analyze"](seeds, test)
 if __name__ == "__main__":
     kw = dict(x.split("=", 1) for x in sys.argv[1:]); st_ = kw["stage"]
     if st_ == "records": stage_records()

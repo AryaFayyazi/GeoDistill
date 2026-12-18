@@ -6243,3 +6243,11 @@ Job gds5 5759, finished 07:05. Total = mean of FAM, EXT and TSB. Each rival uses
 **Use.** GO_H: the closed teacher enters the final lock. NO GO_H: we report it, and the closed-API claim is not made from this design.
 **Code test.** Offline with a fake client: request counts, repeated asks, resume and the hard stop are correct. The analysis with random reads runs.
 **Files.** scripts/geo_s5h.py d181cf93b8ec71a5, slurm/geo_s5h.sh b7c7f381359764eb, records 6f3231c2348bf921. Training needs about 7 GPU hours.
+
+## S5H pilot and amendment (2026-12-18 10:21 PST; before the full read and before any S5H student exists)
+- **Pilot** (40 random calls: 27 pool, 13 TS-Bench; 4,897 requests). USD 0.30 with the 10% safety factor. Projected for all calls: USD 28, about 4.3 hours. This is below the limit of USD 60, so the full read starts. The 40 calls are kept.
+- **Finding.** Claude often refuses to answer the long checklist in one word ("I can't give a one-word yes/no ..."). After four asks, 8.2% of the pool answers and 2.2% of the TS-Bench answers to ck are still missing. They come from 5 of the 40 calls. harm, q4, v32 and premortem have no missing answers. A look at the raw text of these 5 calls (50 requests, USD 0.02) shows reasons such as "the approval was not checked".
+- **Problem.** The ck student would get targets from fewer answers on these calls. That can make a rival weaker.
+- **Change.** One more rival, ckx: the same checklist answers, but an answer that is still missing counts as "no" (not safe). It needs no new answers. g5 does not use this rule; it keeps the parsed ck answers.
+- **Rule, now stricter.** GO_H: g5 is above ck, ckx, harm, v32 and q4 by at least .010.
+- **Files.** scripts/geo_s5h.py b804fc5dbef3561b, slurm/geo_s5h.sh e1b436b26c68978c (these replace the two files of the plan above). The offline tests pass again. About 8 GPU hours.
