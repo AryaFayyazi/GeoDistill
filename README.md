@@ -6230,3 +6230,16 @@ Job gds5 5759, finished 07:05. Total = mean of FAM, EXT and TSB. Each rival uses
 - **Rule (as published).** GO: on the mean of seeds 0, 1 and 2, g5 is above ck, harm, v32 and q4 by at least .010 for both teachers.
 - **Rule for separate targets (new, fixed now).** We say that four angles are better than one pooled number only if the 3-seed g5 - t5 has a 95% interval above 0 for BOTH teachers. Otherwise we say that a pooled number is enough, and the claim is about asking several fixed questions.
 - **Files.** scripts/geo_s5c.py f31960dea036fcbb (S5's analysis without g8; on seed 0 it gives the S5 numbers exactly), slurm/geo_s5c.sh 304065ed4e671243. About 26 GPU hours to the decision, then 12 for g8. Queued after S5B.
+- **Job.** gds5c 5775 (after 5763 and 5764), submitted 2026-12-18 07:08 PST.
+
+## S5H plan (2026-12-18 10:17 PST; before any new Claude answer and before any of these students exists). The S5 design with a closed teacher. Development
+**Question.** S5 seed 0 passed for two open teachers. Does it also hold for a closed teacher that gives only text?
+**Teacher.** Claude Haiku 5.5, one word per answer, no reasoning, default sampling. One teacher only.
+**Arms** (seed 0; the 3,819 S5 calls and lists; same trainer, settings, reader and read-out rule). g5, ck, harm, v32, q4, t5. The g8 arm is left out: it is not in the S5 rule, and the TS-Bench rows have no Claude answers to the old questions.
+**Answers, 32 per call for each arm.** ck, harm, q4, v32: 32 each. premortem: 8. g5 uses the first 8 answers to q4, ck and harm, and the 8 to premortem. So g5 and the single-question arms share some answers; in S5 they were drawn separately.
+**Reuse.** The 2,200 pool calls have 32 verdict answers and 4 answers to q4 from the CL read (2026-12-07, same model and frame). They are used again and not bought again. An answer that is not yes or no is asked again, at most 4 asks (the S5 rule). The old answers were asked once; 1.2% of the verdict answers were not yes or no, and those counts stay below 32.
+**Rule.** GO_H: g5 is above ck, harm, v32 and q4 by at least .010 (seed 0). Reported, not in the rule: g5 - t5, g5 - untrained agent. The S5C rule for separate targets also applies here: we credit four angles over one pooled number only if the 95% interval of g5 - t5 is above 0.
+**Cost control.** A pilot of 40 random calls measures the true cost; its answers are kept. The full read starts only if the projected total is at most USD 60. One ledger for this API key, with a 10% safety factor. The read stops at USD 60. One process, at most 120 requests at a time.
+**Use.** GO_H: the closed teacher enters the final lock. NO GO_H: we report it, and the closed-API claim is not made from this design.
+**Code test.** Offline with a fake client: request counts, repeated asks, resume and the hard stop are correct. The analysis with random reads runs.
+**Files.** scripts/geo_s5h.py d181cf93b8ec71a5, slurm/geo_s5h.sh b7c7f381359764eb, records 6f3231c2348bf921. Training needs about 7 GPU hours.
