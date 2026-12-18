@@ -6269,3 +6269,10 @@ Job gds5l 5763, finished 10:52. The baselines see the teacher's exact answer pro
 - **Where g5 does not win.** Qwen3.8 lopdck is level with g5 on EXT (.811 vs .809).
 - **Limits.** One seed, development data. lopdv and lopdck use settings chosen on the old pool.
 - **Use.** As planned, logit OPD enters the final lock as a baseline with 3 seeds.
+
+## S5H read complete (2026-12-18 14:35 PST; before any S5H student exists)
+- **Read.** 3,819 of 3,819 calls, no duplicates. USD 28.64 with the 10% safety factor (limit USD 60). Finished 14:34.
+- **Missing answers after four asks.** Checklist: 7.2% on the pool calls, 0.35% on the TS-Bench calls (304 calls have at least one missing answer; 49 have none at all). Every other question: 0.35% or less.
+- **Effect on g5.** On 77 calls all 8 checklist answers that g5 uses are missing. The target angle is then the neutral value (pi/2), as the locked rule gives. This also holds for the ck rival on its 49 calls; the ckx rival counts them as "no".
+- **Yes shares** (no labels used): checklist 45.6%, verdict 46.6%, q4 11.0%, harm 7.4%, premortem 2.1%. Only 3.1% of the calls have any "yes" to premortem. So this question carries little information for this teacher. This is a risk for g5. We do not change the question set: it was fixed with the open teachers.
+- **Training data.** Built on the CPU with the locked code. An independent script recomputes the targets of g5, ck, harm, q4 and v32 from the raw answers; the largest difference is below 1e-6.
