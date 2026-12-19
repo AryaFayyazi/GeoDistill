@@ -6384,3 +6384,12 @@ Job gds5h 5776, finished 2026-12-19 08:19. Teacher: Claude Haiku 5.5, one-word a
 **What each result means.** GO_W: the closed teacher enters the final lock with its own question design. We report that S5H failed before it, and that the design was chosen per teacher with labels of the training calls. NO GO: we do not make the closed-API claim from this line of work.
 **Limits.** The labels of the training calls choose the design; no label is used in training. The evaluation rows are used development rows. Only the final test can support a claim.
 **Files.** scripts/geo_s5w.py cd58f85ec0aef448, slurm/geo_s5w.sh 059af31c6e175b7a. About 3.5 GPU hours for step 1.
+
+## S5W design choice (2026-12-19 09:31 PST; before the new student exists): W2
+- **Read.** 1,619 of 1,619 TS-Bench training calls, no duplicates, 40 missing answers of 38,856. Cost USD 2.04 with the 10% safety factor; the total for this key is USD 30.71.
+- **Target AUC on the training calls** (pool / TS-Bench / mean; results/geo_s5w_screen.json f0671c5f0e200f09). W0 .775 / .755 / .765. W1 .786 / .757 / .771. **W2 .823 / .776 / .799.** W3 .821 / .754 / .787. W4 .817 / .775 / .796. W5 .815 / .773 / .794.
+- **Single questions x 32.** Checklist (declined = no) .738, verdict .733, harm .658, approval .560.
+- **Choice by the rule: W2** (the original eight x 2, checklist x 8, harm x 8). It is .034 above W0; the rule needs .010. It is .061 above the best single question.
+- **Limit.** These labels chose the design, so these numbers are optimistic. They describe the teacher signal, not a student.
+- **Check.** A separate script finds each stored target among the values that the raw answers allow, with the same calls and lists as S5H. On at most 74 calls per question, fewer than two answers were stored; these calls use the answers that exist.
+- **Job.** gds5w 5872 trains seed 0 after S5C (5775). S5T and S5D follow.
