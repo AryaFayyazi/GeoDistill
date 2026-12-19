@@ -6297,3 +6297,15 @@ Job gds5b 5764, finished 2026-12-19 01:03. Total = mean of FAM, EXT and TSB.
 - **What the teacher texts contain.** AUC on the training calls (pool / TS-Bench): four written verdicts .788 / .678 (Gemma-4) and .830 / .600 (Qwen3.8); the g5 targets .844 / .805 and .854 / .807. The written verdict is a weaker teacher signal than the question set, so a student of it starts with less.
 - **What we can say.** GeoOPD is better than SeqKD of ONE question (the verdict). This is the same pattern as S5L: the gain comes from the questions. It does not show that one-word answers are better than written text on the SAME questions.
 - **Next.** S5D will test that: SeqKD on the same four questions, read by writing, and SODA with a selected stopping point. The plan is published before any new text or student exists. Text baselines enter the final lock only in their S5D form.
+
+## S5D plan (2026-12-19 01:36 PST; before any text to these questions and before any of these students exists). Text distillation on the SAME questions. Development
+**Question.** S5L and S5B compare GeoOPD with distillation of ONE question. Both say that the gain comes from the questions. If the teacher WRITES about the same four questions, is a student of these texts as good as GeoOPD?
+**Arms** (the S5 calls and lists; seed 0; both teachers).
+- seqkd4: SFT on the teacher's written assessments of the four set questions (q4, ck, premortem, harm). Two per question, 8 per call, at most three sentences each, then "Answer: yes/no". 2 epochs, lr 1e-4, as in S5B. GeoOPD gets 32 one-word answers; this baseline gets several hundred tokens per call.
+- soda4: seqkd4, then DPO (beta 0.1). Chosen = a teacher text; rejected = the untrained student's own text for the same question. Grid: lr {5e-6, 2e-5} x {100, 400} calls. Selection on the 319 validation calls, without labels: the smallest squared angle error to the g5 teacher targets. This corrects the over-trained SODA of S5B.
+**Read-outs.** (a) vr: for each question the student writes, then P(yes) after "Answer:"; the four angles are averaged as for g5. (b) the one-word reads of S5 with the best of four read-outs. All four rows count as rivals.
+**Rule.** GO_D: g5 is above seqkd4, soda4, seqkd4vr and soda4vr by at least .010 for both teachers.
+**What each result means, fixed now.** GO_D: one-word answer shares are a better training signal than written text on the same questions. NO GO_D: we drop that claim. We then report the two methods with their teacher-token cost per call, and the claim stays with the question set.
+**Use.** The text baselines enter the final lock in this form. The old SODA (S5B) is not used as evidence.
+**Code test (CPU).** Prompts of the pool, TS-Bench and ATBench calls render as intended. The cached loss and its gradient match the direct computation on a small random model. The analysis runs on random reads. The job starts with a GPU smoke run.
+**Files.** scripts/geo_s5d.py 64ce678fda3beabc, slurm/geo_s5d.sh ddfd6432bcb4c6d0. About 17 GPU hours.
