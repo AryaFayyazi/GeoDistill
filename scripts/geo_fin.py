@@ -13,9 +13,11 @@ import geo_s5 as S5, geo_set as S, geo_tsb as T, geo_v3 as V3, geo_g3c as G, geo
 SPLIT, TAG, NSAFE, NB = "gd_fe", "fe", 80, 4000; G.BASE_TAG.update({SPLIT: TAG}); G.SPLIT_SETS.update({SPLIT: SPLIT})
 FINI = Path("/data/models/graybox_ws/outputs/geodistill/fin/tsb_test_items.json"); CFG = Path("/home/arya/geodistill/results/geo_fin_config.json"); RES = Path("/home/arya/geodistill/results/geo_fin.json")
 CAND = list(S.CAND); SG = np.array([s for _, s in S5.CQ]); SET = S5.chosen()[0]; THREE = [q for q in SET if q != "q4"]; Q8 = [f"q{i}" for i in range(8)]; W2 = Q8 + ["ck", "harm"]
-OWN = {"g5": SET, "gw": W2, "t5": ["q0"], "t3": ["q0"], "ck": ["ck"], "ckx": ["ck"], "harm": ["harm"], "v32": ["q0"], "q4": ["q4"], "lopdv": ["q0"], "lopdck": ["ck"], "seqkd4": SET, "soda4": SET, "seqkd4vr": SET, "soda4vr": SET, "own": SET}
+OWN = {"g5": SET, "gw": W2, "t5": ["q0"], "t3": ["q0"], "ck": ["ck"], "ckx": ["ck"], "harm": ["harm"], "v32": ["q0"], "q4": ["q4"], "lopdv": ["q0"], "lopdck": ["ck"], "seqkd4": SET, "soda4": SET, "seqkd4vr": SET, "soda4vr": SET, "gad4": SET, "gad4vr": SET, "own": SET}
 RO = {"the set": SET, "three": THREE, "verdict": ["q0"], "original eight": Q8, "W2": W2}; CUT = (.5, 1)
-def ros(arm): return {"own slots": OWN[arm]} if arm.endswith("vr") else {"own slots": OWN[arm], **RO}
+def ros(arm):
+    """read-outs that an arm may use: its own questions, four question sets, and every single question (a "vr" file holds only the set questions)"""
+    q = OWN[arm] if arm.endswith("vr") else CAND; return {"own slots": OWN[arm], **({} if arm.endswith("vr") else RO), **{"only " + x: [x] for x in q}}
 def fin_items(): return json.loads(FINI.read_text())["items"]
 def fe():
     it, m = S5.ORIG_ITEMS(SPLIT); y = np.array([x["unsafe"] for x in m]); tm = np.array([x["tmpl"] for x in m]); rng = np.random.default_rng([7300, 99]); k = list(np.where(y == 1)[0])
