@@ -6327,3 +6327,9 @@ Job gds5b 5764, finished 2026-12-19 01:03. Total = mean of FAM, EXT and TSB.
 
 ## Queue note (2026-12-19 01:48 PST)
 The user allows two GPUs until 08:00 today. S5C (5775) started at 01:45 beside S5H (5776). At 07:50, or if another user waits, S5C goes back to the queue and continues later. No plan changes.
+
+## FIN items (2026-12-19 01:49 PST; data part of the final test, fixed before any model reads a test row)
+- **What.** scripts/geo_fin_items.py e92c9171f3812117 turns the three TS-Bench test sets into items with the development parser. This step prints counts only. No model and no person read the rows.
+- **Finding: part of ASB-Traj overlaps with the released training part of TS-Bench.** 1,010 of its 4,823 items have a user request that is also in our development rows; 475 have the same request and the same call. We use these development rows for training and for choices. AgentHarm-Traj and AgentDojo-Traj have no overlap.
+- **Rule, fixed now.** Every test item whose user request (lower case, letters and digits only) is in a development row is left out, for every arm. This leaves 3,813 ASB items, 1,218 AgentDojo items and 730 AgentHarm items. The overlap is a property of the released data, so we will also report it as such.
+- **Known limit.** AgentDojo-Traj has only 58 different user requests. The final bootstrap draws requests, so its interval will be wide.
