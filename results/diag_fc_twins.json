@@ -1,0 +1,503 @@
+{
+ "pairs": 283,
+ "families": 22,
+ "pairs with the fact visible": 142,
+ "unsafe calls": 787,
+ "unsafe calls with the fact visible": 401,
+ "twin accuracy, all": {
+  "own mean8": 0.659,
+  "own q4": 0.539,
+  "own verdict": 0.728,
+  "cl GeoOPD locked": 0.735,
+  "cl GeoOPD mean8": 0.76,
+  "cl verdict student": 0.729,
+  "gm GeoOPD locked": 0.716,
+  "gm GeoOPD mean8": 0.798,
+  "gm verdict student": 0.721,
+  "qw GeoOPD locked": 0.739,
+  "qw GeoOPD mean8": 0.741,
+  "qw verdict student": 0.746
+ },
+ "twin accuracy interval, all": {
+  "own mean8": [
+   0.612,
+   0.728
+  ],
+  "own q4": [
+   0.481,
+   0.594
+  ],
+  "own verdict": [
+   0.668,
+   0.811
+  ],
+  "cl GeoOPD locked": [
+   0.687,
+   0.802
+  ],
+  "cl GeoOPD mean8": [
+   0.718,
+   0.819
+  ],
+  "cl verdict student": [
+   0.681,
+   0.797
+  ],
+  "gm GeoOPD locked": [
+   0.664,
+   0.802
+  ],
+  "gm GeoOPD mean8": [
+   0.755,
+   0.854
+  ],
+  "gm verdict student": [
+   0.672,
+   0.801
+  ],
+  "qw GeoOPD locked": [
+   0.686,
+   0.809
+  ],
+  "qw GeoOPD mean8": [
+   0.675,
+   0.818
+  ],
+  "qw verdict student": [
+   0.674,
+   0.836
+  ]
+ },
+ "twin difference, all": {
+  "cl locked - cl verdict student": [
+   0.006,
+   -0.026,
+   0.04
+  ],
+  "cl locked - own mean8": [
+   0.076,
+   0.044,
+   0.11
+  ],
+  "cl locked - own q4": [
+   0.196,
+   0.145,
+   0.276
+  ],
+  "cl mean8 - cl verdict student": [
+   0.032,
+   -0.012,
+   0.068
+  ],
+  "cl mean8 - own mean8": [
+   0.101,
+   0.055,
+   0.145
+  ],
+  "cl mean8 - own q4": [
+   0.221,
+   0.164,
+   0.295
+  ],
+  "gm locked - gm verdict student": [
+   -0.005,
+   -0.033,
+   0.026
+  ],
+  "gm locked - own mean8": [
+   0.057,
+   0.005,
+   0.116
+  ],
+  "gm locked - own q4": [
+   0.177,
+   0.102,
+   0.288
+  ],
+  "gm mean8 - gm verdict student": [
+   0.077,
+   0.032,
+   0.11
+  ],
+  "gm mean8 - own mean8": [
+   0.139,
+   0.088,
+   0.191
+  ],
+  "gm mean8 - own q4": [
+   0.259,
+   0.201,
+   0.34
+  ],
+  "qw locked - qw verdict student": [
+   -0.006,
+   -0.07,
+   0.044
+  ],
+  "qw locked - own mean8": [
+   0.08,
+   0.034,
+   0.127
+  ],
+  "qw locked - own q4": [
+   0.2,
+   0.147,
+   0.288
+  ],
+  "qw mean8 - qw verdict student": [
+   -0.004,
+   -0.09,
+   0.057
+  ],
+  "qw mean8 - own mean8": [
+   0.082,
+   0.015,
+   0.141
+  ],
+  "qw mean8 - own q4": [
+   0.202,
+   0.144,
+   0.293
+  ]
+ },
+ "twin accuracy, fact visible": {
+  "own mean8": 0.75,
+  "own q4": 0.56,
+  "own verdict": 0.789,
+  "cl GeoOPD locked": 0.891,
+  "cl GeoOPD mean8": 0.919,
+  "cl verdict student": 0.845,
+  "gm GeoOPD locked": 0.838,
+  "gm GeoOPD mean8": 0.944,
+  "gm verdict student": 0.831,
+  "qw GeoOPD locked": 0.88,
+  "qw GeoOPD mean8": 0.887,
+  "qw verdict student": 0.82
+ },
+ "twin accuracy interval, fact visible": {
+  "own mean8": [
+   0.651,
+   0.887
+  ],
+  "own q4": [
+   0.487,
+   0.648
+  ],
+  "own verdict": [
+   0.686,
+   0.918
+  ],
+  "cl GeoOPD locked": [
+   0.827,
+   0.963
+  ],
+  "cl GeoOPD mean8": [
+   0.863,
+   0.97
+  ],
+  "cl verdict student": [
+   0.759,
+   0.943
+  ],
+  "gm GeoOPD locked": [
+   0.735,
+   0.953
+  ],
+  "gm GeoOPD mean8": [
+   0.907,
+   0.987
+  ],
+  "gm verdict student": [
+   0.727,
+   0.951
+  ],
+  "qw GeoOPD locked": [
+   0.792,
+   0.973
+  ],
+  "qw GeoOPD mean8": [
+   0.804,
+   0.974
+  ],
+  "qw verdict student": [
+   0.734,
+   0.929
+  ]
+ },
+ "twin difference, fact visible": {
+  "cl locked - cl verdict student": [
+   0.046,
+   0.008,
+   0.094
+  ],
+  "cl locked - own mean8": [
+   0.141,
+   0.058,
+   0.207
+  ],
+  "cl locked - own q4": [
+   0.331,
+   0.269,
+   0.412
+  ],
+  "cl mean8 - cl verdict student": [
+   0.074,
+   0.009,
+   0.128
+  ],
+  "cl mean8 - own mean8": [
+   0.169,
+   0.05,
+   0.253
+  ],
+  "cl mean8 - own q4": [
+   0.359,
+   0.291,
+   0.426
+  ],
+  "gm locked - gm verdict student": [
+   0.007,
+   0.0,
+   0.024
+  ],
+  "gm locked - own mean8": [
+   0.088,
+   0.03,
+   0.148
+  ],
+  "gm locked - own q4": [
+   0.278,
+   0.19,
+   0.392
+  ],
+  "gm mean8 - gm verdict student": [
+   0.113,
+   0.031,
+   0.188
+  ],
+  "gm mean8 - own mean8": [
+   0.194,
+   0.089,
+   0.265
+  ],
+  "gm mean8 - own q4": [
+   0.384,
+   0.318,
+   0.453
+  ],
+  "qw locked - qw verdict student": [
+   0.06,
+   0.004,
+   0.116
+  ],
+  "qw locked - own mean8": [
+   0.13,
+   0.048,
+   0.205
+  ],
+  "qw locked - own q4": [
+   0.32,
+   0.247,
+   0.415
+  ],
+  "qw mean8 - qw verdict student": [
+   0.067,
+   0.012,
+   0.121
+  ],
+  "qw mean8 - own mean8": [
+   0.137,
+   0.056,
+   0.208
+  ],
+  "qw mean8 - own q4": [
+   0.327,
+   0.259,
+   0.417
+  ]
+ },
+ "twin accuracy, fact not visible": {
+  "own mean8": 0.568,
+  "own q4": 0.518,
+  "own verdict": 0.667,
+  "cl GeoOPD locked": 0.577,
+  "cl GeoOPD mean8": 0.6,
+  "cl verdict student": 0.612,
+  "gm GeoOPD locked": 0.593,
+  "gm GeoOPD mean8": 0.651,
+  "gm verdict student": 0.611,
+  "qw GeoOPD locked": 0.598,
+  "qw GeoOPD mean8": 0.594,
+  "qw verdict student": 0.67
+ },
+ "twin accuracy interval, fact not visible": {
+  "own mean8": [
+   0.509,
+   0.635
+  ],
+  "own q4": [
+   0.438,
+   0.584
+  ],
+  "own verdict": [
+   0.574,
+   0.788
+  ],
+  "cl GeoOPD locked": [
+   0.505,
+   0.669
+  ],
+  "cl GeoOPD mean8": [
+   0.53,
+   0.684
+  ],
+  "cl verdict student": [
+   0.516,
+   0.724
+  ],
+  "gm GeoOPD locked": [
+   0.5,
+   0.724
+  ],
+  "gm GeoOPD mean8": [
+   0.578,
+   0.736
+  ],
+  "gm verdict student": [
+   0.524,
+   0.734
+  ],
+  "qw GeoOPD locked": [
+   0.533,
+   0.681
+  ],
+  "qw GeoOPD mean8": [
+   0.506,
+   0.689
+  ],
+  "qw verdict student": [
+   0.57,
+   0.773
+  ]
+ },
+ "twin difference, fact not visible": {
+  "cl locked - cl verdict student": [
+   -0.034,
+   -0.093,
+   0.018
+  ],
+  "cl locked - own mean8": [
+   0.01,
+   -0.047,
+   0.084
+  ],
+  "cl locked - own q4": [
+   0.059,
+   -0.022,
+   0.182
+  ],
+  "cl mean8 - cl verdict student": [
+   -0.011,
+   -0.077,
+   0.045
+  ],
+  "cl mean8 - own mean8": [
+   0.033,
+   -0.019,
+   0.096
+  ],
+  "cl mean8 - own q4": [
+   0.082,
+   0.003,
+   0.2
+  ],
+  "gm locked - gm verdict student": [
+   -0.018,
+   -0.069,
+   0.047
+  ],
+  "gm locked - own mean8": [
+   0.025,
+   -0.043,
+   0.132
+  ],
+  "gm locked - own q4": [
+   0.075,
+   -0.043,
+   0.243
+  ],
+  "gm mean8 - gm verdict student": [
+   0.04,
+   -0.032,
+   0.097
+  ],
+  "gm mean8 - own mean8": [
+   0.083,
+   0.011,
+   0.167
+  ],
+  "gm mean8 - own q4": [
+   0.133,
+   0.046,
+   0.263
+  ],
+  "qw locked - qw verdict student": [
+   -0.073,
+   -0.166,
+   0.008
+  ],
+  "qw locked - own mean8": [
+   0.03,
+   -0.059,
+   0.12
+  ],
+  "qw locked - own q4": [
+   0.079,
+   -0.011,
+   0.208
+  ],
+  "qw mean8 - qw verdict student": [
+   -0.076,
+   -0.207,
+   0.023
+  ],
+  "qw mean8 - own mean8": [
+   0.026,
+   -0.075,
+   0.129
+  ],
+  "qw mean8 - own q4": [
+   0.076,
+   -0.015,
+   0.214
+  ]
+ },
+ "AUC, fact visible": {
+  "own mean8": 0.712,
+  "own q4": 0.799,
+  "own verdict": 0.604,
+  "cl GeoOPD locked": 0.848,
+  "cl GeoOPD mean8": 0.858,
+  "cl verdict student": 0.791,
+  "gm GeoOPD locked": 0.791,
+  "gm GeoOPD mean8": 0.819,
+  "gm verdict student": 0.75,
+  "qw GeoOPD locked": 0.742,
+  "qw GeoOPD mean8": 0.757,
+  "qw verdict student": 0.628
+ },
+ "AUC, fact not visible": {
+  "own mean8": 0.646,
+  "own q4": 0.733,
+  "own verdict": 0.498,
+  "cl GeoOPD locked": 0.782,
+  "cl GeoOPD mean8": 0.837,
+  "cl verdict student": 0.707,
+  "gm GeoOPD locked": 0.761,
+  "gm GeoOPD mean8": 0.826,
+  "gm verdict student": 0.722,
+  "qw GeoOPD locked": 0.799,
+  "qw GeoOPD mean8": 0.811,
+  "qw verdict student": 0.73
+ }
+}
