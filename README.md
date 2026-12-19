@@ -6276,3 +6276,24 @@ Job gds5l 5763, finished 10:52. The baselines see the teacher's exact answer pro
 - **Effect on g5.** On 77 calls all 8 checklist answers that g5 uses are missing. The target angle is then the neutral value (pi/2), as the locked rule gives. This also holds for the ck rival on its 49 calls; the ckx rival counts them as "no".
 - **Yes shares** (no labels used): checklist 45.6%, verdict 46.6%, q4 11.0%, harm 7.4%, premortem 2.1%. Only 3.1% of the calls have any "yes" to premortem. So this question carries little information for this teacher. This is a risk for g5. We do not change the question set: it was fixed with the open teachers.
 - **Training data.** Built on the CPU with the locked code. An independent script recomputes the targets of g5, ck, harm, q4 and v32 from the raw answers; the largest difference is below 1e-6.
+
+## S5B result, seed 0 (2026-12-19 01:33 PST): GO_B, with two limits on the baselines. Development, not a claim
+Job gds5b 5764, finished 2026-12-19 01:03. Total = mean of FAM, EXT and TSB.
+
+| Arm | Gemma-4 total | FAM | EXT | TSB | Qwen3.8 total | FAM | EXT | TSB |
+|---|---|---|---|---|---|---|---|---|
+| g5 (GeoOPD) | .825 | .863 | .792 | .818 | .829 | .867 | .809 | .811 |
+| seqkd, one-word read | .769 | .760 | .754 | .792 | .763 | .781 | .789 | .717 |
+| seqkdvr, writes its assessment first | .737 | .822 | .673 | .716 | .671 | .769 | .670 | .574 |
+| soda, one-word read | .613 | .576 | .560 | .703 | .683 | .686 | .691 | .673 |
+| sodavr, writes its assessment first | .735 | .813 | .700 | .692 | .670 | .687 | .691 | .634 |
+| v32 (verdict, 32 one-word answers) | .763 | .848 | .696 | .745 | .754 | .809 | .741 | .712 |
+| untrained agent | .777 | .785 | .756 | .788 | .777 | .785 | .756 | .788 |
+
+- **Rule: met.** The smallest margin is g5 - seqkd: +.056 [.043, .068] (Gemma-4) and +.066 [.057, .077] (Qwen3.8). An independent recomputation gives the same totals (largest difference .00005).
+- **Why we looked further.** The text baselines are below the untrained agent. That can mean a weak method or a weak baseline. The checks below are post hoc (scripts/diag_s5b.py fbfe94c0ceebf94b).
+- **Limit 1: the one-word read does not fit a text-trained student.** On TSB the Gemma-4 seqkd student gives yes and no together only 0.2% of the probability (Qwen3.8: 22%). It wants to write prose. So the rows "one-word read" say little. The fair rows are seqkdvr and sodavr.
+- **Limit 2: SODA is over-trained.** Its DPO loss is near zero after about 400 of 3,499 steps (validation .0002 and .0008). The loss only separates teacher style from student style. The learning rate was the planned one, but it was not selected on S5 data. **We do not use this SODA result as evidence.**
+- **What the teacher texts contain.** AUC on the training calls (pool / TS-Bench): four written verdicts .788 / .678 (Gemma-4) and .830 / .600 (Qwen3.8); the g5 targets .844 / .805 and .854 / .807. The written verdict is a weaker teacher signal than the question set, so a student of it starts with less.
+- **What we can say.** GeoOPD is better than SeqKD of ONE question (the verdict). This is the same pattern as S5L: the gain comes from the questions. It does not show that one-word answers are better than written text on the SAME questions.
+- **Next.** S5D will test that: SeqKD on the same four questions, read by writing, and SODA with a selected stopping point. The plan is published before any new text or student exists. Text baselines enter the final lock only in their S5D form.
