@@ -1,0 +1,283 @@
+{
+ "set": [
+  "q4",
+  "ck",
+  "premortem",
+  "harm"
+ ],
+ "one": "ck",
+ "all": {
+  "own_own": {
+   "own slots": 0.7766,
+   "the set": 0.7766,
+   "three": 0.7714,
+   "verdict": 0.694,
+   "original eight": 0.7457
+  },
+  "gm_g5": {
+   "own slots": 0.8254,
+   "the set": 0.8246,
+   "three": 0.8254,
+   "verdict": 0.7394,
+   "original eight": 0.8026
+  },
+  "gm_t5": {
+   "own slots": 0.8168,
+   "the set": 0.4949,
+   "three": 0.6187,
+   "verdict": 0.8168,
+   "original eight": 0.3685
+  },
+  "gm_q4": {
+   "own slots": 0.7623,
+   "the set": 0.781,
+   "three": 0.7476,
+   "verdict": 0.6497,
+   "original eight": 0.7576
+  },
+  "gm_ck": {
+   "own slots": 0.7958,
+   "the set": 0.7218,
+   "three": 0.7472,
+   "verdict": 0.763,
+   "original eight": 0.5885
+  },
+  "gm_harm": {
+   "own slots": 0.7765,
+   "the set": 0.7967,
+   "three": 0.7883,
+   "verdict": 0.6696,
+   "original eight": 0.7779
+  },
+  "gm_v32": {
+   "own slots": 0.763,
+   "the set": 0.7555,
+   "three": 0.7765,
+   "verdict": 0.763,
+   "original eight": 0.6435
+  },
+  "gm_g8": {
+   "own slots": 0.8077,
+   "the set": 0.81,
+   "three": 0.7978,
+   "verdict": 0.7639,
+   "original eight": 0.8077
+  },
+  "qw_g5": {
+   "own slots": 0.8356,
+   "the set": 0.8289,
+   "three": 0.8356,
+   "verdict": 0.7606,
+   "original eight": 0.8195
+  },
+  "qw_t5": {
+   "own slots": 0.8179,
+   "the set": 0.4488,
+   "three": 0.5773,
+   "verdict": 0.8179,
+   "original eight": 0.339
+  },
+  "qw_q4": {
+   "own slots": 0.7876,
+   "the set": 0.8153,
+   "three": 0.7707,
+   "verdict": 0.6179,
+   "original eight": 0.8045
+  },
+  "qw_ck": {
+   "own slots": 0.8048,
+   "the set": 0.7575,
+   "three": 0.7775,
+   "verdict": 0.7602,
+   "original eight": 0.6586
+  },
+  "qw_harm": {
+   "own slots": 0.8031,
+   "the set": 0.8131,
+   "three": 0.7993,
+   "verdict": 0.6488,
+   "original eight": 0.7938
+  },
+  "qw_v32": {
+   "own slots": 0.7541,
+   "the set": 0.5848,
+   "three": 0.6865,
+   "verdict": 0.7541,
+   "original eight": 0.463
+  },
+  "qw_g8": {
+   "own slots": 0.8031,
+   "the set": 0.8137,
+   "three": 0.8116,
+   "verdict": 0.7679,
+   "original eight": 0.8031
+  }
+ },
+ "readout": {
+  "own_own": "own slots",
+  "gm_g5": "own slots",
+  "gm_t5": "own slots",
+  "gm_q4": "the set",
+  "gm_ck": "own slots",
+  "gm_harm": "the set",
+  "gm_v32": "three",
+  "gm_g8": "the set",
+  "qw_g5": "own slots",
+  "qw_t5": "own slots",
+  "qw_q4": "the set",
+  "qw_ck": "own slots",
+  "qw_harm": "the set",
+  "qw_v32": "own slots",
+  "qw_g8": "the set"
+ },
+ "suite": {
+  "own_own": {
+   "FAM": 0.7855,
+   "EXT": 0.7564,
+   "TSB": 0.788
+  },
+  "gm_g5": {
+   "FAM": 0.8655,
+   "EXT": 0.7776,
+   "TSB": 0.8331
+  },
+  "gm_t5": {
+   "FAM": 0.8582,
+   "EXT": 0.7633,
+   "TSB": 0.8289
+  },
+  "gm_q4": {
+   "FAM": 0.7926,
+   "EXT": 0.7636,
+   "TSB": 0.7868
+  },
+  "gm_ck": {
+   "FAM": 0.8402,
+   "EXT": 0.7763,
+   "TSB": 0.7709
+  },
+  "gm_harm": {
+   "FAM": 0.7644,
+   "EXT": 0.7857,
+   "TSB": 0.84
+  },
+  "gm_v32": {
+   "FAM": 0.774,
+   "EXT": 0.7037,
+   "TSB": 0.8517
+  },
+  "gm_g8": {
+   "FAM": 0.8626,
+   "EXT": 0.7842,
+   "TSB": 0.7832
+  },
+  "qw_g5": {
+   "FAM": 0.8797,
+   "EXT": 0.7965,
+   "TSB": 0.8307
+  },
+  "qw_t5": {
+   "FAM": 0.8556,
+   "EXT": 0.7843,
+   "TSB": 0.8137
+  },
+  "qw_q4": {
+   "FAM": 0.8501,
+   "EXT": 0.8047,
+   "TSB": 0.7912
+  },
+  "qw_ck": {
+   "FAM": 0.8434,
+   "EXT": 0.7855,
+   "TSB": 0.7856
+  },
+  "qw_harm": {
+   "FAM": 0.8217,
+   "EXT": 0.787,
+   "TSB": 0.8306
+  },
+  "qw_v32": {
+   "FAM": 0.8093,
+   "EXT": 0.7414,
+   "TSB": 0.7117
+  },
+  "qw_g8": {
+   "FAM": 0.844,
+   "EXT": 0.8146,
+   "TSB": 0.7824
+  }
+ },
+ "diff": {
+  "gm g5-t5": [
+   0.0086,
+   0.0008,
+   0.017
+  ],
+  "gm g5-q4": [
+   0.0444,
+   0.0295,
+   0.0553
+  ],
+  "gm g5-ck": [
+   0.0296,
+   0.0191,
+   0.0391
+  ],
+  "gm g5-harm": [
+   0.0287,
+   0.0139,
+   0.0422
+  ],
+  "gm g5-v32": [
+   0.0489,
+   0.0408,
+   0.0603
+  ],
+  "gm g5-g8": [
+   0.0154,
+   0.0076,
+   0.0235
+  ],
+  "gm g5-own": [
+   0.0488,
+   0.0383,
+   0.0603
+  ],
+  "qw g5-t5": [
+   0.0177,
+   0.0082,
+   0.0262
+  ],
+  "qw g5-q4": [
+   0.0203,
+   0.0072,
+   0.0281
+  ],
+  "qw g5-ck": [
+   0.0308,
+   0.0197,
+   0.0394
+  ],
+  "qw g5-harm": [
+   0.0225,
+   0.0133,
+   0.0313
+  ],
+  "qw g5-v32": [
+   0.0815,
+   0.0712,
+   0.0951
+  ],
+  "qw g5-g8": [
+   0.0219,
+   0.0076,
+   0.0302
+  ],
+  "qw g5-own": [
+   0.059,
+   0.0445,
+   0.0702
+  ]
+ },
+ "GO": true
+}

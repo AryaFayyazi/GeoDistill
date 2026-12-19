@@ -6309,3 +6309,21 @@ Job gds5b 5764, finished 2026-12-19 01:03. Total = mean of FAM, EXT and TSB.
 **Use.** The text baselines enter the final lock in this form. The old SODA (S5B) is not used as evidence.
 **Code test (CPU).** Prompts of the pool, TS-Bench and ATBench calls render as intended. The cached loss and its gradient match the direct computation on a small random model. The analysis runs on random reads. The job starts with a GPU smoke run.
 **Files.** scripts/geo_s5d.py 64ce678fda3beabc, slurm/geo_s5d.sh ddfd6432bcb4c6d0. About 17 GPU hours.
+
+## S5R plan (2026-12-19 01:48 PST; before any student of seed 1 or 2 is finished and before any score of them). Read-out with three questions, and its pooled twin. Development
+**Why.** We estimated, from the development reads of seed 0, how a final test would go: 48 new families and TS-Bench rows, half the weight each (scripts/diag_s5_power.py ba821aa55aa8f059). g5 is safe against ck, q4 and v32. Against the harm student with Qwen3.8 the interval is above 0 in only about 60% of the draws. The cause is TS-Bench, where the harm student is about .02 better.
+**Diagnosis on seed 0** (scripts/diag_s5_readout.py f12413083cec9154, stored reads only).
+- Nine ways to combine the four angles: none is better than the plain mean by more than .003. The combination rule is not the cause.
+- Each single angle of g5 is worse than the mean of the four (best single: ck, .794 and .809).
+- Without the angle of the approval question (q4) the total is .825 (Gemma-4, as before) and .836 (Qwen3.8, before .829). TSB rises from .818 to .833 and from .811 to .831. This is level with the harm student.
+**The change.** GeoOPD still TRAINS on four questions. The score at test time is the mean risk angle of three: ck, premortem, harm. No student is trained again.
+**Equal terms.** Every rival and the untrained agent may also pick this read-out: best of five, before best of four. Seed 0: g5 is above each of q4, ck, harm and v32 by at least .029 (Gemma-4) and .020 (Qwen3.8) (results/geo_s5r_s0.json).
+**Seed 0 cannot confirm this, because we chose the change on seed 0.** The published S5C rule (four questions, seeds 0, 1, 2) does not change and is reported as it is.
+**Rule (new students, seeds 1 and 2 only).** GO_R: for both teachers, on the mean of seeds 1 and 2, (a) the three-question total is at least the four-question total, and (b) g5 with three questions is above q4, ck, harm and v32 by at least .010. GO_R: the final lock uses three questions. NO GO_R: it uses four.
+**Limit.** The evaluation rows are the same as in seed 0. So GO_R shows that the change is stable over students, not over data. Only the final test can show the second.
+**The pooled twin, t3.** Separate angles let us leave out one question after training. A critic can say: pool the three good questions from the start. So t3 trains on ONE number, the mean risk angle of the same answers to ck, premortem and harm. Seeds 0, 1 and 2, both teachers.
+**Rule for separate angles (stricter than S5C).** We say that separate angles help only if g5 (three questions) is above BOTH t5 and t3 with a 95% interval above 0 on three seeds for both teachers. Otherwise we say that a pooled number is enough. On seed 0, g5 - t5 is +.009 [.001, .017] and +.018 [.008, .026]; this is post hoc.
+**Files.** scripts/geo_s5r.py db49629ca21eb97c, scripts/geo_s5t.py 9268f309eb9e0eac, slurm/geo_s5t.sh 3fe0c2f97705bb9a. About 8 GPU hours for t3. The pooling formula gives the stored t5 targets (largest difference 8e-7).
+
+## Queue note (2026-12-19 01:48 PST)
+The user allows two GPUs until 08:00 today. S5C (5775) started at 01:45 beside S5H (5776). At 07:50, or if another user waits, S5C goes back to the queue and continues later. No plan changes.
