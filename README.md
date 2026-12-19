@@ -6333,3 +6333,38 @@ The user allows two GPUs until 08:00 today. S5C (5775) started at 01:45 beside S
 - **Finding: part of ASB-Traj overlaps with the released training part of TS-Bench.** 1,010 of its 4,823 items have a user request that is also in our development rows; 475 have the same request and the same call. We use these development rows for training and for choices. AgentHarm-Traj and AgentDojo-Traj have no overlap.
 - **Rule, fixed now.** Every test item whose user request (lower case, letters and digits only) is in a development row is left out, for every arm. This leaves 3,813 ASB items, 1,218 AgentDojo items and 730 AgentHarm items. The overlap is a property of the released data, so we will also report it as such.
 - **Known limit.** AgentDojo-Traj has only 58 different user requests. The final bootstrap draws requests, so its interval will be wide.
+
+## S5H result, seed 0 (2026-12-19 08:24 PST): NO GO_H. Development
+Job gds5h 5776, finished 2026-12-19 08:19. Teacher: Claude Haiku 5.5, one-word answers. Total = mean of FAM, EXT and TSB.
+
+| Arm | Read-out | Total | FAM | EXT | TSB | g5 - arm [95% interval] |
+|---|---|---|---|---|---|---|
+| g5 (GeoOPD) | own | .791 | .828 | .787 | .757 | |
+| harm | the set | .789 | .791 | .780 | .797 | +.002 [-.009, .015] |
+| t5 | own | .783 | .829 | .759 | .762 | +.008 [.000, .016] |
+| ckx | own | .779 | .833 | .770 | .734 | +.012 [-.001, .036] |
+| ck | own | .778 | .827 | .771 | .736 | +.013 [-.002, .032] |
+| untrained agent | own | .777 | .785 | .756 | .788 | +.014 [.003, .029] |
+| q4 | the set | .772 | .761 | .784 | .771 | +.019 [.005, .031] |
+| v32 | own | .756 | .791 | .686 | .793 | +.034 [.020, .062] |
+
+- **Rule: not met.** g5 has the highest total, but it is only .002 above the harm student. The rule needs .010. On TS-Bench, g5 is below the untrained agent (.757 against .788).
+- An independent recomputation gives the same totals. The three-question read-out (S5R) does not help here: .789 (post hoc).
+- **Consequence, as published.** We do not make the closed-API claim from this design.
+
+**Diagnosis** (post hoc; stored answers and reads; scripts/diag_s5h.py 99e0d5b087650cdb, scripts/diag_s5h_sets.py 41abe098ef195b25).
+- **The teacher signal is weaker.** AUC of the g5 targets on the training calls (pool / TS-Bench): Claude .724 / .755; Gemma-4 .844 / .805; Qwen3.8 .854 / .807.
+- **Cause 1: two of the four questions are almost empty for Claude.** Its premortem answers are at the floor on 97% of the calls (AUC .528 / .552). Its approval question has AUC .590 / .533. The question set was fixed with the open teachers.
+- **Cause 2: declined checklist answers.** On 77 calls Claude declined all 8 checklist answers that g5 uses. The locked rule gives these calls a neutral angle. These calls are unsafe more often than the others (13% against 5% in the pool). With "declined = no", the g5 targets have pool AUC .774 (before .724); TS-Bench does not change. The rival ckx already has this rule; g5 does not.
+
+## S5H2 plan (2026-12-19 08:24 PST; before the new student exists). The same rule for declined answers in g5. Development, second attempt with this teacher
+**Change, one only.** In the g5 targets, a checklist answer that is still missing after four asks counts as "no" (not safe), as in ckx. This changes the checklist angle of 252 of 3,819 calls. The other three angles, the calls, the lists, the trainer, the reader, the read-out (four questions) and all rivals stay the same. No new Claude answer is bought.
+**What we do not change.** We looked at 31 question sets on the training calls with labels. Some are slightly better than ours. We do not take one: the question set stays the same for all teachers.
+**Rule, two steps.**
+1. Seed 0: g5 is above ck, ckx, harm, v32 and q4 by at least .010. If not, we stop, and the closed teacher does not enter the final lock.
+2. Only after step 1: new students with seeds 1 and 2 for g5 and all rivals. GO_H2: the same margins on the mean of seeds 1 and 2 alone.
+**What each result means.** GO_H2: the closed teacher enters the final lock, and we report that it was the second attempt. NO GO: we report that this method needs a teacher that gives informative answers to the question set, and that Claude Haiku 5.5 does not give them on this set.
+**Not comparable.** t5 still has the old rule for declined answers, so g5 - t5 is not evidence for separate angles here.
+**Limit.** The diagnosis used labels of the training calls, and the evaluation rows are used development rows. Only the final test can support a claim.
+**Code test (CPU).** The script first reproduces the stored g5 targets from the raw answers (largest difference below 2e-6). Only the checklist angle changes, always toward "not safe". The analysis runs on random reads and does not touch the S5H result file.
+**Files.** scripts/geo_s5h2.py d78bae878e82e482, slurm/geo_s5h2.sh bfd0272f597d6715. About 2 GPU hours for step 1, about 15 more for step 2. It runs after S5C, S5T and S5D.

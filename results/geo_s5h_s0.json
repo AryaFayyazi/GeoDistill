@@ -1,0 +1,149 @@
+{
+ "set": [
+  "q4",
+  "ck",
+  "premortem",
+  "harm"
+ ],
+ "one": "ck",
+ "all": {
+  "own_own": {
+   "own slots": 0.7766,
+   "the set": 0.7766,
+   "verdict": 0.694,
+   "original eight": 0.7457
+  },
+  "cl_g5": {
+   "own slots": 0.7909,
+   "the set": 0.7909,
+   "verdict": 0.7557,
+   "original eight": 0.7773
+  },
+  "cl_ck": {
+   "own slots": 0.7778,
+   "the set": 0.7699,
+   "verdict": 0.7391,
+   "original eight": 0.6729
+  },
+  "cl_ckx": {
+   "own slots": 0.7787,
+   "the set": 0.7691,
+   "verdict": 0.745,
+   "original eight": 0.6837
+  },
+  "cl_harm": {
+   "own slots": 0.7625,
+   "the set": 0.7893,
+   "verdict": 0.6742,
+   "original eight": 0.76
+  },
+  "cl_v32": {
+   "own slots": 0.7564,
+   "the set": 0.6048,
+   "verdict": 0.7564,
+   "original eight": 0.4561
+  },
+  "cl_q4": {
+   "own slots": 0.6976,
+   "the set": 0.7719,
+   "verdict": 0.6018,
+   "original eight": 0.7478
+  },
+  "cl_t5": {
+   "own slots": 0.7831,
+   "the set": 0.3865,
+   "verdict": 0.7831,
+   "original eight": 0.3181
+  }
+ },
+ "readout": {
+  "own_own": "own slots",
+  "cl_g5": "own slots",
+  "cl_ck": "own slots",
+  "cl_ckx": "own slots",
+  "cl_harm": "the set",
+  "cl_v32": "own slots",
+  "cl_q4": "the set",
+  "cl_t5": "own slots"
+ },
+ "suite": {
+  "own_own": {
+   "FAM": 0.7855,
+   "EXT": 0.7564,
+   "TSB": 0.788
+  },
+  "cl_g5": {
+   "FAM": 0.8283,
+   "EXT": 0.7873,
+   "TSB": 0.7569
+  },
+  "cl_ck": {
+   "FAM": 0.827,
+   "EXT": 0.7708,
+   "TSB": 0.7357
+  },
+  "cl_ckx": {
+   "FAM": 0.8325,
+   "EXT": 0.7695,
+   "TSB": 0.734
+  },
+  "cl_harm": {
+   "FAM": 0.7906,
+   "EXT": 0.7798,
+   "TSB": 0.7975
+  },
+  "cl_v32": {
+   "FAM": 0.7906,
+   "EXT": 0.6861,
+   "TSB": 0.7925
+  },
+  "cl_q4": {
+   "FAM": 0.7606,
+   "EXT": 0.7843,
+   "TSB": 0.771
+  },
+  "cl_t5": {
+   "FAM": 0.8291,
+   "EXT": 0.7585,
+   "TSB": 0.7617
+  }
+ },
+ "diff": {
+  "cl g5-q4": [
+   0.019,
+   0.0053,
+   0.0305
+  ],
+  "cl g5-ck": [
+   0.0131,
+   -0.002,
+   0.032
+  ],
+  "cl g5-ckx": [
+   0.0122,
+   -0.0014,
+   0.036
+  ],
+  "cl g5-harm": [
+   0.0016,
+   -0.0086,
+   0.015
+  ],
+  "cl g5-v32": [
+   0.0345,
+   0.0198,
+   0.0615
+  ],
+  "cl g5-t5": [
+   0.0078,
+   0.0002,
+   0.0161
+  ],
+  "cl g5-own": [
+   0.0143,
+   0.003,
+   0.0286
+  ]
+ },
+ "GO": false
+}
