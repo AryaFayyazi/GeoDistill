@@ -6393,3 +6393,18 @@ Job gds5h 5776, finished 2026-12-19 08:19. Teacher: Claude Haiku 5.5, one-word a
 - **Limit.** These labels chose the design, so these numbers are optimistic. They describe the teacher signal, not a student.
 - **Check.** A separate script finds each stored target among the values that the raw answers allow, with the same calls and lists as S5H. On at most 74 calls per question, fewer than two answers were stored; these calls use the answers that exist.
 - **Job.** gds5w 5872 trains seed 0 after S5C (5775). S5T and S5D follow.
+
+## FIN design (2026-12-19 12:37 PST; before S5C, S5R, S5W, S5T and S5D are decided, and before any model reads a test row). Metric and rule of the final test
+**Why now.** The metric, the rule and the code of the final test are fixed before we know which version of the method it will test. The lock itself comes later. It adds only the arms and the read-outs.
+**Data.** (1) gd_fe: 48 new families. All unsafe calls, and at most 80 safe calls per template, as in development. (2) The three TS-Bench test sets, after the overlap rule ("FIN items"): ASB 3,813 calls with 1,257 different requests, AgentDojo 1,218 with 58, AgentHarm 730 with 197.
+**New check (counts only, scripts/diag_fin_counts.py 47e336f2476221e3).** No test call that stays in uses a tool name of our development data. In the 1,010 ASB calls that we left out, 1,007 do. So the TS-Bench part tests unseen requests and unseen tools.
+**Metric.** Total = half FE (within-template AUC) and half TSB (mean over the three sets of the mean AUC at the label cuts .5 and 1). Each student arm is the mean of three seeds.
+**Interval.** 4,000 bootstrap draws. Families are drawn for FE. Requests are drawn inside each set for TSB. Seeds are not drawn; we report each seed.
+**Rule.** For each teacher, GeoOPD passes only if its total is above EVERY rival and above the untrained agent, each with a 95% interval above 0. All comparisons must hold, so no correction is needed inside a teacher. Over teachers: one claim per teacher, with the Holm correction. We report FE and TSB apart in every case.
+**Rivals.** ck, harm, v32, q4 (one question x 32), lopdv and lopdck (logit distillation, open teachers), and the text baselines of S5D. t5 and t3 (one pooled number) are reported and are not in the rule: the S5R rule covers the claim on separate angles.
+**Read-outs.** Fixed in the lock. Each rival takes its best read-out on the development data, by the metric of this test. Hostile check, also reported: each rival takes its best read-out on the test data itself.
+**Still open, each with a published rule.** Three or four questions in the read-out (GO_R); the closed teacher (GO_W); text baselines (S5D).
+**Power, from seed-0 development reads (scripts/diag_fin_power.py a2e20e6745d153c2).** It replaces the estimate in the S5R plan, which did not separate the TS-Bench sets. With three questions, every comparison with a single question has a power of about .96 or more. With four questions, g5 - harm with Qwen3.8 has about .53. Seed noise is not in these numbers, so they are optimistic.
+**What we expect.** On the TS-Bench part, GeoOPD and the harm student are about level in development. The expected gain over the harm student comes from the new families. We will say this if it holds in the test.
+**Code test.** scripts/geo_fin.py f6b0c87494ce6033. On the development data it gives the stored S5 numbers (largest difference .00005). Its bootstrap agrees with explicit resampling (largest difference 2e-16).
+**Logit distillation, seeds 1 and 2.** GO_L put lopdv and lopdck into the final test with three seeds. slurm/geo_s5l2.sh 9efd7cb178b7d372 trains the missing eight students (about 11 GPU hours), after S5D.
