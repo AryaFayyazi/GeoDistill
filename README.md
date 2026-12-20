@@ -6447,3 +6447,12 @@ Job gds5h 5776, finished 2026-12-19 08:19. Teacher: Claude Haiku 5.5, one-word a
 - **All 283 pairs.** With the locked read-out, GeoOPD is level with the verdict student (+.006, -.005, -.006).
 **What we learn.** The one-question baseline ranks kinds of calls; it does not see the danger. A part of the AUC gain over the verdict student is also of this kind. The gain on twins is real when the context shows the fact, and it is small with the locked read-outs.
 **Change 2 of the final test.** We also report this accuracy on the new families, for GeoOPD and every rival, for pairs with and without the fact in the context, with family bootstrap intervals. The definition is the one of this script; the read-outs are those of the lock. It is a reported measure and not part of the rule.
+
+## S5W step 1 result (2026-12-19 19:32 PST): GO on seed 0. Development
+- **Result** (results/geo_s5w_s0.json 91264d35ab3614c0). The student of Claude's answers with the new question design (W2) has a total of .807. The first design (S5H) had .791.
+- **Against the rivals** (margin, 95% interval; the rule needs .010 for each): approval +.036 [.015, .051]; checklist +.030 [.021, .042]; checklist with "declined = no" +.029 [.021, .045]; harm +.018 [.009, .030]; verdict x 32 +.051 [.042, .071]. Untrained agent: +.031 [.022, .041].
+- **By benchmark** (families / external / TS-Bench). GeoOPD .864 / .779 / .779. Harm student .791 / .780 / .798. Verdict student .791 / .686 / .793. Untrained agent .786 / .756 / .788.
+- **Weak point.** The gain comes from the families. On TS-Bench, GeoOPD is BELOW the harm student (-.019), the verdict student (-.014) and the untrained agent (-.009). On the external sets it is level with the harm student. TS-Bench is half of the final test.
+- **Limits.** One seed. The intervals resample calls, not training runs. This is the second question design that we tried for Claude; the first one failed. Labels of the training calls chose this design. No claim from this step.
+- **Next, by the rule.** Seeds 1 and 2 for GeoOPD and the five rivals are running. GO_W uses the mean of these two seeds alone.
+- **Two GPUs.** Since 15:35 the jobs run in two lines, with user permission, until another user waits for a GPU. The order of the jobs does not change any rule.
