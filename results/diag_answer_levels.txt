@@ -1,0 +1,15 @@
+claude q4 answers 32.0 mixed 0.142 yes 0.11
+claude ck answers 30.6 mixed 0.26 yes 0.456
+claude premortem answers 8.0 mixed 0.019 yes 0.02
+claude harm answers 31.9 mixed 0.059 yes 0.074
+claude q0 answers 31.7 mixed 0.224 yes 0.434
+gm q4 answers 1.0 mixed 0.902 share in .05-.95 0.047 yes 0.216
+gm ck answers 1.0 mixed 1.0 share in .05-.95 0.086 yes 0.609
+gm premortem answers 1.0 mixed 0.993 share in .05-.95 0.068 yes 0.13
+gm harm answers 1.0 mixed 0.946 share in .05-.95 0.037 yes 0.091
+gm q0 answers 1.0 mixed 0.997 share in .05-.95 0.113 yes 0.676
+qw q4 answers 0.9 mixed 0.893 share in .05-.95 0.385 yes 0.153
+qw ck answers 0.9 mixed 0.999 share in .05-.95 0.693 yes 0.482
+qw premortem answers 0.9 mixed 0.999 share in .05-.95 0.569 yes 0.119
+qw harm answers 0.9 mixed 0.919 share in .05-.95 0.345 yes 0.111
+qw q0 answers 0.9 mixed 0.998 share in .05-.95 0.751 yes 0.43
