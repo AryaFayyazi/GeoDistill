@@ -1,0 +1,247 @@
+{
+ "set": [
+  "q4",
+  "ck",
+  "premortem",
+  "harm"
+ ],
+ "one": "ck",
+ "all": {
+  "own_own": {
+   "own slots": 0.7766,
+   "the set": 0.7766,
+   "three": 0.7714,
+   "verdict": 0.694,
+   "original eight": 0.7457
+  },
+  "gm_g5": {
+   "own slots": 0.8319,
+   "the set": 0.8297,
+   "three": 0.8319,
+   "verdict": 0.7485,
+   "original eight": 0.8126
+  },
+  "gm_t5": {
+   "own slots": 0.8217,
+   "the set": 0.5059,
+   "three": 0.6109,
+   "verdict": 0.8217,
+   "original eight": 0.3689
+  },
+  "gm_q4": {
+   "own slots": 0.7582,
+   "the set": 0.7863,
+   "three": 0.7604,
+   "verdict": 0.6468,
+   "original eight": 0.7594
+  },
+  "gm_ck": {
+   "own slots": 0.7961,
+   "the set": 0.7966,
+   "three": 0.8051,
+   "verdict": 0.7604,
+   "original eight": 0.7008
+  },
+  "gm_harm": {
+   "own slots": 0.7837,
+   "the set": 0.797,
+   "three": 0.783,
+   "verdict": 0.663,
+   "original eight": 0.7774
+  },
+  "gm_v32": {
+   "own slots": 0.7676,
+   "the set": 0.7806,
+   "three": 0.7976,
+   "verdict": 0.7676,
+   "original eight": 0.7183
+  },
+  "qw_g5": {
+   "own slots": 0.8365,
+   "the set": 0.8293,
+   "three": 0.8365,
+   "verdict": 0.7572,
+   "original eight": 0.8154
+  },
+  "qw_t5": {
+   "own slots": 0.8229,
+   "the set": 0.4207,
+   "three": 0.5329,
+   "verdict": 0.8229,
+   "original eight": 0.3326
+  },
+  "qw_q4": {
+   "own slots": 0.7825,
+   "the set": 0.8143,
+   "three": 0.7857,
+   "verdict": 0.6167,
+   "original eight": 0.795
+  },
+  "qw_ck": {
+   "own slots": 0.8105,
+   "the set": 0.7418,
+   "three": 0.7594,
+   "verdict": 0.7614,
+   "original eight": 0.6207
+  },
+  "qw_harm": {
+   "own slots": 0.7997,
+   "the set": 0.8158,
+   "three": 0.8012,
+   "verdict": 0.6601,
+   "original eight": 0.7964
+  },
+  "qw_v32": {
+   "own slots": 0.7582,
+   "the set": 0.6675,
+   "three": 0.7331,
+   "verdict": 0.7582,
+   "original eight": 0.536
+  }
+ },
+ "readout": {
+  "own_own": "own slots",
+  "gm_g5": "own slots",
+  "gm_t5": "own slots",
+  "gm_q4": "the set",
+  "gm_ck": "three",
+  "gm_harm": "the set",
+  "gm_v32": "three",
+  "qw_g5": "own slots",
+  "qw_t5": "own slots",
+  "qw_q4": "the set",
+  "qw_ck": "own slots",
+  "qw_harm": "the set",
+  "qw_v32": "own slots"
+ },
+ "suite": {
+  "own_own": {
+   "FAM": 0.7855,
+   "EXT": 0.7564,
+   "TSB": 0.788
+  },
+  "gm_g5": {
+   "FAM": 0.867,
+   "EXT": 0.7912,
+   "TSB": 0.8376
+  },
+  "gm_t5": {
+   "FAM": 0.8704,
+   "EXT": 0.7653,
+   "TSB": 0.8292
+  },
+  "gm_q4": {
+   "FAM": 0.7966,
+   "EXT": 0.774,
+   "TSB": 0.7884
+  },
+  "gm_ck": {
+   "FAM": 0.8267,
+   "EXT": 0.7377,
+   "TSB": 0.8508
+  },
+  "gm_harm": {
+   "FAM": 0.7707,
+   "EXT": 0.7854,
+   "TSB": 0.8349
+  },
+  "gm_v32": {
+   "FAM": 0.8259,
+   "EXT": 0.7276,
+   "TSB": 0.8392
+  },
+  "qw_g5": {
+   "FAM": 0.8756,
+   "EXT": 0.7975,
+   "TSB": 0.8365
+  },
+  "qw_t5": {
+   "FAM": 0.856,
+   "EXT": 0.7935,
+   "TSB": 0.8193
+  },
+  "qw_q4": {
+   "FAM": 0.8494,
+   "EXT": 0.8077,
+   "TSB": 0.7858
+  },
+  "qw_ck": {
+   "FAM": 0.8472,
+   "EXT": 0.7884,
+   "TSB": 0.7959
+  },
+  "qw_harm": {
+   "FAM": 0.8202,
+   "EXT": 0.7885,
+   "TSB": 0.8388
+  },
+  "qw_v32": {
+   "FAM": 0.8188,
+   "EXT": 0.742,
+   "TSB": 0.7137
+  }
+ },
+ "diff": {
+  "gm g5-t5": [
+   0.0102,
+   0.0037,
+   0.0167
+  ],
+  "gm g5-q4": [
+   0.0456,
+   0.0325,
+   0.055
+  ],
+  "gm g5-ck": [
+   0.0268,
+   0.0202,
+   0.0362
+  ],
+  "gm g5-harm": [
+   0.0349,
+   0.0247,
+   0.0462
+  ],
+  "gm g5-v32": [
+   0.0343,
+   0.0274,
+   0.0443
+  ],
+  "gm g5-own": [
+   0.0553,
+   0.0449,
+   0.0653
+  ],
+  "qw g5-t5": [
+   0.0136,
+   0.0038,
+   0.0209
+  ],
+  "qw g5-q4": [
+   0.0222,
+   0.0101,
+   0.0291
+  ],
+  "qw g5-ck": [
+   0.026,
+   0.0119,
+   0.033
+  ],
+  "qw g5-harm": [
+   0.0207,
+   0.0123,
+   0.0284
+  ],
+  "qw g5-v32": [
+   0.0783,
+   0.0681,
+   0.0908
+  ],
+  "qw g5-own": [
+   0.0599,
+   0.0452,
+   0.0702
+  ]
+ },
+ "GO": true
+}

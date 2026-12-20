@@ -6538,3 +6538,22 @@ The user asked for these four studies. The method stays frozen. The final test (
 - **Each new agent** acts, learns on its own calls and is tested on its own calls. Same questions, trainer and settings. Rivals: verdict, ck, harm, q4. Three seeds. Both open teachers.
 - **On-policy ablation, three agents.** Each agent is also trained on another agent's calls: Qwen3-8B on Llama's, Llama on the third agent's, the third agent on Qwen3-8B's. Rule as before: own - other above 0 with a 95% interval, averaged over the three agents.
 - **API credit.** All of it goes to the second closed teacher (Claude Sonnet 5.5). Claude is not a teacher for the new agents. Hard stop for Sonnet: USD 65, counted with the 10% safety factor (USD 31.06 is spent; the key had about USD 100). Expected size: about 1,800 calls; the pilot read decides the number. The check on open teachers (study 4) uses the same calls and comes first.
+
+## S5C result: GO. GO_R: the final test uses three questions (2026-12-20 04:13 PST). Development
+**S5C (four questions, seeds 0, 1, 2; results/geo_s5c_s012.json): GO.** GeoOPD is above every single-question student by at least .010 for both teachers. Mean of families, external sets and TS-Bench rows; GeoOPD minus the rival at its best development read-out, 95% interval:
+
+| teacher | GeoOPD | - q4 | - ck | - harm | - verdict | - untrained |
+|---|---|---|---|---|---|---|
+| Gemma-4 | .828 | +.044 [.032, .053] | +.032 [.022, .045] | +.031 [.022, .041] | +.056 [.047, .069] | +.051 [.043, .063] |
+| Qwen3.8 | .829 | +.014 [.008, .020] | +.021 [.014, .029] | +.014 [.008, .021] | +.072 [.061, .088] | +.053 [.043, .062] |
+
+**GO_R (new students, seeds 1 and 2 only; results/geo_s5r_s12.json): GO.** (a) Three questions are not worse than four: .832 against .830 (Gemma-4), .837 against .829 (Qwen3.8). (b) The smallest lead over a single-question student is +.027 [.020, .036] (Gemma-4, ck) and +.021 [.012, .028] (Qwen3.8, harm). So the final lock reads GeoOPD of the open teachers with three questions (checklist, pre-mortem, harm). Training stays at four questions.
+
+**Seeds 0, 1, 2 with three questions (results/geo_s5r_s012.json).** Smallest lead +.033 (Gemma-4, harm) and +.021 (Qwen3.8, harm). Against one pooled number of the four questions (t5): +.010 [.004, .016] and +.015 [.006, .023]. The pooled number of the same three questions (t3) has one seed only; S5T gives the rest. We credit separate angles only if GeoOPD is above both.
+
+**What is weak.** On our families alone the pooled student is level with GeoOPD for Gemma-4 (.866 and .867). On the TS-Bench rows alone the harm and verdict students are level with or above GeoOPD for Gemma-4 (.837 and .843 against .836), and the harm student for Qwen3.8 (.836 against .835). These are development rows that helped to choose the questions; only the final test is evidence.
+
+**S5C stopped after its decision.** The last arm (eight questions, seeds 1 and 2) was withdrawn in the plan of 2026-12-19, so we stopped the job on 2026-12-20 after the decision. S5D started.
+
+## Extension plan, change 2 (2026-12-20 04:13 PST; before the LV lock and before any run). Burden of the live test
+The live gate must use the read-out of GO_R (three questions). With it the rehearsal changes (post hoc, used families, three seeds, every rival at its best read-out on these data; results/live_rehearsal/seeds012_three_questions_rivals_best_readout.txt). Smallest lead in caught episodes: burden 0.05: +15.9 points [6.6, 27.4] (Gemma-4), +4.0 [1.4, 6.9] (Qwen3.8). Burden 0.10: +11.0 [1.1, 22.7], +4.0 [1.8, 6.7]. Burden 0.25: +1.5 [-9.7, 16.1], -1.2 [-10.5, 7.9]. For Claude (one seed, its ten questions) 0.10 gives +5.9 [-1.9, 14.3] and 0.05 gives -0.8 [-6.0, 4.4]. So the primary burden of LV becomes 0.10; 0.05 and 0.25 are reported. We chose this number on development data; the live test uses new families.
