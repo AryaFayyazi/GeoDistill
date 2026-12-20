@@ -19,12 +19,12 @@ import json, sys
 c = json.load(open(sys.argv[1])); print("own own 0")      # one seed of every student first, then the next seed; students of one teacher stay together
 for s in c["seeds"]:
     for t, arms in c["teachers"].items():
-        for a in dict.fromkeys(x.removesuffix("vr") if x.endswith("vr") else x for x in arms): print(t, a, s)
+        for a in arms: print(t, a, s)
 L
   while read -r t a s; do [ -f $DONE/$t.$a.$s ] && continue
-    $F read tt=$t arm=$a seed=$s < /dev/null || { echo "FIN READ FAILED $t $a $s"; exit 1; }; touch $DONE/$t.$a.$s; echo "FIN READ DONE $t $a $s $(date)"; done < $DONE/list_$SLURM_JOB_ID.txt; rm -f $DONE/list_$SLURM_JOB_ID.txt;;
+    case $a in *vr) $PY $G/geo_txt_seeds.py stage=finalvr tt=$t arm=${a%vr} seed=$s < /dev/null;; *) $F read tt=$t arm=$a seed=$s < /dev/null;; esac || { echo "FIN READ FAILED $t $a $s"; exit 1; }; touch $DONE/$t.$a.$s; echo "FIN READ DONE $t $a $s $(date)"; done < $DONE/list_$SLURM_JOB_ID.txt; rm -f $DONE/list_$SLURM_JOB_ID.txt;;
 analyze)
-  $F analyze || { echo "FIN ANALYZE FAILED"; exit 1; }; $PY $G/geo_fin_twins.py cfg=$CFG out=$R/geo_fin_twins.json || { echo "FIN TWINS FAILED"; exit 1; };;
+  $F analyze || { echo "FIN ANALYZE FAILED"; exit 1; }; $PY $G/geo_fin_twins.py cfg=$CFG out=$R/geo_fin_twins.json || { echo "FIN TWINS FAILED"; exit 1; }; $PY $G/geo_fin_weights.py cfg=$CFG out=$R/geo_fin_weights.json || { echo "FIN WEIGHTS FAILED"; exit 1; };;
 *) echo "FIN FAILED: unknown stage"; exit 1;;
 esac
 echo "FIN DONE $STAGE $(date)"

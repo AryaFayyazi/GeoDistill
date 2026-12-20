@@ -6491,3 +6491,11 @@ No new question, no new read-out, no new training setting and no new teacher bef
 - **Limits.** One family gives 68 of the 147 pairs. In most families all scores are at 100%. This is not evidence for a claim. The 48 new families decide. We will also report the mean over families and the hostile read-outs there.
 - When the fact is not in the context, GeoOPD is not better than the verdict and checklist students (67% to 69% against 66% to 74%).
 **3. Code of the final test.** slurm/geo_fin.sh 344a67c74b9ef456: it runs only with the locked configuration, it can continue after a stop, it can split the reads over two GPUs, and it refuses a second analysis. No model has read a test row.
+
+## Code of the final test, second part (2026-12-19 20:48 PST; before any model reads a test row). No change of metric, rule or method
+- **Bug fixed** in scripts/geo_fin.py (now f23218c6b4ddb947). The files with the written-answer reads of the text students have twelve places, and the loader expected four. The analysis would have stopped. A synthetic file with twelve places now gives the exact angles. Scores of the other arms do not change.
+- **scripts/geo_txt_seeds.py 3b6c3f473794876a**: seeds 1 and 2 of the chosen text baseline, and its written-answer reads of the test data. It uses the code of S5D and S5G with another seed. The settings are those that seed 0 selected; there is no new search. Not yet run on a GPU.
+- **scripts/geo_fin_weights.py ea9d28a6a8c6787e**: the reported check with borrowed questions and weights.
+- **slurm/geo_fin.sh 8ac3090bc5401546**: now runs these parts too.
+- **Rehearsal on development data** (seed 0, 4,000 draws; read-outs chosen on the same data, so it is optimistic; text baselines missing). The rule holds for all three teachers. Smallest margin with four questions: Gemma-4 +.027 [.014, .047] over logit distillation of the verdict; Qwen3.8 +.013 [.004, .024] over the harm student; Claude +.016 [.002, .041] over the checklist student. On the TS-Bench half alone, GeoOPD is below the harm student with all three teachers, below the verdict student with Gemma-4, and below every rival with Claude.
+- **Borrowed weights, same data.** The margin of Claude over its verdict student falls to +.001 [-.011, .032], and that of Qwen3.8 over logit distillation of the checklist to +.004 [-.005, .015]. All others stay above 0.

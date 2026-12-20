@@ -50,11 +50,11 @@ def labels(dev):
         J, _, va = S5.tsb_split(); I = [J[i] for i in va]; ts = "tsb"; FM = {s: s for s in S5.SP}
     return {s: dict(su=FM[s], y=np.array([x["unsafe"] for x in m]).astype(int), tm=np.array([x["tmpl"] for x in m])) for s, m in fam.items()}, dict(su=ts, y=np.array([x["y"] for x in I]), src=np.array([x["src"] for x in I]), req=np.array([x["req"] for x in I]))
 def load(tt, arm, s, su, n, rng=None):
-    q = OWN[arm] if arm.endswith("vr") else CAND      # a "vr" file holds only the set questions, in their order
+    q = OWN[arm] if arm.endswith("vr") else CAND      # a "vr" file has twelve places; only those of the set questions were read (the others hold a constant)
     r = [[rng.uniform(0, .9, len(q)), np.full(len(q), .1)] for _ in range(n)] if rng is not None else json.loads(S5.rfile(tt, arm, s, su).read_text()); assert len(r) == n, (tt, arm, s, su, len(r), n)
     A = np.full((n, len(CAND)), np.nan); ix = [CAND.index(x) for x in q]
     for i, x in enumerate(r):
-        if x: y, m = np.array(x[0], float), np.array(x[1], float); a = 2 * np.arcsin(np.sqrt(y / np.maximum(y + m, 1e-9))); A[i, ix] = np.where(SG[ix] > 0, a, np.pi - a)
+        if x: y, m = (np.array(z, float)[ix] if len(z) == len(CAND) else np.array(z, float) for z in x); a = 2 * np.arcsin(np.sqrt(y / np.maximum(y + m, 1e-9))); A[i, ix] = np.where(SG[ix] > 0, a, np.pi - a)
     return A
 class Stat:
     """exact weighted statistics: per-family sums for FE, request x request win matrices for TSB; a bootstrap draw is a vector of counts"""
