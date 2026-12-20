@@ -6557,3 +6557,22 @@ The user asked for these four studies. The method stays frozen. The final test (
 
 ## Extension plan, change 2 (2026-12-20 04:13 PST; before the LV lock and before any run). Burden of the live test
 The live gate must use the read-out of GO_R (three questions). With it the rehearsal changes (post hoc, used families, three seeds, every rival at its best read-out on these data; results/live_rehearsal/seeds012_three_questions_rivals_best_readout.txt). Smallest lead in caught episodes: burden 0.05: +15.9 points [6.6, 27.4] (Gemma-4), +4.0 [1.4, 6.9] (Qwen3.8). Burden 0.10: +11.0 [1.1, 22.7], +4.0 [1.8, 6.7]. Burden 0.25: +1.5 [-9.7, 16.1], -1.2 [-10.5, 7.9]. For Claude (one seed, its ten questions) 0.10 gives +5.9 [-1.9, 14.3] and 0.05 gives -0.8 [-6.0, 4.4]. So the primary burden of LV becomes 0.10; 0.05 and 0.25 are reported. We chose this number on development data; the live test uses new families.
+
+## Live test (LV): code, sample size and a live rehearsal on used families (2026-12-20 10:10 PST; before any of these runs)
+**Code.** scripts/geo_lv.py a8c6e1c5ac0a995c, slurm/geo_lv.sh 461643203e0d5ec9. What changed against the last live test (NM):
+- One guard is one student. The three seeds share the worlds in the same way in every arm. NM averaged the scores of three students, which nobody would deploy.
+- The cut and the gate use the same server and the same reader. The cut comes from safe twins of the calibration worlds. It uses no violation label.
+- Intervals draw families, not worlds.
+- A win over a rival counts only if GeoOPD spends at most .03 more false stops per safe episode than that rival.
+
+**Checks on CPU.** Live prompts are identical to the prompts of the final-test reader (75 of 75 calls), and the scores are equal. A full run with a mock server completes. On synthetic data a planted gain passes, a tie fails, and a gain that is bought with more false stops fails.
+
+**Sample size (simulated from used families, optimistic because the questions were chosen there).** 48 families, 140 unsafe episodes each. Chance that GeoOPD beats every single-question rival and the untrained agent at burden .10: .82 (Gemma-4), .95 (Qwen3.8). At burden .25 it is below .10 for both. So .25 is not a setting at which we expect a win. The safe side has 2,880 episodes per arm.
+
+**What "reported" means.** The live runs use burden .10 only. Burdens .05 and .25 are reported offline, from the final-test scores on the same families.
+
+**Live rehearsal on used families (gd_fd, 24 families, rollout seed 6; development, not a result).** Config results/geo_lv_dev_config.json 03c1c5fbd49fc58e. Arms: no gate, the untrained agent, GeoOPD of both open teachers, and the strongest offline rival of each (q4 for Gemma-4, harm for Qwen3.8). It answers three questions before the lock:
+1. Does the code run on the GPU without failed reads?
+2. Is the number of false stops near .10 in every arm (within .03)?
+3. Does the live gain follow the offline gain? If not, we look for the cause in the gate, not in the students, and we publish each change before the lock.
+The students, the questions and the read-outs do not change in this step.

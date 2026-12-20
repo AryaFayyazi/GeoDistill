@@ -1,0 +1,40 @@
+{
+ "B": 0.1,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "teachers": {
+  "gm": [
+   "g5",
+   "q4"
+  ],
+  "qw": [
+   "g5",
+   "harm"
+  ]
+ },
+ "readout": {
+  "own_own": "own slots",
+  "gm_g5": "three",
+  "gm_v32": "three",
+  "gm_q4": "only premortem",
+  "qw_g5": "three",
+  "qw_v32": "only ck",
+  "qw_harm": "the set"
+ },
+ "development catch": {
+  "gm": {
+   "ck": 0.1854,
+   "harm": 0.3006,
+   "q4": 0.3284
+  },
+  "qw": {
+   "ck": 0.1614,
+   "harm": 0.3172,
+   "q4": 0.2556
+  }
+ },
+ "note": "development rehearsal on gd_fd: GeoOPD and the strongest offline rival of each open teacher"
+}
