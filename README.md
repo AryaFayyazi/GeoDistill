@@ -6602,3 +6602,9 @@ The students, the questions and the read-outs do not change in this step.
 **Money.** Own meter with the Sonnet 5.5 rates, times 1.1, on the ledger of this key. Hard stop for the pilot: USD 1.5. Hard stop for all Sonnet work: USD 65 (ledger 96.06).
 **Code test (CPU, fake client).** Same words as the frame for 24 calls x 11 questions; two cache marks; the meter equals the hand computation; a cap below the ledger stops before any request.
 **What comes next.** The full CT2 plan (design choice on training calls, rivals at equal cost, the check with the open teachers on the same calls, read-outs, test, rule) is published with the final lock.
+
+## AG3b note: code for the next candidates (2026-12-20 12:25 PST; before they run)
+- **Templates.** Granite-3.3's own chat template never shows an earlier tool call of the assistant, so the agent would not see its own calls. Apertus's own template fails on OpenAI-form tools and on dict arguments, which vLLM sends. We give each a corrected copy: templates/granite33_tools.jinja b6e09c0e05285520 shows the calls as <|tool_call|>[{name, arguments}] (the format of the model card); templates/apertus8b_tools.jinja 4b6ee40870083756 takes both forms. CPU test: a conversation without tool calls gives the same prompt as the original template; with a call, the call is shown; vLLM's parsers find calls in each model's format.
+- **Files.** scripts/geo_ag3b_roll.py ec74089824ac405f, scripts/geo_ag3b_pilot.py e7202644ff23a1df, slurm/geo_ag3b_pilot.sh 848a74acbd48c00d. Sampling: temperature 0.7, top_p 1.0 (neither model sets values; the fallback of the first pilot).
+- **Smoke test** (20 episodes per candidate): it fails if more than 2 first turns look like a tool call that the parser did not find, or more than 2 episodes end with a server error. On Mistral's old file it fails, as it should.
+- **Rule.** Unchanged: the published limits; Granite first, then Apertus; the first that passes is the third agent.
