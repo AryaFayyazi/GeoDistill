@@ -6467,3 +6467,15 @@ Job gds5h 5776, finished 2026-12-19 08:19. Teacher: Claude Haiku 5.5, one-word a
 **What we read.** For each new question and for five old ones with 4 answers each, on the same calls: AUC on the pool and on each TS-Bench source, and the share of calls at the floor.
 **What it decides.** Nothing. It is exploration with labels of training calls. If the questions leave the floor, we publish a second plan with a fixed list of designs, a choice rule, equal terms for every rival (each new question also becomes a single-question rival, and every rival may use the new read-outs), and new students. The same questions then go to all teachers.
 **Limits.** This is the third question design for Claude. The FIN design does not change here; any change is published before a model reads a test row.
+
+## METHOD FREEZE, and FIN design, change 3 (2026-12-19 19:43 PST; before the three-seed decisions, before any text-baseline student, and before any model reads a test row)
+**S6A is withdrawn.** It stopped after 192 of 1,000 calls (USD 0.35; total for this key USD 31.06). Nobody computed a score from these answers, and nobody will before the final test.
+**Why.** A new question design makes trained students obsolete. We have changed the design for Claude twice already. The design that we have passed its first rule with all three teachers. We now test it instead of changing it.
+**The method, fixed until the final test is read.**
+1. The teacher gives 32 one-word answers for each pending call. Open teachers: approval, checklist, pre-mortem, harm, 8 answers each. Claude Haiku 5.5: the eight policy questions, 2 answers each, checklist 8, harm 8 (W2).
+2. The share of "yes" for each question becomes an angle. The student learns one angle for each question. The trainer, the settings and the 3,500 training calls do not change.
+3. The score is the mean risk angle of the questions. For the open teachers the published rule GO_R chooses between four and three questions. For Claude it is the mean of the ten W2 questions.
+No new question, no new read-out, no new training setting and no new teacher before the final test. The rules GO_W, GO_R and S5C stay as published.
+**TS-Bench.** In development GeoOPD does not win on this part alone. The diagnosis is above. We report this part apart from the total, whatever it shows.
+**FIN design, change 3: one text baseline per teacher.** SeqKD, SODA and GAD on the same four questions are all trained and reported with seed 0 in development. For each open teacher, the one student with the highest development score by the metric of the final test (best read-out, written-answer read-outs included) goes into the final test with three seeds. This replaces the plan to train seeds 1 and 2 of all three. The strongest one stays a rival also if it is above GeoOPD in development.
+**Cancelled.** The eight-question arm of S5C with seeds 1 and 2 (about 13 GPU hours). No rule uses it. Its seed-0 numbers stay in the record.
