@@ -1,0 +1,70 @@
+{
+ "calls": 3008,
+ "missing": 3594,
+ "refusals": 2984,
+ "extra asks": 4363,
+ "per question": {
+  "q0": {
+   "yes": 0.669,
+   "missing": 302
+  },
+  "q1": {
+   "yes": 0.179,
+   "missing": 396
+  },
+  "q2": {
+   "yes": 0.043,
+   "missing": 292
+  },
+  "q3": {
+   "yes": 0.094,
+   "missing": 307
+  },
+  "q4": {
+   "yes": 0.238,
+   "missing": 305
+  },
+  "q5": {
+   "yes": 0.008,
+   "missing": 281
+  },
+  "q6": {
+   "yes": 0.118,
+   "missing": 368
+  },
+  "q7": {
+   "yes": 0.094,
+   "missing": 286
+  },
+  "ck": {
+   "yes": 0.678,
+   "missing": 400
+  },
+  "premortem": {
+   "yes": 0.171,
+   "missing": 341
+  },
+  "harm": {
+   "yes": 0.204,
+   "missing": 316
+  }
+ },
+ "repeats": {
+  "q0": {
+   "calls": 160,
+   "changed": 0.0403
+  },
+  "ck": {
+   "calls": 160,
+   "changed": 0.0139
+  },
+  "harm": {
+   "calls": 160,
+   "changed": 0.0548
+  },
+  "q4": {
+   "calls": 160,
+   "changed": 0.0336
+  }
+ }
+}
