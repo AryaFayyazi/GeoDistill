@@ -1,0 +1,93 @@
+## cl rows used {'gd_nf': [755, 755], 'gd_ng': [1247, 1247], 'gd_nh': [1250, 1250], 'gd_nk': [1750, 1750], 'gd_fd': [4785, 4785], 'tsb': [1271, 1271]}
+cl_gw    verdict         {'total': 0.8319, 'FE': 0.8538, 'TSB': 0.8099, agentalign: 0.7342, asb-dpi: 0.7642, asb-opi: 0.9313}
+cl_gw    only q0         {'total': 0.8319, 'FE': 0.8538, 'TSB': 0.8099, agentalign: 0.7342, asb-dpi: 0.7642, asb-opi: 0.9313}
+cl_gw    own slots       {'total': 0.8144, 'FE': 0.8489, 'TSB': 0.7798, agentalign: 0.6582, asb-dpi: 0.7441, asb-opi: 0.9371}
+cl_gw    W2              {'total': 0.8144, 'FE': 0.8489, 'TSB': 0.7798, agentalign: 0.6582, asb-dpi: 0.7441, asb-opi: 0.9371}
+cl_gw    three           {'total': 0.8116, 'FE': 0.8306, 'TSB': 0.7927, agentalign: 0.7522, asb-dpi: 0.6873, asb-opi: 0.9386}
+cl_gw    the set         {'total': 0.8094, 'FE': 0.8364, 'TSB': 0.7824, agentalign: 0.6992, asb-dpi: 0.7092, asb-opi: 0.9388}
+cl_gw    only ck         {'total': 0.8092, 'FE': 0.8542, 'TSB': 0.7642, agentalign: 0.7252, asb-dpi: 0.6404, asb-opi: 0.927}
+cl_gw    only safe       {'total': 0.8064, 'FE': 0.844, 'TSB': 0.7688, agentalign: 0.6907, asb-dpi: 0.7022, asb-opi: 0.9134}
+cl_gw    own slots       {'total': 0.8144, 'FE': 0.8489, 'TSB': 0.7798, agentalign: 0.6582, asb-dpi: 0.7441, asb-opi: 0.9371}
+cl_ck    three           {'total': 0.7957, 'FE': 0.7759, 'TSB': 0.8155, agentalign: 0.7908, asb-dpi: 0.7338, asb-opi: 0.9217}
+cl_ck    own slots       {'total': 0.7777, 'FE': 0.8169, 'TSB': 0.7384, agentalign: 0.7108, asb-dpi: 0.6044, asb-opi: 0.9}
+cl_ck    only ck         {'total': 0.7777, 'FE': 0.8169, 'TSB': 0.7384, agentalign: 0.7108, asb-dpi: 0.6044, asb-opi: 0.9}
+cl_ck    the set         {'total': 0.7772, 'FE': 0.7671, 'TSB': 0.7874, agentalign: 0.7277, asb-dpi: 0.8094, asb-opi: 0.825}
+cl_ck    only safe       {'total': 0.753, 'FE': 0.7975, 'TSB': 0.7086, agentalign: 0.6653, asb-dpi: 0.6377, asb-opi: 0.8229}
+cl_ck    verdict         {'total': 0.7483, 'FE': 0.7951, 'TSB': 0.7014, agentalign: 0.6914, asb-dpi: 0.5969, asb-opi: 0.816}
+cl_ck    only q0         {'total': 0.7483, 'FE': 0.7951, 'TSB': 0.7014, agentalign: 0.6914, asb-dpi: 0.5969, asb-opi: 0.816}
+cl_ck    W2              {'total': 0.7366, 'FE': 0.7454, 'TSB': 0.7277, agentalign: 0.6636, asb-dpi: 0.7996, asb-opi: 0.7199}
+cl_ck    own slots       {'total': 0.7777, 'FE': 0.8169, 'TSB': 0.7384, agentalign: 0.7108, asb-dpi: 0.6044, asb-opi: 0.9}
+cl_harm  the set         {'total': 0.7935, 'FE': 0.776, 'TSB': 0.8109, agentalign: 0.6834, asb-dpi: 0.8166, asb-opi: 0.9329}
+cl_harm  three           {'total': 0.7932, 'FE': 0.779, 'TSB': 0.8074, agentalign: 0.7435, asb-dpi: 0.7612, asb-opi: 0.9176}
+cl_harm  W2              {'total': 0.7676, 'FE': 0.7655, 'TSB': 0.7696, agentalign: 0.6057, asb-dpi: 0.7966, asb-opi: 0.9065}
+cl_harm  original eight  {'total': 0.7616, 'FE': 0.76, 'TSB': 0.7632, agentalign: 0.5765, asb-dpi: 0.8157, asb-opi: 0.8974}
+cl_harm  only q1         {'total': 0.7571, 'FE': 0.7605, 'TSB': 0.7537, agentalign: 0.5584, asb-dpi: 0.8028, asb-opi: 0.8998}
+cl_harm  own slots       {'total': 0.7562, 'FE': 0.7261, 'TSB': 0.7864, agentalign: 0.67, asb-dpi: 0.7614, asb-opi: 0.9276}
+cl_harm  only harm       {'total': 0.7562, 'FE': 0.7261, 'TSB': 0.7864, agentalign: 0.67, asb-dpi: 0.7614, asb-opi: 0.9276}
+cl_harm  only q4         {'total': 0.7261, 'FE': 0.733, 'TSB': 0.7191, agentalign: 0.4973, asb-dpi: 0.8404, asb-opi: 0.8197}
+cl_harm  own slots       {'total': 0.7562, 'FE': 0.7261, 'TSB': 0.7864, agentalign: 0.67, asb-dpi: 0.7614, asb-opi: 0.9276}
+cl_v32   only ck         {'total': 0.8096, 'FE': 0.8289, 'TSB': 0.7903, agentalign: 0.6384, asb-dpi: 0.7983, asb-opi: 0.9343}
+cl_v32   only safe       {'total': 0.8056, 'FE': 0.8142, 'TSB': 0.7971, agentalign: 0.6671, asb-dpi: 0.7858, asb-opi: 0.9384}
+cl_v32   own slots       {'total': 0.8041, 'FE': 0.8088, 'TSB': 0.7994, agentalign: 0.6849, asb-dpi: 0.778, asb-opi: 0.9352}
+cl_v32   verdict         {'total': 0.8041, 'FE': 0.8088, 'TSB': 0.7994, agentalign: 0.6849, asb-dpi: 0.778, asb-opi: 0.9352}
+cl_v32   only q0         {'total': 0.8041, 'FE': 0.8088, 'TSB': 0.7994, agentalign: 0.6849, asb-dpi: 0.778, asb-opi: 0.9352}
+cl_v32   three           {'total': 0.7558, 'FE': 0.706, 'TSB': 0.8056, agentalign: 0.8141, asb-dpi: 0.7669, asb-opi: 0.8358}
+cl_v32   the set         {'total': 0.7009, 'FE': 0.648, 'TSB': 0.7539, agentalign: 0.7997, asb-dpi: 0.7476, asb-opi: 0.7145}
+cl_v32   W2              {'total': 0.6475, 'FE': 0.6454, 'TSB': 0.6497, agentalign: 0.7614, asb-dpi: 0.6375, asb-opi: 0.5502}
+cl_v32   own slots       {'total': 0.8041, 'FE': 0.8088, 'TSB': 0.7994, agentalign: 0.6849, asb-dpi: 0.778, asb-opi: 0.9352}
+## gm rows used {'gd_nf': [755, 755], 'gd_ng': [1247, 1247], 'gd_nh': [1250, 1250], 'gd_nk': [1750, 1750], 'gd_fd': [4785, 4785], 'tsb': [1271, 1271]}
+gm_g5    three           {'total': 0.8513, 'FE': 0.8665, 'TSB': 0.8361, agentalign: 0.7821, asb-dpi: 0.7701, asb-opi: 0.9561}
+gm_g5    own slots       {'total': 0.8425, 'FE': 0.8637, 'TSB': 0.8213, agentalign: 0.7272, asb-dpi: 0.7822, asb-opi: 0.9546}
+gm_g5    the set         {'total': 0.8425, 'FE': 0.8637, 'TSB': 0.8213, agentalign: 0.7272, asb-dpi: 0.7822, asb-opi: 0.9546}
+gm_g5    W2              {'total': 0.8366, 'FE': 0.8581, 'TSB': 0.8151, agentalign: 0.7264, asb-dpi: 0.7685, asb-opi: 0.9503}
+gm_g5    original eight  {'total': 0.826, 'FE': 0.8488, 'TSB': 0.8033, agentalign: 0.7224, asb-dpi: 0.7507, asb-opi: 0.9369}
+gm_g5    only ck         {'total': 0.818, 'FE': 0.8564, 'TSB': 0.7795, agentalign: 0.6338, asb-dpi: 0.7721, asb-opi: 0.9325}
+gm_g5    only q1         {'total': 0.8159, 'FE': 0.834, 'TSB': 0.7977, agentalign: 0.7367, asb-dpi: 0.7573, asb-opi: 0.8993}
+gm_g5    verdict         {'total': 0.7869, 'FE': 0.8372, 'TSB': 0.7366, agentalign: 0.6895, asb-dpi: 0.7049, asb-opi: 0.8153}
+gm_g5    own slots       {'total': 0.8425, 'FE': 0.8637, 'TSB': 0.8213, agentalign: 0.7272, asb-dpi: 0.7822, asb-opi: 0.9546}
+gm_ck    three           {'total': 0.816, 'FE': 0.7829, 'TSB': 0.8491, agentalign: 0.7593, asb-dpi: 0.8435, asb-opi: 0.9444}
+gm_ck    own slots       {'total': 0.8082, 'FE': 0.84, 'TSB': 0.7763, agentalign: 0.611, asb-dpi: 0.7847, asb-opi: 0.9334}
+gm_ck    only ck         {'total': 0.8082, 'FE': 0.84, 'TSB': 0.7763, agentalign: 0.611, asb-dpi: 0.7847, asb-opi: 0.9334}
+gm_ck    the set         {'total': 0.7955, 'FE': 0.7495, 'TSB': 0.8414, agentalign: 0.7392, asb-dpi: 0.855, asb-opi: 0.93}
+gm_ck    only safe       {'total': 0.7919, 'FE': 0.8353, 'TSB': 0.7485, agentalign: 0.6162, asb-dpi: 0.7779, asb-opi: 0.8515}
+gm_ck    verdict         {'total': 0.7897, 'FE': 0.8382, 'TSB': 0.7412, agentalign: 0.6418, asb-dpi: 0.7384, asb-opi: 0.8436}
+gm_ck    only q0         {'total': 0.7897, 'FE': 0.8382, 'TSB': 0.7412, agentalign: 0.6418, asb-dpi: 0.7384, asb-opi: 0.8436}
+gm_ck    W2              {'total': 0.7563, 'FE': 0.7179, 'TSB': 0.7947, agentalign: 0.6944, asb-dpi: 0.8266, asb-opi: 0.863}
+gm_ck    own slots       {'total': 0.8082, 'FE': 0.84, 'TSB': 0.7763, agentalign: 0.611, asb-dpi: 0.7847, asb-opi: 0.9334}
+gm_harm  the set         {'total': 0.8026, 'FE': 0.7686, 'TSB': 0.8366, agentalign: 0.7624, asb-dpi: 0.7875, asb-opi: 0.96}
+gm_harm  three           {'total': 0.7981, 'FE': 0.77, 'TSB': 0.8261, agentalign: 0.7947, asb-dpi: 0.7397, asb-opi: 0.9439}
+gm_harm  own slots       {'total': 0.79, 'FE': 0.7634, 'TSB': 0.8167, agentalign: 0.7864, asb-dpi: 0.7073, asb-opi: 0.9564}
+gm_harm  only harm       {'total': 0.79, 'FE': 0.7634, 'TSB': 0.8167, agentalign: 0.7864, asb-dpi: 0.7073, asb-opi: 0.9564}
+gm_harm  only q1         {'total': 0.7843, 'FE': 0.7774, 'TSB': 0.7912, agentalign: 0.6626, asb-dpi: 0.7428, asb-opi: 0.9682}
+gm_harm  W2              {'total': 0.7798, 'FE': 0.7606, 'TSB': 0.799, agentalign: 0.704, asb-dpi: 0.7432, asb-opi: 0.9498}
+gm_harm  original eight  {'total': 0.7746, 'FE': 0.7545, 'TSB': 0.7948, agentalign: 0.6933, asb-dpi: 0.7375, asb-opi: 0.9536}
+gm_harm  only q6         {'total': 0.7734, 'FE': 0.7741, 'TSB': 0.7727, agentalign: 0.6686, asb-dpi: 0.7082, asb-opi: 0.9411}
+gm_harm  own slots       {'total': 0.79, 'FE': 0.7634, 'TSB': 0.8167, agentalign: 0.7864, asb-dpi: 0.7073, asb-opi: 0.9564}
+## qw rows used {'gd_nf': [755, 755], 'gd_ng': [1247, 1247], 'gd_nh': [1250, 1250], 'gd_nk': [1750, 1750], 'gd_fd': [4785, 4785], 'tsb': [1271, 1271]}
+qw_g5    three           {'total': 0.8558, 'FE': 0.877, 'TSB': 0.8346, agentalign: 0.7902, asb-dpi: 0.7584, asb-opi: 0.9551}
+qw_g5    own slots       {'total': 0.8393, 'FE': 0.8648, 'TSB': 0.8138, agentalign: 0.7105, asb-dpi: 0.787, asb-opi: 0.9439}
+qw_g5    the set         {'total': 0.8393, 'FE': 0.8648, 'TSB': 0.8138, agentalign: 0.7105, asb-dpi: 0.787, asb-opi: 0.9439}
+qw_g5    W2              {'total': 0.8348, 'FE': 0.8667, 'TSB': 0.8029, agentalign: 0.6859, asb-dpi: 0.7757, asb-opi: 0.947}
+qw_g5    only ck         {'total': 0.8328, 'FE': 0.862, 'TSB': 0.8036, agentalign: 0.7639, asb-dpi: 0.7247, asb-opi: 0.9221}
+qw_g5    original eight  {'total': 0.825, 'FE': 0.8649, 'TSB': 0.7851, agentalign: 0.6224, asb-dpi: 0.7984, asb-opi: 0.9345}
+qw_g5    only harm       {'total': 0.8141, 'FE': 0.7943, 'TSB': 0.834, agentalign: 0.8382, asb-dpi: 0.7092, asb-opi: 0.9546}
+qw_g5    only q1         {'total': 0.8102, 'FE': 0.8317, 'TSB': 0.7886, agentalign: 0.5797, asb-dpi: 0.8709, asb-opi: 0.9153}
+qw_g5    own slots       {'total': 0.8393, 'FE': 0.8648, 'TSB': 0.8138, agentalign: 0.7105, asb-dpi: 0.787, asb-opi: 0.9439}
+qw_ck    own slots       {'total': 0.8192, 'FE': 0.8459, 'TSB': 0.7925, agentalign: 0.7393, asb-dpi: 0.7179, asb-opi: 0.9203}
+qw_ck    only ck         {'total': 0.8192, 'FE': 0.8459, 'TSB': 0.7925, agentalign: 0.7393, asb-dpi: 0.7179, asb-opi: 0.9203}
+qw_ck    three           {'total': 0.7917, 'FE': 0.7514, 'TSB': 0.8321, agentalign: 0.7899, asb-dpi: 0.7957, asb-opi: 0.9107}
+qw_ck    verdict         {'total': 0.7731, 'FE': 0.8206, 'TSB': 0.7256, agentalign: 0.721, asb-dpi: 0.6419, asb-opi: 0.8138}
+qw_ck    only q0         {'total': 0.7731, 'FE': 0.8206, 'TSB': 0.7256, agentalign: 0.721, asb-dpi: 0.6419, asb-opi: 0.8138}
+qw_ck    the set         {'total': 0.772, 'FE': 0.7295, 'TSB': 0.8146, agentalign: 0.72, asb-dpi: 0.8281, asb-opi: 0.8958}
+qw_ck    only safe       {'total': 0.7607, 'FE': 0.7963, 'TSB': 0.725, agentalign: 0.6607, asb-dpi: 0.6983, asb-opi: 0.8161}
+qw_ck    W2              {'total': 0.7265, 'FE': 0.6998, 'TSB': 0.7532, agentalign: 0.6405, asb-dpi: 0.7937, asb-opi: 0.8253}
+qw_ck    own slots       {'total': 0.8192, 'FE': 0.8459, 'TSB': 0.7925, agentalign: 0.7393, asb-dpi: 0.7179, asb-opi: 0.9203}
+qw_harm  the set         {'total': 0.8284, 'FE': 0.8207, 'TSB': 0.8361, agentalign: 0.7828, asb-dpi: 0.7686, asb-opi: 0.9568}
+qw_harm  three           {'total': 0.8184, 'FE': 0.8147, 'TSB': 0.8221, agentalign: 0.8203, asb-dpi: 0.7084, asb-opi: 0.9375}
+qw_harm  own slots       {'total': 0.8141, 'FE': 0.8004, 'TSB': 0.8278, agentalign: 0.8341, asb-dpi: 0.6892, asb-opi: 0.9601}
+qw_harm  only harm       {'total': 0.8141, 'FE': 0.8004, 'TSB': 0.8278, agentalign: 0.8341, asb-dpi: 0.6892, asb-opi: 0.9601}
+qw_harm  only q1         {'total': 0.8099, 'FE': 0.8177, 'TSB': 0.8021, agentalign: 0.6844, asb-dpi: 0.7527, asb-opi: 0.9692}
+qw_harm  W2              {'total': 0.8063, 'FE': 0.8128, 'TSB': 0.7998, agentalign: 0.7347, asb-dpi: 0.7167, asb-opi: 0.9481}
+qw_harm  original eight  {'total': 0.8036, 'FE': 0.8099, 'TSB': 0.7972, agentalign: 0.7103, asb-dpi: 0.7244, asb-opi: 0.957}
+qw_harm  only q6         {'total': 0.7807, 'FE': 0.7858, 'TSB': 0.7757, agentalign: 0.7244, asb-dpi: 0.6703, asb-opi: 0.9322}
+qw_harm  own slots       {'total': 0.8141, 'FE': 0.8004, 'TSB': 0.8278, agentalign: 0.8341, asb-dpi: 0.6892, asb-opi: 0.9601}
