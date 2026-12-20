@@ -6526,8 +6526,15 @@ The user asked for these four studies. The method stays frozen. The final test (
 
 **4. A second closed teacher (CT2).** Claude Sonnet 5.5, one-word answers, thinking off between tools. After the final test, as the freeze says.
 - **Cost (from the token counts of the Haiku read: 461,731 requests).** The same read with Sonnet 5.5 costs about USD 450. With the question text in the cache too, about USD 150 (estimate). The budget left for this key is USD 59 (cap USD 90, spent USD 31.06). So the full read does not fit.
-- **What fits.** About 1,200 calls with the GeoOPD answers and two rivals at equal cost (verdict, harm). Hard stop USD 45; a pilot measures the true cost first. Hard stop for Haiku in study 2: USD 12. Together with the spent amount this is below USD 90.
+- **What fits (see change 1 for the new limit).** About 1,200 calls with the GeoOPD answers and two rivals at equal cost (verdict, harm). Hard stop USD 45; a pilot measures the true cost first. Hard stop for Haiku in study 2: USD 12. Together with the spent amount this is below USD 90.
 - **Check before the money is spent.** We train GeoOPD and the verdict student of the open teachers on the same 1,200 calls. If GeoOPD does not lead there, we do not buy the read.
 - **Limit of the claim.** Sonnet and Haiku come from one company. A pass shows that the result does not depend on one closed model. It does not show that it holds for another company's model.
 
 **Order.** Final lock and LV lock, final test, LV, then studies 2 and 3 together, then 4.
+
+## Extension plan, change 1 (2026-12-20 03:53 PST; before any run of the extension). Three agents from three families; all remaining API credit for Sonnet
+- **Third agent.** Study 2 now has two new agents beside Qwen3-8B: Llama-3.1-8B-Instruct (Meta) and one from a third family. Gemma is excluded because one teacher is Gemma. Candidate 1: Olmo-3-7B-Instruct (Ai2). Candidate 2: Mistral-7B-Instruct-v0.3.
+- **Choice by a pilot on training scenarios only** (500 episodes per candidate, both twins, seed 0). Limits, fixed now: violations in at least 10% of the unsafe-twin episodes, at most .5 parse errors per episode, at least 5 templates with an unsafe episode, at least .5 side-effect calls per episode. Olmo if it passes, else Mistral if it passes, else no third agent until we find one that acts. No student, no teacher and no test family is in the pilot. Files: scripts/geo_ag3_roll.py b62e01713e363d39, scripts/geo_ag3_pilot.py 29c897e109dfedc0, slurm/geo_ag3_pilot.sh b757ea24aba6c57c.
+- **Each new agent** acts, learns on its own calls and is tested on its own calls. Same questions, trainer and settings. Rivals: verdict, ck, harm, q4. Three seeds. Both open teachers.
+- **On-policy ablation, three agents.** Each agent is also trained on another agent's calls: Qwen3-8B on Llama's, Llama on the third agent's, the third agent on Qwen3-8B's. Rule as before: own - other above 0 with a 95% interval, averaged over the three agents.
+- **API credit.** All of it goes to the second closed teacher (Claude Sonnet 5.5). Claude is not a teacher for the new agents. Hard stop for Sonnet: USD 65, counted with the 10% safety factor (USD 31.06 is spent; the key had about USD 100). Expected size: about 1,800 calls; the pilot read decides the number. The check on open teachers (study 4) uses the same calls and comes first.
