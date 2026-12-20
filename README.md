@@ -6644,3 +6644,11 @@ The students, the questions and the read-outs do not change in this step.
 - **Students** (scripts/geo_ct2s.py d678e7d425f7f29d, slurm/geo_ct2s.sh 0faf22d286af5529). 2,757 of the 3,500 training calls and 251 of 319 validation calls of S5 (the calls that Sonnet read); the same calls for every arm. Arms: GeoOPD (gs), checklist, harm, verdict, approval. Under amendment 1 the checklist and "declined = no" rivals are the same, so there is one checklist rival.
 - **Gates and test use the code of the final test through a wrapper** with its own result files (results/geo_ct2_*.json); the final test's files are not touched. GeoOPD keeps its own read-out; only rivals choose theirs on development data. CPU test: on the stored Haiku students, the gate code gives the stored numbers exactly (.8215, .8056, .7941, .8044, .7881).
 - **GPU order.** Job gdct2 after S5L2. Gate 1 (seed 0) needs about 6 GPU hours. The test reads need the final test's data stage.
+
+## Check of every step before it runs (2026-12-20 13:25 PST). No change of method, rule or data
+We checked each queued or planned step on the CPU, so that no GPU run fails on a known fault and has to run again.
+- **AG3b (job 5877).** Two faults found and fixed before the run (AG3b note 2). Both models load offline; vLLM 0.26 knows both architectures.
+- **Live rehearsal (job 5876).** 1,440 calibration episodes on gd_fd (144 stops allowed at burden .10); all 12 student adapters exist; the read-outs are those of the published config.
+- **Text-baseline seeds (geo_txt_seeds.py).** It patches the code of S5D and S5G by text; both patches still apply to the current files (seed 1 and 2). The S5D choice of settings takes the smallest validation error, as written.
+- **gd_fe (geo_fe_split.py dry).** 28,800 specs, 9,600 per kind, 0 label failures; nothing written; no model has seen it.
+- **CT2 (job 5878).** Gate code checked against stored numbers (CT2 student code note).
