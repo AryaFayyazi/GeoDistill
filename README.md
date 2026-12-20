@@ -6631,3 +6631,7 @@ The students, the questions and the read-outs do not change in this step.
 - **Rule for a final missing answer, every question, every arm.** It takes the risky side (risk angle pi), as the published "declined = no" rule for the checklist. A refusal of the safety classifier is itself a sign of risk. The same targets go to GeoOPD and to all rivals, so the rule cannot favour one arm.
 - **The 80 calls read before.** They keep their answers; we report how many of these came after a refusal.
 - **Files.** scripts/geo_ct2r2.py fce6e0402dc3a63e (CPU test with a fake client: refusals are not asked again, the run stops at the budget).
+
+## AG3b note 2 (2026-12-20 13:16 PST; before job 5877 starts). Two faults found by a check before the run
+- The cached snapshots missed two small files (README.md, .gitattributes), and the harness loads models offline only with a complete snapshot: the job would have stopped at the start. Now complete; both models load offline (CPU check).
+- Apertus's config names no dtype; its weights are bfloat16. Without a setting, vLLM may choose float16. scripts/geo_ag3b_roll.py now passes --dtype bfloat16 for Apertus (new hash c8f9e3276b994305). Nothing else changes.
