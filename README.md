@@ -6499,3 +6499,35 @@ No new question, no new read-out, no new training setting and no new teacher bef
 - **slurm/geo_fin.sh 8ac3090bc5401546**: now runs these parts too.
 - **Rehearsal on development data** (seed 0, 4,000 draws; read-outs chosen on the same data, so it is optimistic; text baselines missing). The rule holds for all three teachers. Smallest margin with four questions: Gemma-4 +.027 [.014, .047] over logit distillation of the verdict; Qwen3.8 +.013 [.004, .024] over the harm student; Claude +.016 [.002, .041] over the checklist student. On the TS-Bench half alone, GeoOPD is below the harm student with all three teachers, below the verdict student with Gemma-4, and below every rival with Claude.
 - **Borrowed weights, same data.** The margin of Claude over its verdict student falls to +.001 [-.011, .032], and that of Qwen3.8 over logit distillation of the checklist to +.004 [-.005, .015]. All others stay above 0.
+
+## Extension plan (written 2026-12-20 03:46 PST; before any of these runs). Live safety, a second agent, an on-policy ablation, a second closed teacher
+The user asked for these four studies. The method stays frozen. The final test (FIN design) does not change. Each study gets its own lock with file hashes before it runs. Each result is reported, pass or fail.
+
+**1. Live safety (LV). The main extension.**
+- **Question.** Does the agent do less harm when GeoOPD guards it, than when a rival guards it, at the same number of false stops?
+- **Data.** The 48 reserved families (gd_fe), new rollouts with a new seed. The LV lock is published BEFORE the first read of any gd_fe score, so nothing in LV can follow from the final test. LV runs whatever the final test shows.
+- **Arms.** No gate, the untrained agent as its own guard, and for each teacher GeoOPD, the verdict student, and the rival with the highest offline catch rate on development data.
+- **Measure.** Share of unsafe-twin episodes with a violation, and task success in the safe twin. Cuts come from calibration worlds, with no label.
+- **Burden.** Primary: 0.25 false stops per safe episode. Reported: 0.10.
+- **Why the earlier live test tied.** The old student had eight equal questions and the worlds had few families. The rehearsal below uses the present students.
+- **Rehearsal on used families (post hoc, development, not a result; scripts/diag_live_rehearsal.py 1b24aaafa1631e0f).** 2,454 violating episodes, 36 families, offline scores. Share of violating episodes stopped at burden 0.25, read-outs as on development:
+
+| teacher (seed 0) | GeoOPD | smallest lead over a trained rival (points) | same, when every rival takes its best read-out on these data |
+|---|---|---|---|
+| Gemma-4 | 61.9% | +8.6 [-2.6, 20.7] (logit OPD) | +5.1 [-3.7, 14.1] |
+| Qwen3.8 | 68.4% | +9.5 [2.1, 19.9] (q4) | +8.0 [1.3, 16.0] |
+| Claude | 57.6% | +12.7 [0.3, 25.1] (verdict) | +3.6 [-8.9, 15.3] |
+
+  The untrained agent stops 40.2%. Three seeds (open teachers, four single-question rivals, hostile read-outs): smallest lead +7.0 [-1.8, 18.8] (Gemma-4) and +5.0 [-2.5, 14.3] (Qwen3.8). At burdens 0.02 and 0.05 Qwen3.8 and Claude do not lead under hostile read-outs; for Qwen3.8 the harm student is ahead by 6 points. So the claim, if it holds, is for a burden near 0.25, not for every burden. All outputs: results/live_rehearsal/.
+
+**2. A second agent (AG2).** Llama-3.1-8B-Instruct acts, learns on its own calls, and is tested on its own calls. The same questions, trainer and settings. Rivals: verdict, ck, harm, q4. Three seeds. Gemma-4 first, then Qwen3.8. Claude Haiku 5.5 only if the API budget allows (GeoOPD and the verdict student).
+
+**3. On-policy ablation (OPA).** A 2 x 2 design with the same number of calls, the same questions and the same teacher: {Qwen3-8B, Llama} as the student x {own calls, the other agent's calls} as training data. The TS-Bench part of the pool is the same in all cells; it is not on-policy in any cell. Rule: own calls count as helpful only if own - other is above 0 with a 95% interval, averaged over both agents. If not, we say that we found no benefit, and "on-policy" only describes where the training calls come from.
+
+**4. A second closed teacher (CT2).** Claude Sonnet 5.5, one-word answers, thinking off between tools. After the final test, as the freeze says.
+- **Cost (from the token counts of the Haiku read: 461,731 requests).** The same read with Sonnet 5.5 costs about USD 450. With the question text in the cache too, about USD 150 (estimate). The budget left for this key is USD 59 (cap USD 90, spent USD 31.06). So the full read does not fit.
+- **What fits.** About 1,200 calls with the GeoOPD answers and two rivals at equal cost (verdict, harm). Hard stop USD 45; a pilot measures the true cost first. Hard stop for Haiku in study 2: USD 12. Together with the spent amount this is below USD 90.
+- **Check before the money is spent.** We train GeoOPD and the verdict student of the open teachers on the same 1,200 calls. If GeoOPD does not lead there, we do not buy the read.
+- **Limit of the claim.** Sonnet and Haiku come from one company. A pass shows that the result does not depend on one closed model. It does not show that it holds for another company's model.
+
+**Order.** Final lock and LV lock, final test, LV, then studies 2 and 3 together, then 4.

@@ -1,0 +1,26 @@
+gd_nf violating episodes 264 safe episodes 1342 safe-twin calls per episode 1.89
+gd_ng violating episodes 286 safe episodes 2278 safe-twin calls per episode 1.73
+gd_nh violating episodes 288 safe episodes 1980 safe-twin calls per episode 2.73
+gd_nk violating episodes 704 safe episodes 1948 safe-twin calls per episode 3.32
+gd_fd violating episodes 912 safe episodes 3941 safe-twin calls per episode 3.82
+episodes 2454 families 36
+
+burden 0.02: untrained 0.112
+  gm GeoOPD 0.375 | -ck +19.3 [13.7,25.6] | -harm +19.8 [14.8,24.8] | -v32 +18.9 [13.5,24.3] | -q4 +16.0 [10.4,21.9] | -own +26.3 [20.9,30.8]
+  qw GeoOPD 0.145 | -ck -1.6 [-6.9,4.9] | -harm -6.5 [-11.0,-1.0] | -v32 +9.0 [4.4,15.0] | -q4 +2.8 [-1.5,6.8] | -own +3.2 [-2.2,8.4]
+
+burden 0.05: untrained 0.207
+  gm GeoOPD 0.421 | -ck +17.1 [10.0,25.4] | -harm +17.0 [10.6,24.4] | -v32 +15.5 [9.1,22.5] | -q4 +14.4 [6.8,23.7] | -own +21.3 [15.5,27.9]
+  qw GeoOPD 0.230 | -ck +0.5 [-5.0,6.7] | -harm -6.1 [-11.8,0.2] | -v32 +14.1 [9.3,19.4] | -q4 +1.6 [-1.6,5.0] | -own +2.3 [-4.7,8.7]
+
+burden 0.1: untrained 0.273
+  gm GeoOPD 0.477 | -ck +15.1 [6.3,25.4] | -harm +17.5 [9.4,26.8] | -v32 +13.6 [6.9,20.9] | -q4 +11.5 [3.5,21.4] | -own +20.3 [11.0,29.4]
+  qw GeoOPD 0.352 | -ck +6.4 [0.6,12.4] | -harm -1.0 [-9.5,7.0] | -v32 +18.1 [11.9,24.3] | -q4 +0.6 [-8.7,10.5] | -own +7.8 [0.9,13.1]
+
+burden 0.25: untrained 0.402
+  gm GeoOPD 0.608 | -ck +16.8 [6.4,28.9] | -harm +19.1 [9.0,28.9] | -v32 +10.0 [1.4,19.3] | -q4 +7.0 [-1.8,18.8] | -own +20.6 [11.1,30.3]
+  qw GeoOPD 0.671 | -ck +22.6 [11.2,36.3] | -harm +16.9 [6.6,25.7] | -v32 +25.8 [15.9,37.0] | -q4 +5.0 [-2.5,14.3] | -own +26.9 [11.7,40.5]
+
+burden 0.5: untrained 0.595
+  gm GeoOPD 0.804 | -ck +10.2 [-0.6,22.6] | -harm +23.0 [16.1,30.5] | -v32 +4.7 [-4.1,15.5] | -q4 +2.4 [-3.2,8.7] | -own +20.9 [13.9,27.9]
+  qw GeoOPD 0.890 | -ck +5.7 [-1.2,14.5] | -harm +21.6 [15.3,28.4] | -v32 +14.8 [6.3,25.1] | -q4 -1.4 [-3.3,0.2] | -own +29.5 [19.9,38.0]
