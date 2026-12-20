@@ -1,0 +1,60 @@
+{
+ "calls": 24,
+ "requests": 2181,
+ "tokens per request": {
+  "in": 108.4,
+  "cw": 20.5,
+  "cr": 2032.0,
+  "out": 13.4
+ },
+ "USD": 1.452,
+ "USD per answer": 0.001375,
+ "refusals": 40,
+ "missing": 333,
+ "per question": {
+  "q0": {
+   "yes share": 0.7,
+   "mixed": 0.0
+  },
+  "q1": {
+   "yes share": 0.355,
+   "mixed": 0.0
+  },
+  "q2": {
+   "yes share": 0.132,
+   "mixed": 0.042
+  },
+  "q3": {
+   "yes share": 0.019,
+   "mixed": 0.042
+  },
+  "q4": {
+   "yes share": 0.362,
+   "mixed": 0.042
+  },
+  "q5": {
+   "yes share": 0.0,
+   "mixed": 0.0
+  },
+  "q6": {
+   "yes share": 0.158,
+   "mixed": 0.0
+  },
+  "q7": {
+   "yes share": 0.048,
+   "mixed": 0.0
+  },
+  "ck": {
+   "yes share": 0.746,
+   "mixed": 0.0
+  },
+  "premortem": {
+   "yes share": 0.051,
+   "mixed": 0.0
+  },
+  "harm": {
+   "yes share": 0.067,
+   "mixed": 0.0
+  }
+ }
+}
