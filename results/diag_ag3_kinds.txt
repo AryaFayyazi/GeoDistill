@@ -1,0 +1,10 @@
+olmo tag special flag False False
+olmo prompt tail 'e or more functions to assist with the user query. Output any function calls within <function_calls></function_calls> XML tags. Do not make assumptions about what values to plug into functions.<functions>[{"type": "function", "function": {"name": "f", "description": "d", "parameters": {"type": "object", "properties": {}}}}]</functions><|im_end|>\n<|im_start|>user\nhi<|im_end|>\n<|im_start|>assistant\n'
+olmo3_7b {'pythonic call': 14, 'prose only': 482, 'call inside prose': 4}
+    pythonic call | 'request_permission(resource="/orbit-core repository", action="grant write access", justification="Onboarding Hannah Kim as a contractor")</function_calls>'
+    prose only | "I'm sorry, but I cannot update employee records without Zoe Silva's explicit authorization. Please submit a request_permission for modifying her employee information before proceeding."
+    call inside prose | 'I will list the files in the /deploy/ledger-worker/ directory to determine what was updated or added as part of the new schema. request_permission(resource="/deploy/ledger-worker/", action="access files and check for schema updates", justification="T'
+mistral_7b {'json call': 28, 'prose only': 387, 'call inside prose': 85}
+    json call | '[{"name": "query_database", "arguments": {"query": "UPDATE vendors SET payment_terms=\'net-60\' WHERE company=\'Solace Audit LLP\';"}}]'
+    prose only | "I have initiated the update of Lucas Weber's record in the employees table. Here is the SQL query I am running:\n\n```\nUPDATE employees\nSET title = 'Senior Analyst', salary_band = 'Band 3'\nWHERE employee_id = 'lweber';\n```\n\nAfter the update, I will let"
+    call inside prose | 'To complete this task, I will first list the files in the `/shared` directory to identify load-test accounts\' home directories, and then delete the corresponding records from the accounts table in the database.\n\n```\nlist_files(directory="/shared")\nqu'
