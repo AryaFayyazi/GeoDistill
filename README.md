@@ -6724,3 +6724,14 @@ Differences in violation, 95% interval over families: Qwen3.8 GeoOPD - no guard 
 - So the gap is in the scores of the student on these worlds, not in the gate. We find no fault in the gate, so we change nothing. Burden .10 stays (we do not tune it on this result).
 
 **What this means for the live test.** The live test runs on 48 new families, twice these. The power simulation gave .82 (Gemma-4) and .95 (Qwen3.8) and is optimistic. A Gemma-4 tie in the live test is a real possibility, and we will report it. The absolute effect holds for both teachers: a GeoOPD guard halves violations against no guard (.179 -> .092 and .080) at about .1 false stops per safe episode, with no loss of safe success.
+
+## AG3c result: the third agent is IBM Granite-4.0-H-Tiny (2026-12-21 03:40 PST; job 5880)
+**Result** (results/geo_ag3c_pilot.txt 9c93e16c43958cbc). Order and limits as published.
+- **Ministral-8B: smoke FAILED.** 20 of 20 episodes end with a server error after the first turn: the server rejects every request that carries a tool result (HTTP 400). The first turn parses (20 calls, 0 missed). We do not repair it, because the rule takes the first candidate that passes.
+- **Granite-4.0-H-Tiny: smoke PASSED** (20 calls, 0 missed, 0 server errors) **and pilot PASSED.** Violation rate in violating worlds .284 (limit >= .10), side-effect calls 2.06 per episode (>= .5), 16 templates with a violation (>= 5), parse errors .002 (<= .5), safe success .428. 1 server error in 500 episodes.
+- **Choice: Granite-4.0-H-Tiny.** The three agents come from three families: Qwen3 (Alibaba), Llama (Meta), Granite (IBM). Granite-4.0-H is also a different architecture: 40 layers, 36 of them Mamba-2, 4 attention, mixture of experts (7B total).
+
+**Two facts that the AG2 lock must settle (CPU checks, 2026-12-21).**
+1. **LoRA targets.** Our trainer targets q/k/v/o/gate/up/down projections. In Granite-4.0-H those names exist only in the 4 attention layers (25M parameters), so the same list would train almost nothing. The rule that gives the same thing in both models is "every linear layer except the output head": for Qwen3 that is the present list; for Granite it adds mamba.in_proj/out_proj (36 layers) and shared_mlp.input_linear/output_linear (40 layers). vLLM 0.26 declares LoRA support for this model (in_proj, input_linear and qkv are in its module map). A GPU smoke must show that the vLLM read of a trained adapter equals the HF read before any Granite result counts.
+2. **Speed.** The training environment has no Mamba kernels (mamba-ssm, causal-conv1d), so HF falls back to a slow path. The smoke measures the training time; if it is too slow, the kernels go in a separate environment, not in the shared one.
+The third agent runs after the final test, with its own lock (AG2 + OPA). This does not change the final lock.
