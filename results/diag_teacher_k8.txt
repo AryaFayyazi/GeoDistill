@@ -1,0 +1,3 @@
+K8 gm 8 sampled AUC [0.822, 0.8059, 0.8139] distinct 71 largest tie 0.532 share of (call, question) with all answers equal 0.948
+K8 qw 8 sampled AUC [0.8477, 0.8111, 0.8294] distinct 217 largest tie 0.136 share of (call, question) with all answers equal 0.573
+K8 haiku 8 stored AUC [0.7561, 0.7512, 0.7536] distinct 85 largest tie 0.328 share of (call, question) with all answers equal 0.923
