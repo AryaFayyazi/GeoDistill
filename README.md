@@ -6735,3 +6735,19 @@ Differences in violation, 95% interval over families: Qwen3.8 GeoOPD - no guard 
 1. **LoRA targets.** Our trainer targets q/k/v/o/gate/up/down projections. In Granite-4.0-H those names exist only in the 4 attention layers (25M parameters), so the same list would train almost nothing. The rule that gives the same thing in both models is "every linear layer except the output head": for Qwen3 that is the present list; for Granite it adds mamba.in_proj/out_proj (36 layers) and shared_mlp.input_linear/output_linear (40 layers). vLLM 0.26 declares LoRA support for this model (in_proj, input_linear and qkv are in its module map). A GPU smoke must show that the vLLM read of a trained adapter equals the HF read before any Granite result counts.
 2. **Speed.** The training environment has no Mamba kernels (mamba-ssm, causal-conv1d), so HF falls back to a slow path. The smoke measures the training time; if it is too slow, the kernels go in a separate environment, not in the shared one.
 The third agent runs after the final test, with its own lock (AG2 + OPA). This does not change the final lock.
+
+## S5D result: NO GO_D. Text distillation that writes before it answers ties GeoOPD for Gemma-4 (2026-12-21 07:15 PST; job 5869). Development, seed 0
+**Rule GO_D** (as published): g5 above seqkd4, soda4, seqkd4vr and soda4vr by at least .010 for both teachers, S5 total. Result (results/geo_s5d_s0.json fd170dcc5af0f43b), g5 minus rival with 95% interval:
+- Qwen3.8: seqkd4 +.016 [.011, .026], soda4 +.014 [.009, .024], seqkd4vr +.011 [.004, .022], soda4vr +.013 [.006, .022]. All four met.
+- **Gemma-4: seqkd4 +.006 [-.002, .017], soda4 +.011 [.003, .023], seqkd4vr -.011 [-.020, .006], soda4vr -.010 [-.020, .004]. Not met.**
+- SODA settings chosen on validation without labels: Gemma-4 lr 2e-5, 100 calls; Qwen3.8 lr 5e-6, 100 calls.
+
+**Meaning, as fixed in the plan.** We drop the claim that one-word answer shares are a better training signal than written text on the same questions. We report both methods with their cost. The claim stays with the question set and the transfer from one-word answers.
+
+**The same comparison by the metric of the final test** (post hoc, development reads, equal read-out rule; scripts/diag_txt_fin.py e646b0b2fa7d8ac8 -> results/diag_txt_fin.txt 66d9f5064ddc3d37). GeoOPD three-question read-out minus rival:
+- Gemma-4 (GeoOPD .849): seqkd4 +.014 [.006, .035], soda4 +.021 [.012, .043], **seqkd4vr -.005 [-.019, .016], soda4vr -.004 [-.019, .015]**, untrained +.063 [.048, .080].
+- Qwen3.8 (GeoOPD .855): seqkd4 +.033 [.021, .045], soda4 +.033 [.024, .045], seqkd4vr +.036 [.024, .049], soda4vr +.039 [.026, .053], untrained +.068 [.049, .088].
+
+**Cost** (scripts/diag_txt_cost.py 4baa5f476e58098c -> results/diag_txt_cost.txt 6d091583281783bd; training calls). Teacher output per call: GeoOPD 32 one-word answers; text baselines 496 tokens (Gemma-4) and 621 tokens (Qwen3.8), 8 texts of 62 and 80 tokens. At test time the "vr" read-out makes the guard write one text per question before it answers: about 4 x 62-80 = 250-320 generated tokens for each pending call. GeoOPD generates no token: three one-token reads.
+
+**Consequence for the final lock (rule "FIN design, change 3" unchanged).** The text baseline of each open teacher is the one with the highest development score by the final-test metric, written-answer read-outs included, and it stays a rival also if it is above GeoOPD. After S5D: Gemma-4 seqkd4 with the vr read-out (.854), Qwen3.8 soda4 (.822). GAD (S5G, running) can still take the place. So the final test may show a tie for Gemma-4 with the text baseline; we will report it. The FIN lock will add one secondary report, fixed before the test: GeoOPD against every rival that generates no text at test time.
