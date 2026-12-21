@@ -6762,3 +6762,19 @@ The third agent runs after the final test, with its own lock (AG2 + OPA). This d
 - The analysis runs end to end on random reads (scores near .50, no pass).
 **Smoke (GPU, about 1 hour, both agents).** (1) 20 episodes with tools: at least 30 side-effect calls, no server error. (2) The trainer on 40 calls: it runs, and it gives the hours per GeoOPD student. (3) A random adapter on every target: it moves the read (median |change| >= .05), and the vLLM read equals the HF read, base and adapter (median |difference| <= .01, 90th percentile <= .03; 50 calls x 12 questions). If the vLLM read fails, the fallback is HF reads; we never reduce the targets.
 **Open points for the AG2 lock.** The Qwen3-8B pool holds sampled candidate calls; the new pools hold executed calls, so the on-policy ablation is not fully symmetric. Each pool must reach 2,000 + 200 calls. Estimated cost: 85-130 GPU hours.
+
+## S5L2 done; three-seed rehearsal of the final test on development data (2026-12-21 14:12 PST). Descriptive, not a result
+Job 5873 trained and read seeds 1 and 2 of both logit-OPD rivals (lopdv, lopdck; gm and qw). No test was planned for it.
+We then ran the final-test analysis, unchanged, on development data (`geo_fin_eq.py ... seeds=0,1,2`, then `geo_fin.py analyze dev=1`).
+Arms: every arm of the planned final test except the text baselines (their seeds 1 and 2 run after S5G). Each arm takes its best development read-out (equal rule).
+These are the same data that chose the read-outs, the designs and the baselines. So this is a check of the code and of the size of the effect, not evidence.
+
+| teacher | GeoOPD | own | smallest lead over a non-pooled rival [95% CI] | pooled twin (t5) |
+|---|---|---|---|---|
+| Gemma-4 | .851 | .787 | v32 +.025 [.016, .040] | +.004 [-.005, .012] |
+| Qwen3.8 | .856 | .787 | harm +.027 [.016, .038] | +.019 [.007, .029] |
+| Claude Haiku (W2, verdict slot) | .832 | .787 | v32 +.022 [.014, .035] | (none) |
+
+GeoOPD minus own: Gemma-4 +.065 [.051, .082], Qwen3.8 +.069 [.050, .087], Claude Haiku +.045 [.025, .063]. All 20 intervals against non-pooled rivals and own are above zero; the 17 leads over trained rivals are above zero on every seed. Logit OPD (exact probabilities): Gemma-4 +.030 to +.035, Qwen3.8 +.043 to +.051.
+Files: results/geo_fin_dev_config.json e7ea0cf0aa385f84, results/geo_fin_dev.json 2122024db407c52a (scripts/geo_fin.py f23218c6b4ddb947, scripts/geo_fin_eq.py 9a957f2a3582d6cf, both unchanged).
+Lock note for FIN: geo_fin.ros gives a written-read-out ("vr") arm only its own four slots and single questions. The FIN wrapper will also give it "the set" and "three". On seed 0 this changes no choice (three is lower for all four vr arms).

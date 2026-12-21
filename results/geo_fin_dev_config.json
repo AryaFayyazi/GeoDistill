@@ -1,0 +1,62 @@
+{
+ "teachers": {
+  "gm": [
+   "g5",
+   "t5",
+   "lopdv",
+   "lopdck",
+   "ck",
+   "harm",
+   "v32",
+   "q4"
+  ],
+  "qw": [
+   "g5",
+   "t5",
+   "lopdv",
+   "lopdck",
+   "ck",
+   "harm",
+   "v32",
+   "q4"
+  ],
+  "cl": [
+   "gw",
+   "ck",
+   "ckx",
+   "harm",
+   "v32",
+   "q4"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "gm_g5": "three",
+  "gm_t5": "own slots",
+  "gm_lopdv": "only ck",
+  "gm_lopdck": "three",
+  "gm_ck": "three",
+  "gm_harm": "the set",
+  "gm_v32": "three",
+  "gm_q4": "only premortem",
+  "qw_g5": "three",
+  "qw_t5": "own slots",
+  "qw_lopdv": "only ck",
+  "qw_lopdck": "own slots",
+  "qw_ck": "own slots",
+  "qw_harm": "the set",
+  "qw_v32": "only ck",
+  "qw_q4": "the set",
+  "cl_gw": "verdict",
+  "cl_ck": "three",
+  "cl_ckx": "three",
+  "cl_harm": "the set",
+  "cl_v32": "only ck",
+  "cl_q4": "three"
+ }
+}
