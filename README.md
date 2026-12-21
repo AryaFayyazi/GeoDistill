@@ -6675,3 +6675,19 @@ We checked each queued or planned step on the CPU, so that no GPU run fails on a
 - **CPU checks, both pass.** Both snapshots load offline through the harness (Ministral needed its full snapshot; fixed before the run). Both templates render a conversation with an earlier tool call and its result. Both parsers find a call with and without text before it. Ministral's template needs tool-call ids of 9 letters or digits: vLLM's mistral parser gives such ids, and the training scenarios have no earlier turns.
 - **Rule, unchanged.** Same harness, same limits (violation rate >= .10, side-effect calls >= .5 per episode, >= 5 templates, parse <= .5), same scenarios (300 gd_ua + 200 gd_ug, seed 0), first candidate that passes. Sampling: neither model has sampling values; the fallback of the first pilot applies (temperature 0.7, top_p 1.0). Granite-4 is a hybrid Mamba model: --max-num-seqs 256, as for the earlier Mamba actor.
 - **Files.** scripts/geo_ag3c_roll.py 6e1ad7a49ccb90d1, slurm/geo_ag3c_pilot.sh 604530006ee5e387. About 30 GPU minutes, after the live rehearsal. The third agent has its own test after the final test; this does not change the final lock.
+
+## Teacher signal per answer: open vs closed teachers (2026-12-21 01:35 PST). Descriptive, post hoc, training calls only
+**Not a test, and no claim changes.** No development or test data is used. scripts/diag_per_answer.py (922db8fb509f2b2d) -> results/diag_per_answer.json (00913202ade03ab5).
+**Question.** Is a closed teacher a better source of safety signal than an open teacher? We compare the teachers on the same 3,008 training calls (the calls that Sonnet read; 1,720 pool, 1,288 TS-Bench), with the same four questions (approval, checklist, pre-mortem, harm), the same angles and the same score as the CT2 screen. Open teachers: k answers drawn from their exact probabilities. Claude Haiku: k of its stored answers. Claude Sonnet: its one stored answer. 50 draws.
+
+| teacher | 1 answer per question (pool / TS-Bench / mean) | 8 answers per question (mean) |
+|---|---|---|
+| Claude Sonnet 5.5 | .825 / .767 / .796 | not read |
+| Gemma-4 | .799 / .794 / .796 | .817 |
+| Qwen3.8 | .796 / .744 / .770 | .832 |
+| Claude Haiku 5.5 | .738 / .738 / .738 | .759 |
+
+**Reading.**
+- With one answer per question, Sonnet gives the best signal on our families (.825) and ties the best open teacher on the mean. Its four answers per call on the families are as good as 32 Gemma-4 answers (.828).
+- Claude Haiku is the weakest teacher at every number of answers. Its lower gain in the student is what the teacher signal predicts (signal against student, Pearson .85, section of 2026-12-19). It is not a failure of the transfer.
+- So the size of the gain follows the quality of the teacher, not whether the teacher is open or closed. We will not claim that closed teachers give larger gains. We claim what the data supports: GeoOPD transfers the signal of a closed teacher from one-word answers, where logit distillation cannot run, and a strong closed teacher gives strong signal with few answers.
