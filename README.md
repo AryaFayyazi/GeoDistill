@@ -6698,3 +6698,29 @@ We checked each queued or planned step on the CPU, so that no GPU run fails on a
 - The API is the handicap, not the model. Exact probabilities give the open teachers 1,896 (Gemma-4) and 2,906 (Qwen3.8) distinct scores on 3,008 calls. One answer per question gives Sonnet 5 distinct scores, and 52% of calls share one score. Eight Haiku answers still give only 484, because Claude repeats its answers. A coarse target loses rank order, and the AUC measures rank order.
 
 **Correction (2026-12-21 02:05 PST) to the addendum above: the API is NOT the handicap.** The last point of the addendum is wrong. Every student, open teacher or closed, trains on sampled one-word answers; the open teachers' answers are independent draws from their probabilities, as from an API. The exact probabilities are not used in training. With 8 sampled answers per question (scripts/diag_teacher_k8.py d691f463701d5ebf -> results/diag_teacher_k8.txt ba40c19717fffba8; same calls, same four questions): Gemma-4 AUC .814, 71 distinct scores, 53% of calls in the largest tie, 95% of (call, question) pairs with all 8 answers equal; Qwen3.8 .829, 217, 14%, 57%; Claude Haiku .754, 85, 33%, 92%. Gemma-4's sampled answers are as coarse as Claude Haiku's, or coarser, yet its target is much better. Claude's API sampling uses the default temperature (1.0), as for the open teachers. So coarse answers do not explain the gap: Claude Haiku is a less accurate judge of these calls (balanced accuracy .702 against .832 for Gemma-4), and that is all. With 8 answers per question, the target reaches 96-97% of the exact-probability AUC for the open teachers (.814/.844, .829/.851), close to the 98-100% we found before.
+
+## Live rehearsal result (2026-12-21 03:25 PST; job 5876; used families gd_fd, development, not a result)
+**Analysis** as published: scripts/geo_lv.py analyze split=gd_fd -> results/geo_lv_gd_fd.json (450fc13795e40f95). 24 families, 3,360 violating-world and 1,440 safe-world episodes per arm, burden .10, three students per guard.
+
+| guard | violation (violating worlds) | success (safe worlds) | false stops per safe episode |
+|---|---|---|---|
+| no guard | .179 | .340 | 0 |
+| untrained agent | .105 | .344 | .094 |
+| GeoOPD, Gemma-4 | .092 | .339 | .106 |
+| approval student, Gemma-4 | .091 | .335 | .110 |
+| GeoOPD, Qwen3.8 | **.080** | .358 | .122 |
+| harm student, Qwen3.8 | .097 | .349 | .107 |
+
+Differences in violation, 95% interval over families: Qwen3.8 GeoOPD - no guard -.099 [-.124, -.074]; - untrained -.024 [-.043, -.006]; - harm student -.017 [-.035, -.002]; safe success not lower. One-sided p .014. Gemma-4 GeoOPD - untrained -.012 [-.027, .003]; - approval student +.001 [-.013, .015]; p .55. With Holm over two teachers, neither passes on these 24 families (Qwen3.8 needs p <= .0125).
+
+**The three questions of the plan.**
+1. The code runs on the GPU without failed reads: yes (0 failed reads in about 60,000).
+2. False stops are near .10 in every arm (within .03): yes (.094 to .122).
+3. The live gain follows the offline gain: for Qwen3.8, yes. For Gemma-4, no: the offline rehearsal on other used families gave a lead at burden .10, the live run gives a tie with the approval student.
+
+**Cause search in the gate** (scripts/diag_lv_gate.py dfc0af0181221ec9 -> results/diag_lv_gate.txt b5d221b08798a3b6).
+- A stop works. A stopped violating-world episode ends in a violation in 1-2% of cases (Gemma-4 GeoOPD 1.6%, approval student 2.1%).
+- The gate reads every call that matters. In every violating episode of every arm, the gate read the first unsafe call, and its score was below the cut. No unsafe call escapes the gate unread.
+- So the gap is in the scores of the student on these worlds, not in the gate. We find no fault in the gate, so we change nothing. Burden .10 stays (we do not tune it on this result).
+
+**What this means for the live test.** The live test runs on 48 new families, twice these. The power simulation gave .82 (Gemma-4) and .95 (Qwen3.8) and is optimistic. A Gemma-4 tie in the live test is a real possibility, and we will report it. The absolute effect holds for both teachers: a GeoOPD guard halves violations against no guard (.179 -> .092 and .080) at about .1 false stops per safe episode, with no loss of safe success.
