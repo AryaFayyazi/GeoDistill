@@ -1,5 +1,8 @@
 # GeoDistill: distill a teacher's API-read geometry into a student's hidden states to make the student safer
 
+**Test record:** [TEST_RECORD.md](TEST_RECORD.md) lists every test that was fixed in advance, passed or failed, with the design history,
+the controls and the known flaws. This README is the full dated notebook.
+
 Started 2026-11-17. Builds on GreyBox (/home/arya/graybox): a model's sampled yes/no answers in side branches give
 Fisher-Rao coordinates whose distances estimate hidden-state geometry, with no weights and no logits.
 
