@@ -1,0 +1,22 @@
+{
+ "teachers": {
+  "sn": [
+   "gs",
+   "ck",
+   "harm",
+   "v32",
+   "q4"
+  ]
+ },
+ "seeds": [
+  0
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "sn_gs": "three",
+  "sn_ck": "three",
+  "sn_harm": "the set",
+  "sn_v32": "only safe",
+  "sn_q4": "the set"
+ }
+}

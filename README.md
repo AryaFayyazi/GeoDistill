@@ -6803,3 +6803,20 @@ A check of the final-test code found two gaps. A wrapper closes them; geo_fin.py
 **What we expect.** On development data, seed 0, GAD with written answers is .006 above GeoOPD for Gemma-4 (interval includes 0). So the primary rule will probably fail for Gemma-4. We say this before the test. The Qwen part of GAD still runs; the choice of both text baselines follows it.
 **Code test.** With the three-seed development configuration, the base output equals the published results/geo_fin_dev.json byte for byte, and the wrapper stops if its own differences and intervals do not agree with it. The largest p of the three teachers there is .0025 (development data, no text baseline: a code check only).
 **Files.** scripts/geo_fin_lock.py 3fdfc1a8bead153e, slurm/geo_fin2.sh 2d82c0c33714e4e6 (replaces geo_fin.sh; only the analyze stage differs).
+
+## CT2 gate 2 result: GO. Claude Sonnet 5.5 as teacher, three seeds (job 5879 ended 2026-12-22 04:24 PST). Development data, FIN metric, equal read-out rule
+| student (teacher: Sonnet 5.5) | score, 3 seeds | GeoOPD minus |
+|---|---|---|
+| GeoOPD (gs) | .851 | |
+| harm | .830 | +.021 |
+| checklist (ck) | .821 | +.030 |
+| approval (q4) | .815 | +.036 |
+| verdict (v32) | .803 | +.048 |
+| untrained agent (own) | .787 | +.064 |
+
+Rule: every lead > 0 with three seeds. All leads pass, so GO: the Sonnet students will read the test data after the FIN analysis, as planned. This is development data, not evidence for a claim.
+Files: results/geo_ct2_gate_s012.json 87f90ddb3649e595, results/geo_ct2_cfg_s012.json abe5f916e2c59cd1.
+
+## Text baseline of Gemma-4 for FIN: GAD (gad4) (2026-12-22 04:28 PST; before its seeds 1 and 2 are trained)
+Rule "FIN design, change 3", unchanged: the text baseline with the highest development score on seed 0, written-answer read-outs included. The Gemma-4 part of S5G is complete: GAD .8551, SeqKD .8539, SODA .8532 (all with written answers). So GAD enters with three seeds, although it is above GeoOPD (.8493) in development. The choice for Qwen3.8 follows when its part of S5G ends.
+slurm/geo_txt_one.sh 0bdc8788d10ca892 runs the steps of slurm/geo_txt_seeds.sh for one teacher, so that Gemma-4 does not wait for Qwen3.8. The settings are those that seed 0 selected (learning rate 5e-6, round 1); there is no new search.
