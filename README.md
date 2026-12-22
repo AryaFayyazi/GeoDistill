@@ -6778,3 +6778,19 @@ These are the same data that chose the read-outs, the designs and the baselines.
 GeoOPD minus own: Gemma-4 +.065 [.051, .082], Qwen3.8 +.069 [.050, .087], Claude Haiku +.045 [.025, .063]. All 20 intervals against non-pooled rivals and own are above zero; the 17 leads over trained rivals are above zero on every seed. Logit OPD (exact probabilities): Gemma-4 +.030 to +.035, Qwen3.8 +.043 to +.051.
 Files: results/geo_fin_dev_config.json e7ea0cf0aa385f84, results/geo_fin_dev.json 2122024db407c52a (scripts/geo_fin.py f23218c6b4ddb947, scripts/geo_fin_eq.py 9a957f2a3582d6cf, both unchanged).
 Lock note for FIN: geo_fin.ros gives a written-read-out ("vr") arm only its own four slots and single questions. The FIN wrapper will also give it "the set" and "three". On seed 0 this changes no choice (three is lower for all four vr arms).
+
+## CT2 gate 1 result: GO. Claude Sonnet 5.5 as teacher, seed 0 (2026-12-21 18:56 PST; job 5879). Development data, FIN metric, equal read-out rule
+Sonnet gave one answer per question (4 answers per call; the open teachers give 32). Each Sonnet arm takes its best development read-out. GeoOPD takes "three", as for the open teachers.
+
+| student (teacher: Sonnet 5.5) | score | GeoOPD minus |
+|---|---|---|
+| GeoOPD (gs) | .852 | |
+| harm | .826 | +.025 |
+| approval (q4) | .822 | +.030 |
+| checklist (ck) | .816 | +.036 |
+| verdict (v32) | .802 | +.050 |
+| untrained agent (own) | .787 | +.065 |
+
+Rule (README "CT2 amendment 2"): every lead > .010 on seed 0. All leads pass, so GO; seeds 1 and 2 run now in the same job, and gate 2 (3 seeds, every lead > 0) follows.
+For reference (seed 0, same metric): Gemma-4 GeoOPD .849, Qwen3.8 .855, Claude Haiku (W2, verdict slot) .835. The Sonnet student equals the open-teacher students with one eighth of the teacher answers.
+File: results/geo_ct2_gate_s0.json 3f9f6b75c71546b2.
