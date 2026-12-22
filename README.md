@@ -6822,3 +6822,19 @@ Rule "FIN design, change 3", unchanged: the text baseline with the highest devel
 slurm/geo_txt_one.sh 0bdc8788d10ca892 runs the steps of slurm/geo_txt_seeds.sh for one teacher, so that Gemma-4 does not wait for Qwen3.8. The settings are those that seed 0 selected (learning rate 5e-6, round 1); there is no new search.
 
 **Intervals for CT2 gate 2** (2026-12-22 04:31 PST; descriptive, not part of the gate; 4,000 draws of the FIN analysis, development data). GeoOPD (Sonnet 5.5) minus: harm +.021 [.007, .031], checklist +.030 [.019, .038], approval +.036 [.025, .044], verdict +.048 [.037, .059], untrained agent +.064 [.050, .080]. Note on cost: the GeoOPD student uses 4 Sonnet answers per call, a single-question student uses 1, because Sonnet repeats its answer when asked again. File: results/geo_ct2_ci_s012.json abd3c90f7de7667f.
+
+## S5G result: NO GO_A (job 5874 ended 2026-12-22 10:14 PST). GAD on GeoOPD's own four questions; development, seed 0
+Rule GO_A: GeoOPD above GAD, with one-word and with written answers, by .010 or more for both teachers. S5 metric (three suites), GeoOPD minus the arm, 95% interval:
+
+| GAD read-out | Gemma-4 | Qwen3.8 |
+|---|---|---|
+| one word (gad4) | +.006 [-.001, .017] | +.066 [.054, .079] |
+| writes, then answers (gad4vr) | -.012 [-.021, .002] | +.036 [.026, .047] |
+
+- The rule fails for Gemma-4. **So we do not claim that GeoOPD beats on-policy text distillation.** We report both teachers.
+- For Qwen3.8 GAD made its start (the SeqKD student) worse. The label-free validation error also shows this: 1.006 before the reinforcement learning, 1.009 at the selected round. For Gemma-4 the error fell from .916 to .850. GAD is our adaptation, with a small budget; this is not a statement about the published system.
+- File: results/geo_s5g_s0.json d4184fa723ddbe7f.
+
+## Text baseline of Qwen3.8 for FIN: SODA (soda4) (2026-12-22 10:16 PST; before its seeds 1 and 2 are trained)
+Rule "FIN design, change 3", unchanged; metric of the final test, seed 0, best read-out of each arm: SODA .8224 (one-word), SeqKD .8221 (one-word), GAD .8000 (written). SODA and SeqKD are equal in practice; the rule takes the highest. GeoOPD has .8552; its lead over SODA is +.033 [.024, .045].
+So the text baselines of the final test are now fixed: **GAD for Gemma-4, SODA for Qwen3.8**. SODA enters with its one-word read-out, so it is in the primary and in the secondary report. Settings as selected on seed 0; no new search.
