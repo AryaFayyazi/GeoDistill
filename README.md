@@ -6854,3 +6854,23 @@ S5T said that separate angles beat one pooled number of the same three questions
 - **Consequence.** We withdraw the general statement that the student gains from learning each answer; the paper gives both results. t5 and t3 stay outside the rule, as published on 2026-12-19, and both are reported in the final test. We will say that separate angles help there only if GeoOPD is above both, with intervals above 0, for both open teachers. We expect that this fails.
 - What does not change: the lead over the verdict, over every single question, over logit OPD and over the untrained agent. t3 also needs the several questions, so the result says that the questions carry the gain, not the separate targets.
 - Files: results/geo_fin_pooled_dev_config.json 084cc9e4a7d977d6, results/geo_fin_pooled_dev.json 9a78d8e6a6736be5 (scripts/geo_fin_lock.py).
+
+## Two checks after an external-style review of the paper draft (2026-12-22 13:45 PST; post hoc, used data only, not counted as tests)
+An independent review scored the draft 3/6. It asked how the main result (gd_fc) depends on the read-out of each student, and on the shared random seed of the open teachers. Both checks use data that we had already read.
+
+**1. The same score for every student.** In the FC test each student used the read-out that was best on development data. The mean risk angle (the score in the paper) is now applied to every student on gd_fc.
+
+| Teacher | GeoOPD | verdict student | gain |
+|---|---|---|---|
+| Claude Haiku 5.5 | .906 | .818 | +.087 [.061, .115] |
+| Gemma-4 | .893 | .830 | +.063 [.040, .098] |
+| Qwen3.8 | .876 | .830 | +.046 [.027, .154] |
+| gpt-oss-120B | .819 | .771 | +.048 [.008, .097] |
+| Llama-3.3-70B | .870 | .845 | +.025 [.005, .051] |
+
+- With the development-chosen read-out of GeoOPD and the verdict student at its best read-out on the test data, the gain is +.056 (Claude), +.022 [-.007, .057] (Gemma-4), +.032 (Qwen3.8), +.001 (gpt-oss) and -.005 (Llama). The paper gives both tables.
+
+**2. Teacher answers with independent draws** (training pool). Eight single answers against 32 verdicts: Gemma-4 +.076 [.045, .107]; Qwen3.8 -.016 [-.083, .031]. At 32 answers each: Gemma-4 +.086 [.054, .116]; Qwen3.8 +.038 [-.002, .076].
+- **Consequence.** We withdraw "eight answers beat 32 repeats" for Qwen3.8. The claim stays for Claude Haiku and Gemma-4. The abstract no longer gives the Qwen3.8 gain of the policy set, because it depends on the shared seed.
+
+Files: scripts/geo_fc_mean_risk.py 78c875e74bc1f7a5, results/geo_fc_mean_risk.json 46edab8c3ad18096, scripts/geo_curve_ind.py b805a37e7ec1c528, results/geo_curve_ind.json d0b8914621b9e3bc, results/diag_seed_single.json 7c3c5460f53941a3.
