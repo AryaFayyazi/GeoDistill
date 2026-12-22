@@ -6838,3 +6838,16 @@ Rule GO_A: GeoOPD above GAD, with one-word and with written answers, by .010 or 
 ## Text baseline of Qwen3.8 for FIN: SODA (soda4) (2026-12-22 10:16 PST; before its seeds 1 and 2 are trained)
 Rule "FIN design, change 3", unchanged; metric of the final test, seed 0, best read-out of each arm: SODA .8224 (one-word), SeqKD .8221 (one-word), GAD .8000 (written). SODA and SeqKD are equal in practice; the rule takes the highest. GeoOPD has .8552; its lead over SODA is +.033 [.024, .045].
 So the text baselines of the final test are now fixed: **GAD for Gemma-4, SODA for Qwen3.8**. SODA enters with its one-word read-out, so it is in the primary and in the secondary report. Settings as selected on seed 0; no new search.
+
+## One pooled number on the metric of the final test: level with GeoOPD (2026-12-22 11:09 PST; before the FIN lock, before any model reads a test row). Development, seeds 0, 1, 2
+S5T said that separate angles beat one pooled number of the same three questions (t3) by .014 for both teachers. That was the S5 metric (families, ATBench + ASSEBench, TS-Bench) with fixed read-outs. The rehearsal of the final test had only t5 in it, not t3. We now ran t3 on the metric of the final test with the equal read-out rule:
+
+| GeoOPD minus | Gemma-4 | Qwen3.8 |
+|---|---|---|
+| t5, one number from four questions | +.004 [-.005, .012] | +.019 [.007, .029] |
+| t3, one number from the same three questions | -.004 [-.011, .005] | +.003 [-.006, .011] |
+
+- **On this metric separate angles do not help.** The advantage of S5T comes from the external suites, which are not in the final test, and for Qwen3.8 also from the read-out of t3.
+- **Consequence.** We withdraw the general statement that the student gains from learning each answer; the paper gives both results. t5 and t3 stay outside the rule, as published on 2026-12-19, and both are reported in the final test. We will say that separate angles help there only if GeoOPD is above both, with intervals above 0, for both open teachers. We expect that this fails.
+- What does not change: the lead over the verdict, over every single question, over logit OPD and over the untrained agent. t3 also needs the several questions, so the result says that the questions carry the gain, not the separate targets.
+- Files: results/geo_fin_pooled_dev_config.json 084cc9e4a7d977d6, results/geo_fin_pooled_dev.json 9a78d8e6a6736be5 (scripts/geo_fin_lock.py).

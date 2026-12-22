@@ -1,0 +1,32 @@
+{
+ "teachers": {
+  "gm": [
+   "g5",
+   "t5",
+   "t3",
+   "v32"
+  ],
+  "qw": [
+   "g5",
+   "t5",
+   "t3",
+   "harm"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "gm_g5": "three",
+  "gm_t5": "own slots",
+  "gm_t3": "own slots",
+  "gm_v32": "three",
+  "qw_g5": "three",
+  "qw_t5": "own slots",
+  "qw_t3": "only ck",
+  "qw_harm": "the set"
+ }
+}
