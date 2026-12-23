@@ -1,0 +1,62 @@
+{
+ "B": 0.1,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "teachers": {
+  "gm": [
+   "g5",
+   "v32",
+   "gad4"
+  ],
+  "qw": [
+   "g5",
+   "v32",
+   "soda4"
+  ],
+  "cl": [
+   "gw",
+   "v32",
+   "q4"
+  ]
+ },
+ "readout": {
+  "own_own": "own slots",
+  "gm_g5": "three",
+  "gm_v32": "three",
+  "gm_gad4": "three",
+  "qw_g5": "three",
+  "qw_v32": "only ck",
+  "qw_soda4": "three",
+  "cl_gw": "verdict",
+  "cl_v32": "only ck",
+  "cl_q4": "three"
+ },
+ "development catch": {
+  "gm": {
+   "gad4vr": 0.4427,
+   "gad4": 0.3557,
+   "lopdv": 0.2442,
+   "lopdck": 0.0713,
+   "ck": 0.1523,
+   "harm": 0.3006,
+   "q4": 0.3284
+  },
+  "qw": {
+   "soda4": 0.3931,
+   "lopdv": 0.1794,
+   "lopdck": 0.172,
+   "ck": 0.1614,
+   "harm": 0.3172,
+   "q4": 0.2556
+  },
+  "cl": {
+   "ck": 0.1684,
+   "ckx": 0.2095,
+   "harm": 0.2848,
+   "q4": 0.2886
+  }
+ }
+}

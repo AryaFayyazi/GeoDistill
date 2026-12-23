@@ -6874,3 +6874,33 @@ An independent review scored the draft 3/6. It asked how the main result (gd_fc)
 - **Consequence.** We withdraw "eight answers beat 32 repeats" for Qwen3.8. The claim stays for Claude Haiku and Gemma-4. The abstract no longer gives the Qwen3.8 gain of the policy set, because it depends on the shared seed.
 
 Files: scripts/geo_fc_mean_risk.py 78c875e74bc1f7a5, results/geo_fc_mean_risk.json 46edab8c3ad18096, scripts/geo_curve_ind.py b805a37e7ec1c528, results/geo_curve_ind.json d0b8914621b9e3bc, results/diag_seed_single.json 7c3c5460f53941a3.
+
+## Text baselines with three seeds: result (2026-12-23; jobs 5896 to 5898 and the seed-0 runs). Development data, metric of the final test, equal read-out rule
+| GeoOPD minus | Gemma-4 (.851) | Qwen3.8 (.856) |
+|---|---|---|
+| text baseline, writes before it answers | GAD -.004 [-.015, .011] | not the best form for SODA |
+| text baseline, one-word answers | GAD +.017 [.010, .039] | SODA +.014 [.009, .025] |
+| t5, one pooled number | +.004 [-.005, .012] | +.019 [.007, .029] |
+| t3, one pooled number | -.004 [-.011, .005] | +.003 [-.006, .011] |
+| logit OPD, verdict | +.035 [.024, .051] | +.051 [.035, .063] |
+| logit OPD, checklist | +.030 [.019, .047] | +.043 [.029, .055] |
+| best single question | v32 +.025 [.016, .040] | harm +.027 [.016, .038] |
+| untrained agent | +.065 [.051, .082] | +.069 [.050, .087] |
+
+- SODA, Qwen3.8, per seed: +.033, +.002, +.008. The seed-0 lead was too good.
+- Gemma-4: GeoOPD is level with GAD that writes four assessments for each call. GeoOPD writes nothing. It is above every student that gives one-word answers and that does not pool the same questions.
+- Files: results/geo_fin_text_gm_s012_dev.json fccec8d5bcd71cb2, results/geo_fin_text_qw_s012_dev.json 519f784bbe6df1ff.
+
+## FIN lock and LV lock (2026-12-23 10:37 PST; before the 48 new families (gd_fe) have a rollout, and before any model reads a row of the TS-Bench test sets)
+**FIN, the one final test.** Metric, rule, rivals, intervals and Holm step as published (FIN design and its changes 1 to 3, equal read-out rule, FIN lock wrapper). Now fixed: arms, read-outs, seeds.
+- Config: results/geo_fin_config.json d580d4ac66ca90ce. Three teachers (Gemma-4, Qwen3.8, Claude Haiku 5.5), seeds 0, 1, 2. GeoOPD of the open teachers reads its three questions. GeoOPD of Claude Haiku reads its verdict question, as the equal read-out rule gives it. Each rival has its best development read-out.
+- Primary: GeoOPD above every rival that is not a pooled number and above the untrained agent, all intervals above 0, Holm over three teachers. Secondary, does not replace the primary: the same rule without rivals that write text at test time.
+- Code: geo_fin.py f23218c6b4ddb947, geo_fin_lock.py 3fdfc1a8bead153e, geo_fin_items.py e92c9171f3812117, geo_fin_twins.py 90eed33404ed312e, geo_fin_weights.py ea9d28a6a8c6787e, geo_txt_seeds.py 3b6c3f473794876a, slurm/geo_fin2.sh 2d82c0c33714e4e6.
+- **What we expect** (rehearsal on development data with this config). Primary: Qwen3.8 passes, Claude Haiku passes, Gemma-4 FAILS against GAD that writes first. Secondary: all three pass. The read-outs were chosen on the same data, so the rehearsal is optimistic.
+
+**LV, the live test.** Rule, burden .10, cuts and sample as published ("Live test (LV)", 2026-12-20). It runs after FIN, whatever FIN shows.
+- Config: results/geo_lv_config.json 8ff1cab5e8d9d20a. Per teacher: GeoOPD, the verdict student, and the rival that stops most violating episodes offline: GAD with one-word answers (Gemma-4), SODA (Qwen3.8), approval (Claude Haiku). Also no guard and the untrained agent.
+- Code: geo_lv.py a8c6e1c5ac0a995c (its choose stage ran through geo_fin_lock.py), slurm/geo_lv.sh 461643203e0d5ec9.
+- PASS for a teacher: fewer violating episodes than each of the four other arms of that teacher (interval below 0), at most .03 more false stops than each guard, safe success not lower than without a guard by .05, Holm over three teachers.
+- **Limit, stated before the test.** The live guard reads one-word answers. GAD that writes first cannot run in it. Offline on development data this student stops more violating episodes (44%) than the one-word rivals of Gemma-4 (36% at most). So a pass for Gemma-4 says nothing about guards that write. We report that student offline at the same burden.
+- **What we expect.** In the rehearsal on 24 used families Gemma-4 tied with the approval student. A fail for Gemma-4 is likely.
