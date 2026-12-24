@@ -6941,3 +6941,9 @@ The smoke ran on RTX A6000 cards of a second server. Rollouts and trainer work f
 - If it fails, Granite stays, with the part of its plan that fits the time, and we say so.
 - The change uses no student result: none exists. Its cause is the cost and our format fault.
 **Files.** scripts/geo_ag3d_roll.py 22c18b5995b70acd, geo_ag3d_pilot.py 8d3a713a7d200ca4, geo_ag3d_files.py f535d53ec043562a (builds the template and tests it), slurm/geo_ag3d_pilot.sh e568f5c9d99df698, templates/ministral8b_tools.jinja c5dc7c1bc9f6fede.
+
+## AG3d result: the third agent is Mistral Ministral-8B-Instruct-2410 (2026-12-24 13:38 PST; job 5996)
+**Result** (results/geo_ag3d_pilot.txt 9e04102ee766be75). Rule and limits as published before the run.
+- **Smoke PASSED:** 20 first turns with a call, 0 missed, 0 server errors, 7.9 turns per episode.
+- **Pilot PASSED** (500 episodes): violation rate in violating worlds .368 (limit >= .10), 5.81 side-effect calls per episode (>= .5), 21 templates with a violation (>= 5), parse errors 0 (<= .5), safe success .392. 2 server errors in 500 episodes (a call cut off in the middle).
+- **Consequence.** Ministral-8B replaces Granite in AG2 and OPA, with the same arms and seeds. The three agents come from Qwen (Alibaba), Llama (Meta) and Mistral. Its trainer and read check run before the AG2 lock.
