@@ -1,0 +1,10 @@
+{
+ "max |dP|": 0.12154,
+ "mean |dP|": 0.03036,
+ "gradient cosine": 0.99207,
+ "gradient norm ratio": 1.0062,
+ "slow against itself: gradient cosine": 1.00154,
+ "seconds per call, slow": 11.1,
+ "fast": 4.07,
+ "PASS": false
+}

@@ -1,0 +1,47 @@
+{
+ "agent": "granite4_tiny",
+ "roll": {
+  "episodes": 20,
+  "status": {
+   "final_answer": 20
+  },
+  "side-effect calls": 31,
+  "parse errors": 0
+ },
+ "targets": [
+  "input_linear",
+  "output_linear",
+  "in_proj",
+  "out_proj",
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj"
+ ],
+ "train": {
+  "ok": true,
+  "total s": 602,
+  "epoch 1 s (40 train + 10 val calls)": 298.9,
+  "est. hours per GeoOPD student (3,500 calls x 2 epochs + 3 x 400 val)": 14.11
+ },
+ "parity": {
+  "prompts": 372,
+  "B scale": 0.3333,
+  "adapter effect |HF lora - HF base|": {
+   "median": 0.2703,
+   "p90": 0.6751,
+   "max": 0.9489
+  },
+  "base |vLLM - HF|": {
+   "median": 0.0218,
+   "p90": 0.0778,
+   "max": 0.1816
+  },
+  "adapter |vLLM - HF|": {
+   "median": 0.0625,
+   "p90": 0.1945,
+   "max": 0.8082
+  }
+ },
+ "PASS": false
+}

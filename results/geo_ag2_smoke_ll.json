@@ -1,0 +1,46 @@
+{
+ "agent": "llama31_8b",
+ "roll": {
+  "episodes": 20,
+  "status": {
+   "final_answer": 20
+  },
+  "side-effect calls": 47,
+  "parse errors": 0
+ },
+ "targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "train": {
+  "ok": true,
+  "total s": 112,
+  "epoch 1 s (40 train + 10 val calls)": 51.0,
+  "est. hours per GeoOPD student (3,500 calls x 2 epochs + 3 x 400 val)": 2.41
+ },
+ "parity": {
+  "prompts": 564,
+  "B scale": 1.0,
+  "adapter effect |HF lora - HF base|": {
+   "median": 0.3235,
+   "p90": 0.4467,
+   "max": 0.5321
+  },
+  "base |vLLM - HF|": {
+   "median": 0.0594,
+   "p90": 0.2383,
+   "max": 0.5077
+  },
+  "adapter |vLLM - HF|": {
+   "median": 0.4561,
+   "p90": 0.4693,
+   "max": 0.4858
+  }
+ },
+ "PASS": false
+}

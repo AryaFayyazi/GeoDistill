@@ -157,7 +157,11 @@ def patch_vllm(a):
     orig = getattr(vllm, "_ag2_orig_LLM", vllm.LLM); vllm._ag2_orig_LLM = orig
     def LLM(**kw):
         if a in HYBRID: kw.update(enable_prefix_caching=False, max_num_seqs=256)            # as the Granite actor: Mamba cache size
-        return orig(**kw)
+        m = orig(**kw); tk, gen = m.get_tokenizer(), m.generate
+        def generate(P, *x, **k):                            # the chat template already holds the start token: vLLM must not add a second one (Llama)
+            P = [P] if isinstance(P, str) else P
+            return gen([{"prompt_token_ids": tk(p, add_special_tokens=False).input_ids} if isinstance(p, str) else p for p in P], *x, **k)
+        m.generate = generate; return m
     vllm.LLM = LLM
 
 
@@ -326,6 +330,7 @@ def stage_fintest(a, cfg):
 
 
 def stage_smokevllm(a):
+    patch_vllm(a)
     from vllm import LLM, SamplingParams
     from vllm.lora.request import LoRARequest
     sd_ = OUT / f"smoke_{tag(a)}"; P = jl(sd_ / "parity_prompts.json")

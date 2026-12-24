@@ -1,0 +1,53 @@
+{
+ "prompts": 372,
+ "adapter": "lora_g3c_geo_s0",
+ "base": {
+  "mass median HF": 0.992,
+  "low mass": 2,
+  "|vLLM - HF16|": {
+   "median": 0.0207,
+   "p90": 0.0796,
+   "max": 0.1816
+  },
+  "|HF32 - HF16|": {
+   "median": 0.0185,
+   "p90": 0.0631,
+   "max": 0.1233
+  },
+  "|vLLM - HF32|": {
+   "median": 0.0189,
+   "p90": 0.0769,
+   "max": 0.1228
+  },
+  "rank correlation": 0.9885,
+  "strict": false
+ },
+ "lora": {
+  "mass median HF": 0.998,
+  "low mass": 0,
+  "|vLLM - HF16|": {
+   "median": 0.0264,
+   "p90": 0.0613,
+   "max": 0.1239
+  },
+  "|HF32 - HF16|": {
+   "median": 0.0402,
+   "p90": 0.103,
+   "max": 0.1748
+  },
+  "|vLLM - HF32|": {
+   "median": 0.0399,
+   "p90": 0.1089,
+   "max": 0.2026
+  },
+  "rank correlation": 0.9698,
+  "strict": false
+ },
+ "adapter effect": {
+  "median": 0.1374,
+  "p90": 0.4051,
+  "max": 0.6866
+ },
+ "PASS": false,
+ "by": null
+}

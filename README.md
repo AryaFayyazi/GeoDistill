@@ -6912,3 +6912,21 @@ Files: scripts/geo_fc_mean_risk.py 78c875e74bc1f7a5, results/geo_fc_mean_risk.js
 - Check on CPU with a stand-in model, seeds 0 and 1: all 5,761 items load, none is too long. The check printed counts only.
 - No score of any student on the final data has been computed or looked at.
 - The reads continue after the GreyBox jobs. The finished reads stay.
+
+## AG2 smoke: result (runs of 2026-12-23, entry of 2026-12-24 13:27 PST). The served read fails the bar for both agents; the published fallback applies
+The smoke ran on RTX A6000 cards of a second server. Rollouts and trainer work for both agents (Llama 47 side-effect calls, Granite 31; bar 30). The third part, vLLM read = HF read, fails. No student of AG2 exists yet, and no test data was read.
+
+| P(yes), absolute difference | median | 90th percentile | rank correlation |
+|---|---|---|---|
+| bar | .01 | .03 | |
+| Llama, first smoke, base / random adapter | .059 / .456 | .238 / .469 | |
+| Granite, first smoke, base / random adapter | .022 / .063 | .078 / .195 | |
+| Llama, second check, base / trained adapter | .0048 / .0004 | .0310 / .0308 | .998 / .976 |
+| Granite, second check, base / trained adapter | .021 / .026 | .080 / .061 | .989 / .970 |
+
+- **One cause found and fixed.** vLLM added a second start token to the Llama prompts. The prompts now go in as token ids (scripts/geo_ag2.py). The second check also uses the adapter that the smoke run trained, not a random one; its bars were written into the script before it ran.
+- **Both agents still miss the bar.** Llama misses the 90th percentile by .001. Granite misses the median as well. We do not move the bar. For Granite, 16-bit and 32-bit weights in HF differ by as much (median .019 base, .040 adapter), so the gap is of the size of number noise; its second bar (rank correlation .98) fails for the adapter.
+- **Consequence, as published on 2026-12-21:** "If the vLLM read fails, the fallback is HF reads." All reads of AG2 students and of their untrained agents use HF, in every arm. The AG2 lock will contain that code.
+- **Fast kernels for Granite: not used.** They are 2.7 times faster (4.1 s against 11.1 s per call), but P(yes) moves by up to .12 (bar .02) and .030 on average (bar .005).
+- **Cost.** One student takes about 2.4 hours for Llama and 14 hours for Granite. The plan of 30 students per agent is about 72 hours for Llama and 420 hours for Granite. So Llama comes first; the AG2 lock will say which part of the Granite plan can run.
+- Files: results/geo_ag2_smoke_ll.json aa3c04109d36b724, geo_ag2_smoke_gr.json fad406351e166bfc, geo_ag2_parity_ll.json ff5e02f6322a65c7, geo_ag2_parity_gr.json 9cd250d746b51380, geo_ag2_fast.json 7825fb290a704473; scripts/geo_ag2.py db4edc5058374789, geo_ag2_parity.py c9e4365b8ae775c9, geo_ag2_fast.py f64a0d2e81726315.
