@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 """CLF (README "CLF plan"): runs the published text-student code (geo_s5d.py, geo_s5g.py, geo_txt_seeds.py; unchanged) with the teacher cl = Claude Haiku 5.5.
-The only addition is the name of the teacher file. Steps that these scripts start as new processes go through this file too.
+Added: the name of the teacher file, and the read suites are the ones of the validation score (without the external suites ex and ax, as in geo_clpool.py). Steps that these scripts start as new processes go through this file too.
 python geo_cl_txt.py mod=geo_s5d stage=sft tt=cl | mod=geo_s5g ... | mod=geo_txt_seeds ... | stage=convert"""
 import json, runpy, subprocess, sys
 from pathlib import Path
 S = Path("/home/arya/geodistill/scripts"); sys.path[:0] = [str(S), "/home/arya/geodistill/kit"]; ME = str(S / "geo_cl_txt.py")
 import geo_bx as B  # noqa: E402
-B.TEACH = dict(B.TEACH, cl="claude_haiku55"); _run = subprocess.run
+import geo_s5 as S5  # noqa: E402
+B.TEACH = dict(B.TEACH, cl="claude_haiku55"); S5.SUITES = tuple(S5.SP) + ("tsb",); _run = subprocess.run
 def run(cmd, *a, **k):
     p = Path(str(cmd[1])) if len(cmd) > 1 else Path("-"); return _run([cmd[0], ME, f"mod={p.stem}", *cmd[2:]] if p.parent == S and p.stem in ("geo_s5d", "geo_s5g", "geo_txt_seeds") else cmd, *a, **k)
 subprocess.run = run
