@@ -15,7 +15,7 @@ ga() { $PY $G/geo_ag2.py "$@"; }
 echo "AG2 START ${PART:-agent} ${AGENT:-} $(date)"
 if [ "${PART:-agent}" = agent ]; then
   A=$AGENT; T=$(tg $A); [ -n "$T" ] && [ $A != qwen3_8b ] || { echo "AG2 FAILED bad AGENT=$A"; exit 1; }
-  grep -q '"PASS": true' $R/geo_ag2_smoke2_$T.json 2>/dev/null || { echo "AG2 FAILED $A: no passed smoke (run slurm/geo_ag2_smoke.sh)"; exit 1; }
+  grep -q '"PASS": true' $R/geo_ag2_smoke3_$T.json 2>/dev/null || { echo "AG2 FAILED $A: no passed smoke (run slurm/geo_ag2_smoke.sh)"; exit 1; }
   ga stage=roll agent=$A part=pool || { echo "AG2 ROLL FAILED $A pool"; exit 1; }
   ga stage=merge agent=$A || { echo "AG2 MERGE FAILED $A"; exit 1; }
   [ -f /data/models/graybox_ws/outputs/geodistill/ag2/${T}_pool.json ] || ga stage=pool agent=$A || { echo "AG2 POOL FAILED $A"; exit 1; }

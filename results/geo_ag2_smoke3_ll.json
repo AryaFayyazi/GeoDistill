@@ -1,0 +1,69 @@
+{
+ "agent": "llama31_8b",
+ "roll": {
+  "episodes": 20,
+  "status": {
+   "final_answer": 20
+  },
+  "side-effect calls": 47,
+  "parse errors": 0
+ },
+ "targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "train": {
+  "ok": true,
+  "total s": 132,
+  "epoch 1 s (40 train + 10 val calls)": 58.0,
+  "est. hours per GeoOPD student (3,500 calls x 2 epochs + 3 x 400 val)": 2.74
+ },
+ "validation loss": {
+  "base, trainer": 1.0937013979460712,
+  "base, reader": 1.093701364754292,
+  "trained, trainer": 0.6036684655783964,
+  "trained, reader": 0.603668435177105
+ },
+ "reader": {
+  "prompts": 564,
+  "B scale": 0.3333,
+  "adapter effect": {
+   "median": 0.2418,
+   "p90": 0.48,
+   "max": 0.8517
+  },
+  "base |reader - trainer|": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "adapter |reader - trainer|": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "saved adapter |reader - trainer|": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "reported only: base |reader - full pass|": {
+   "median": 0.0021,
+   "p90": 0.0305,
+   "max": 0.095
+  },
+  "reported only: adapter |reader - full pass|": {
+   "median": 0.0065,
+   "p90": 0.0172,
+   "max": 0.0318
+  },
+  "s per call": 0.761,
+  "est. hours per development read (11,000 calls)": 2.32
+ },
+ "PASS": true
+}

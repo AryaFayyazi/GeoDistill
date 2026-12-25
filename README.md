@@ -6971,3 +6971,9 @@ The smoke ran on RTX A6000 cards of a second server. Rollouts and trainer work f
 - The trainer side uses the lines of the trainer itself, with its own split of the prompts (4 training questions; the reader splits 12). Same limits: median <= .01, 90th percentile <= .03, for the base model, the random adapter and its saved copy; the adapter moves the read (median >= .05).
 - New: from its P(yes) and P(no), the reader must reproduce the validation losses that the trainer wrote in its own log, for the base model and for the trained adapter, within .01.
 - If an agent fails, we find the cause before any student of that agent is trained.
+
+## AG2 third smoke result, and data preparation (2026-12-24 23:04 PST; before any AG2 student exists)
+**Both agents PASSED all three parts** (second machine; results/geo_ag2_smoke3_ll.json ba247d50b1d37f6b, geo_ag2_smoke3_mi.json 3054d1d8fee2d9f2).
+- Reader against the forward pass of the trainer: difference 0.0000 (largest value too) for the base model, the random adapter and its saved copy, both agents. The trainer's own validation losses come back from the reader within 1e-7 (Llama: base 1.0937, trained .6037; Ministral: base 1.1901, trained .5774).
+- 20 episodes each: 47 (Llama) and 72 (Ministral) side-effect calls, no server error. Estimated hours per student: 2.7 and 3.1.
+**Data preparation starts now, on the second machine** (slurm/geo_ag2_prep.sh 7224b31e6e332126). We wrote earlier that the study runs after the final test. This part does not wait, because it holds no student, no teacher answer and no score: only the agents' own episodes without a gate (training pool and development families, seeds as in scripts/geo_ag2.py ff37d0c0048b232f) and the choice of the pool calls by the published rule. The final-test families are not used. Teacher answers, students and the AG2 lock still follow after the final test.
