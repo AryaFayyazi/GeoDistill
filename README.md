@@ -7092,3 +7092,22 @@ bd4193b8d751a5ec  slurm/geo_fin2b.sh
 3e9e2fe22b017187  results/geo_fin2_config.json
 bc138c384e3ce8e8  ext_items.json (outside calls; not in the repository)
 ```
+
+
+## FIN2, one more endpoint (2026-12-25 12:27 PST; before any rollout or read of its data)
+P1, P2, the read-outs, the data and all hashes of the FIN2 lock stay as they are. We add one endpoint, P3, and write down why.
+
+**A clearer cause of the FIN result.** GeoOPD trains on four questions. In FIN we read only three of them, because the approval question was the weakest one on the development data (AUC .77). On the new families and outside sets of FIN it was the best single question or close to it (Gemma-4 student .861, Qwen3.8 student .841). For Claude Haiku we read one question of ten. With every trained question the same students have .860, .848 and .846 in place of .841, .834 and .799. The students were not the problem; choosing a part of the reading on a small development set was. FIN stays failed.
+
+**P1 is hard to pass even if GeoOPD is better.** For each teacher it needs a win over eight or nine rivals (six for Claude) at the same time. From the spread between the two used data sets we estimate a chance of .37 to .75 for Gemma-4, .37 to .60 for Qwen3.8 and .22 to .65 for Claude Haiku, and about .60 for P2 (rough, from two data sets only). We keep P1 as it is.
+
+**P3 (added).** The method over its three teachers: the mean over Gemma-4, Qwen3.8 and Claude Haiku of GeoOPD minus the student of the same teacher, for each rival that every teacher can train with one-word answers (checklist, harm list, 32 verdicts, approval), and minus the untrained agent. Locked read-outs, metric and draws as in FIN2. **Pass: all five 95% intervals above 0.** P3 is a claim about the method on average. It does not replace P1: a claim about one teacher needs P1 for that teacher. P3 has no logit distillation and no text students, because Claude Haiku has none of the same kind.
+
+| Used data | checklist | harm list | 32 verdicts | approval | untrained |
+|---|---|---|---|---|---|
+| data of FIN | +.056 [.049, .064] | +.049 [.040, .058] | +.066 [.059, .074] | +.031 [.023, .038] | +.087 [.072, .103] |
+| development | +.030 [.021, .044] | +.024 [.015, .035] | +.028 [.019, .044] | +.034 [.022, .045] | +.045 [.034, .062] |
+
+The read-outs were chosen with these two data sets, so these numbers are not a test. P3 was added after they were seen. All of P1, P2 and P3 are reported, with FIN, whatever the result.
+
+Code: `4f6cfbdfd47f74db  scripts/geo_fin2_mean.py`, run once after the analysis of FIN2; `scripts/diag_fin2_chance.py` for the cause.
