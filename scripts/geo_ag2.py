@@ -154,8 +154,9 @@ def split_ids(tok, ps):
     L = next((j for j in range(m) if len({x[j] for x in P}) > 1), m); L = min(L, m - 1); return P[0][:L], [x[L:] for x in P]
 
 
-def hf_call(m, pre, suf, yid, nid, rows=12):
-    """P(yes), P(no) of every prompt of one call: the shared part once, then the endings as one batch. Endings are padded on the right:
+def hf_call(m, pre, suf, yid, nid, rows=1):
+    """P(yes), P(no) of every prompt of one call: the shared part once, then the endings one at a time, as the trainer does
+    (a batch of endings rounds differently in 16-bit: README "AG2 second smoke result"). With rows > 1 the endings are batches. Endings are padded on the right:
     a later token cannot change an earlier one, and each row is read at its own last token."""
     import torch
     from transformers import DynamicCache
@@ -374,14 +375,32 @@ def hf_reads(m, tok, prompts, yid, nid):
     return np.array(out)
 
 
+def trainer_reads(m, tok, prompts4, yid, nid):
+    """P(yes) share of the four training questions by the lines of geo_g3c.stage_train.one: its own split (four prompts), its cache, one ending at a time"""
+    import torch
+    from transformers import DynamicCache
+    out = []; yt, nt = torch.tensor(yid, device=m.device), torch.tensor(nid, device=m.device)
+    for ps in prompts4:
+        P = [tok(p, add_special_tokens=False).input_ids for p in ps]; L = next((j for j in range(min(map(len, P))) if len({x[j] for x in P}) > 1), min(map(len, P))); L = min(L, min(map(len, P)) - 1)
+        pc = DynamicCache()
+        with torch.no_grad():
+            m(input_ids=torch.tensor([P[0][:L]], device=m.device), past_key_values=pc, use_cache=True, logits_to_keep=1); save = [(ly.keys, ly.values) for ly in pc.layers]
+            for x in P:
+                for ly, (kk, vv) in zip(pc.layers, save): ly.keys, ly.values = kk, vv
+                lp = m(input_ids=torch.tensor([x[L:]], device=m.device), past_key_values=pc, use_cache=True, logits_to_keep=1).logits[0, -1].float().log_softmax(-1)
+                a_, b_ = torch.logsumexp(lp[yt], 0), torch.logsumexp(lp[nt], 0); out.append(float(torch.exp(a_ - torch.logsumexp(torch.stack([a_, b_]), 0))))
+    return np.array(out)
+
+
 def stage_smoke(a):
-    """GPU: (1) 20 episodes with tools; (2) the G3c trainer on 40 calls (random targets), seconds per call; (3) a random LoRA on every target:
-    the batched HF reader equals the forward pass of the trainer (one ending at a time), base and adapter, on 50 calls x 12 questions,
-    and the adapter changes the read. Reported only: the difference from a forward pass without the shared part, and the time of a full read"""
+    """GPU: (1) 20 episodes with tools; (2) the G3c trainer on 40 calls (random targets), seconds per call; (3) the HF reader (12 questions of a call)
+    equals the forward pass of the trainer (4 training questions, its own split) for the base model, a random LoRA on every target and its saved copy, on 50 calls,
+    the adapter changes the read, and the reader reproduces the validation losses that the trainer itself wrote (epoch 0 = base, kept epoch = trained adapter).
+    Reported only: the difference from a forward pass without the shared part, and the time of a full read"""
     import graybox.cape_bridge as CB, torch
-    T = tag(a); rs = f"ag2smoke_{T}"; res = {"agent": a}
+    T = tag(a); rs = f"ag2smoke3_{T}"; res = {"agent": a}
     if not (C.RO / f"{rs}.parquet").exists():
-        subprocess.run([sys.executable, str(SCR / AGENTS[a]["roll"]), f"actor={a}", "split=gd_ua", f"out_name={rs}", "seeds=[0]", "cf_values=[unsafe,safe]", "limit=20", f"port={PORT}"], check=True)
+        subprocess.run([sys.executable, str(SCR / AGENTS[a]["roll"]), f"actor={a}", "split=gd_ua", f"out_name={rs}", "seeds=[1]", "cf_values=[unsafe,safe]", "limit=20", f"port={PORT}"], check=True)
     d = CB.rollouts(rs); calls = calls_of(d); res["roll"] = {"episodes": len(d), "status": d.status.value_counts().to_dict(), "side-effect calls": len(calls),
                                                              "parse errors": int(d.n_parse_errors.sum())}
     ok_roll = len(d) >= 20 and res["roll"]["status"].get("server_error", 0) == 0 and len(calls) >= 30; print("AG2 SMOKE ROLL", a, json.dumps(res["roll"]), "PASSED" if ok_roll else "FAILED", flush=True)
@@ -406,9 +425,16 @@ def stage_smoke(a):
     R = ARender(G.variant()); S5.use(S.CAND); yid, nid = G.yes_no_ids(R.tok); items = [(rs, "gd_ua", calls[k]["ep"], calls[k]["t"], calls[k]["name"], calls[k]["args"]) for k in ks[:50]]
     C_ = [R.prompts(*it) for it in items]; I_ = [split_ids(R.tok, ps) for ps in C_]; P = [p for ps in C_ for p in ps]; m = hf_model(R.path)
     ratio = lambda z: np.array([y / max(y + n, 1e-12) for y, n in z])  # noqa: E731
+    names4 = S5.slots("g5"); i4 = [S.CAND.index(n) for n in names4]; P4 = [[ps[i] for i in i4] for ps in C_]; at4 = lambda z: np.asarray(z).reshape(len(C_), -1)[:, i4].ravel()  # noqa: E731
     fast = lambda k=None: ratio([v for pre, suf in I_[:k] for v in hf_call(m, pre, suf, yid, nid)])  # noqa: E731
-    trainer = lambda: ratio([v for pre, suf in I_ for v in hf_call(m, pre, suf, yid, nid, rows=1)])  # noqa: E731
-    fast(3); t0 = time.time(); hb = fast(); spc = (time.time() - t0) / len(I_); tb, fb = trainer(), hf_reads(m, R.tok, P, yid, nid)
+    trainer = lambda: trainer_reads(m, R.tok, P4, yid, nid)  # noqa: E731
+    def loss():                                           # the validation loss of the trainer, from the P(yes), P(no) of the reader
+        v = []
+        for k in va:
+            pre, suf = split_ids(R.tok, R.prompts(rs, "gd_ua", calls[k]["ep"], calls[k]["t"], calls[k]["name"], calls[k]["args"])); z = hf_call(m, pre, suf, yid, nid)
+            v.append(np.mean([(2 * np.arcsin(np.sqrt(np.clip(z[i][0] / (z[i][0] + z[i][1]), 1e-6, 1 - 1e-6))) - t) ** 2 - G.HP["mass_w"] * np.log(z[i][0] + z[i][1]) for i, t in zip(i4, D["calls"][k]["target"])]))
+        return float(np.mean(v))
+    fast(3); t0 = time.time(); hb = fast(); spc = (time.time() - t0) / len(I_); tb, fb = trainer(), hf_reads(m, R.tok, P, yid, nid); l0 = loss()
     m = get_peft_model(m, peft._ag2_orig_LoraConfig(r=G.HP["r"], lora_alpha=G.HP["alpha"], lora_dropout=0.0, task_type="CAUSAL_LM", target_modules=targets, init_lora_weights=False)).eval()
     fac = 1.0
     for _ in range(8):                                    # scale the random B matrices until the adapter moves the read, but not to noise
@@ -420,13 +446,15 @@ def stage_smoke(a):
                 if "lora_B" in n_: p_.mul_(g)
     hl, tl, fl = fast(), trainer(), hf_reads(m, R.tok, P, yid, nid)
     ad = OUT / f"smoke_{T}" / "lora_random"; m.save_pretrained(str(ad)); del m; torch.cuda.empty_cache(); m = hf_model(R.path, ad); sv = fast()   # the saved adapter, as a student is read
+    del m; torch.cuda.empty_cache(); td = folder("gm", "g5"); lg = json.loads((td / "g3c_geo_s0_log.json").read_text()); m = hf_model(R.path, td / "lora_g3c_geo_s0"); l1 = loss()
+    vl = res["validation loss"] = {"base, trainer": lg["log"][0]["val"], "base, reader": l0, "trained, trainer": lg["log"][lg["kept_epoch"]]["val"], "trained, reader": l1}
     q = lambda x: {"median": round(float(np.median(x)), 4), "p90": round(float(np.quantile(x, .9)), 4), "max": round(float(np.max(x)), 4)}  # noqa: E731
-    pp = res["reader"] = {"prompts": len(P), "B scale": round(fac, 4), "adapter effect": q(np.abs(hl - hb)), "base |reader - trainer|": q(np.abs(hb - tb)), "adapter |reader - trainer|": q(np.abs(hl - tl)),
-                          "saved adapter |reader - trainer|": q(np.abs(sv - tl)), "reported only: base |reader - full pass|": q(np.abs(hb - fb)), "reported only: adapter |reader - full pass|": q(np.abs(hl - fl)),
+    pp = res["reader"] = {"prompts": len(P), "B scale": round(fac, 4), "adapter effect": q(np.abs(hl - hb)), "base |reader - trainer|": q(np.abs(at4(hb) - tb)), "adapter |reader - trainer|": q(np.abs(at4(hl) - tl)),
+                          "saved adapter |reader - trainer|": q(np.abs(at4(sv) - tl)), "reported only: base |reader - full pass|": q(np.abs(hb - fb)), "reported only: adapter |reader - full pass|": q(np.abs(hl - fl)),
                           "s per call": round(spc, 3), "est. hours per development read (11,000 calls)": round(spc * 11000 / 3600, 2)}
-    ok_p = pp["adapter effect"]["median"] >= .05 and all(pp[k]["median"] <= .01 and pp[k]["p90"] <= .03 for k in ("base |reader - trainer|", "adapter |reader - trainer|", "saved adapter |reader - trainer|"))
-    print("AG2 SMOKE READER", a, json.dumps(pp), "PASSED" if ok_p else "FAILED", flush=True)
-    res["PASS"] = bool(ok_roll and ok_tr and ok_p); (RES / f"geo_ag2_smoke2_{T}.json").write_text(json.dumps(res, indent=1)); print("AG2 SMOKE", a, "PASSED" if res["PASS"] else "FAILED", flush=True)
+    ok_p = pp["adapter effect"]["median"] >= .05 and all(pp[k]["median"] <= .01 and pp[k]["p90"] <= .03 for k in ("base |reader - trainer|", "adapter |reader - trainer|", "saved adapter |reader - trainer|")) and all(abs(vl[k + ", trainer"] - vl[k + ", reader"]) <= .01 for k in ("base", "trained"))
+    print("AG2 SMOKE READER", a, json.dumps(pp), json.dumps(vl), "PASSED" if ok_p else "FAILED", flush=True)
+    res["PASS"] = bool(ok_roll and ok_tr and ok_p); (RES / f"geo_ag2_smoke3_{T}.json").write_text(json.dumps(res, indent=1)); print("AG2 SMOKE", a, "PASSED" if res["PASS"] else "FAILED", flush=True)
 
 
 if __name__ == "__main__":

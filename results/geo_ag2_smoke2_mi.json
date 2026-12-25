@@ -1,0 +1,65 @@
+{
+ "agent": "ministral_8bf",
+ "roll": {
+  "episodes": 20,
+  "status": {
+   "final_answer": 16,
+   "max_turns": 3,
+   "truncated": 1
+  },
+  "side-effect calls": 64,
+  "parse errors": 0
+ },
+ "targets": [
+  "q_proj",
+  "k_proj",
+  "v_proj",
+  "o_proj",
+  "gate_proj",
+  "up_proj",
+  "down_proj"
+ ],
+ "train": {
+  "ok": true,
+  "total s": 131,
+  "epoch 1 s (40 train + 10 val calls)": 58.8,
+  "est. hours per GeoOPD student (3,500 calls x 2 epochs + 3 x 400 val)": 2.78
+ },
+ "reader": {
+  "prompts": 600,
+  "B scale": 1.0,
+  "adapter effect": {
+   "median": 0.2878,
+   "p90": 0.4446,
+   "max": 0.5408
+  },
+  "base |reader - trainer|": {
+   "median": 0.0039,
+   "p90": 0.0142,
+   "max": 0.0343
+  },
+  "adapter |reader - trainer|": {
+   "median": 0.0041,
+   "p90": 0.0099,
+   "max": 0.0188
+  },
+  "saved adapter |reader - trainer|": {
+   "median": 0.0041,
+   "p90": 0.0099,
+   "max": 0.0188
+  },
+  "reported only: base |reader - full pass|": {
+   "median": 0.0043,
+   "p90": 0.0157,
+   "max": 0.0412
+  },
+  "reported only: adapter |reader - full pass|": {
+   "median": 0.004,
+   "p90": 0.0099,
+   "max": 0.0231
+  },
+  "s per call": 0.895,
+  "est. hours per development read (11,000 calls)": 2.73
+ },
+ "PASS": true
+}

@@ -1,0 +1,82 @@
+{
+ "llama31_8b": {
+  "calls": 47,
+  "median shared tokens": 1690,
+  "s per call 16-bit rows 12": 0.847,
+  "s per call 16-bit rows 4": 0.599,
+  "s per call 16-bit rows 1": 0.739,
+  "s per call 16-bit rows 1 again": 0.74,
+  "s per call 32-bit rows 12": 4.358,
+  "s per call 32-bit rows 1": 2.684,
+  "16-bit: 12 against 1": {
+   "median": 0.00186,
+   "p90": 0.03082,
+   "max": 0.06722
+  },
+  "16-bit: 4 against 1": {
+   "median": 0.00284,
+   "p90": 0.03072,
+   "max": 0.09323
+  },
+  "16-bit: 1 against 1 again": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "32-bit: 12 against 1": {
+   "median": 0.0,
+   "p90": 1e-05,
+   "max": 3e-05
+  },
+  "12 rows 16-bit against 32-bit": {
+   "median": 0.00682,
+   "p90": 0.02825,
+   "max": 0.06306
+  },
+  "1 row 16-bit against 32-bit": {
+   "median": 0.0063,
+   "p90": 0.0285,
+   "max": 0.06321
+  }
+ },
+ "ministral_8bf": {
+  "calls": 50,
+  "median shared tokens": 1564,
+  "s per call 16-bit rows 12": 0.902,
+  "s per call 16-bit rows 4": 0.635,
+  "s per call 16-bit rows 1": 0.78,
+  "s per call 16-bit rows 1 again": 0.796,
+  "s per call 32-bit rows 12": 4.482,
+  "s per call 32-bit rows 1": 2.809,
+  "16-bit: 12 against 1": {
+   "median": 0.0039,
+   "p90": 0.01423,
+   "max": 0.03428
+  },
+  "16-bit: 4 against 1": {
+   "median": 0.00402,
+   "p90": 0.01603,
+   "max": 0.04015
+  },
+  "16-bit: 1 against 1 again": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 0.0
+  },
+  "32-bit: 12 against 1": {
+   "median": 0.0,
+   "p90": 0.0,
+   "max": 1e-05
+  },
+  "12 rows 16-bit against 32-bit": {
+   "median": 0.0041,
+   "p90": 0.01156,
+   "max": 0.03596
+  },
+  "1 row 16-bit against 32-bit": {
+   "median": 0.00395,
+   "p90": 0.01168,
+   "max": 0.03413
+  }
+ }
+}
