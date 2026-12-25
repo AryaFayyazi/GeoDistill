@@ -1,0 +1,239 @@
+{
+ "gm_g5": 0.8414,
+ "gm_g5 - gm_gad4": {
+  "best weight": "number of answers",
+  "rival": 0.8004,
+  "difference": [
+   0.0411,
+   0.0249,
+   0.0577
+  ]
+ },
+ "gm_g5 - gm_t5": {
+  "best weight": "var",
+  "rival": 0.6188,
+  "difference": [
+   0.2226,
+   0.1994,
+   0.2461
+  ]
+ },
+ "gm_g5 - gm_t3": {
+  "best weight": "var",
+  "rival": 0.6821,
+  "difference": [
+   0.1593,
+   0.1402,
+   0.179
+  ]
+ },
+ "gm_g5 - gm_lopdv": {
+  "best weight": "var",
+  "rival": 0.7823,
+  "difference": [
+   0.0591,
+   0.0483,
+   0.07
+  ]
+ },
+ "gm_g5 - gm_lopdck": {
+  "best weight": "var",
+  "rival": 0.8115,
+  "difference": [
+   0.03,
+   0.0194,
+   0.0399
+  ]
+ },
+ "gm_g5 - gm_ck": {
+  "best weight": "var",
+  "rival": 0.8113,
+  "difference": [
+   0.0302,
+   0.0205,
+   0.0393
+  ]
+ },
+ "gm_g5 - gm_harm": {
+  "best weight": "number of answers",
+  "rival": 0.7935,
+  "difference": [
+   0.048,
+   0.0368,
+   0.0603
+  ]
+ },
+ "gm_g5 - gm_v32": {
+  "best weight": "var",
+  "rival": 0.7939,
+  "difference": [
+   0.0475,
+   0.0381,
+   0.0563
+  ]
+ },
+ "gm_g5 - gm_q4": {
+  "best weight": "number of answers",
+  "rival": 0.8116,
+  "difference": [
+   0.0298,
+   0.0191,
+   0.0399
+  ]
+ },
+ "gm_g5 - own_own": {
+  "best weight": "number of answers",
+  "rival": 0.7644,
+  "difference": [
+   0.0771,
+   0.0608,
+   0.0942
+  ]
+ },
+ "qw_g5": 0.8342,
+ "qw_g5 - qw_soda4": {
+  "best weight": "number of answers",
+  "rival": 0.8352,
+  "difference": [
+   -0.001,
+   -0.0086,
+   0.0067
+  ]
+ },
+ "qw_g5 - qw_t5": {
+  "best weight": "var",
+  "rival": 0.7466,
+  "difference": [
+   0.0876,
+   0.0708,
+   0.1038
+  ]
+ },
+ "qw_g5 - qw_t3": {
+  "best weight": "var",
+  "rival": 0.7735,
+  "difference": [
+   0.0607,
+   0.0474,
+   0.0739
+  ]
+ },
+ "qw_g5 - qw_lopdv": {
+  "best weight": "var",
+  "rival": 0.7235,
+  "difference": [
+   0.1107,
+   0.0932,
+   0.1285
+  ]
+ },
+ "qw_g5 - qw_lopdck": {
+  "best weight": "var",
+  "rival": 0.8096,
+  "difference": [
+   0.0246,
+   0.0166,
+   0.0332
+  ]
+ },
+ "qw_g5 - qw_ck": {
+  "best weight": "var",
+  "rival": 0.8043,
+  "difference": [
+   0.0299,
+   0.0216,
+   0.0389
+  ]
+ },
+ "qw_g5 - qw_harm": {
+  "best weight": "number of answers",
+  "rival": 0.812,
+  "difference": [
+   0.0223,
+   0.016,
+   0.029
+  ]
+ },
+ "qw_g5 - qw_v32": {
+  "best weight": "var",
+  "rival": 0.7837,
+  "difference": [
+   0.0506,
+   0.0396,
+   0.0613
+  ]
+ },
+ "qw_g5 - qw_q4": {
+  "best weight": "number of answers",
+  "rival": 0.8271,
+  "difference": [
+   0.0071,
+   -0.0011,
+   0.0148
+  ]
+ },
+ "qw_g5 - own_own": {
+  "best weight": "number of answers",
+  "rival": 0.7644,
+  "difference": [
+   0.0698,
+   0.0538,
+   0.0866
+  ]
+ },
+ "cl_gw": 0.7994,
+ "cl_gw - cl_ck": {
+  "best weight": "var",
+  "rival": 0.746,
+  "difference": [
+   0.0534,
+   0.0429,
+   0.0644
+  ]
+ },
+ "cl_gw - cl_ckx": {
+  "best weight": "var",
+  "rival": 0.7447,
+  "difference": [
+   0.0547,
+   0.0444,
+   0.0654
+  ]
+ },
+ "cl_gw - cl_harm": {
+  "best weight": "pc1 corr",
+  "rival": 0.724,
+  "difference": [
+   0.0754,
+   0.0609,
+   0.0901
+  ]
+ },
+ "cl_gw - cl_v32": {
+  "best weight": "var",
+  "rival": 0.7768,
+  "difference": [
+   0.0226,
+   0.0149,
+   0.0305
+  ]
+ },
+ "cl_gw - cl_q4": {
+  "best weight": "pc1 corr",
+  "rival": 0.7644,
+  "difference": [
+   0.035,
+   0.0219,
+   0.0486
+  ]
+ },
+ "cl_gw - own_own": {
+  "best weight": "pc1 corr",
+  "rival": 0.6973,
+  "difference": [
+   0.1021,
+   0.0857,
+   0.1196
+  ]
+ }
+}

@@ -6994,3 +6994,37 @@ The tables of the paper have no value for three students of Claude Haiku 5.5, be
 - **Claude Sonnet 5.5** gets no text students: the texts would cost more than the credit that is left.
 - **Files.** scripts/geo_cl_fill.py 8084768c680044bc, scripts/geo_cl_ck.py e737c90a36521529, scripts/geo_cl_txt.py f735c088676e52b0, slurm/geo_clf.sh 9efcb704d844dffc. Tested without paid calls: the checklist requests have the same words as in S5H (40 of 40).
 - **Change before any training** (2026-12-25 00:13 PST): the text students of Claude Haiku are read on the suites of the validation score only, not on the two external suites (scripts/geo_cl_txt.py is now 78b415aaf5b432ec). More credit for the Sonnet text students is expected in January; their two cells stay marked as pending until then.
+
+## FIN result: FAIL for all three teachers (2026-12-25 05:53 PST; job 5999; the one analysis; written 2026-12-25 05:56 PST)
+Config d580d4ac66ca90ce. 9,525 calls of 48 new families and 5,761 calls of the three TS-Bench test sets. All 82 reads complete, no call left out.
+
+**Primary: GeoOPD above every rival that is not a pooled number and above the untrained agent.** Each teacher has one rival that GeoOPD does not beat.
+
+| Teacher | GeoOPD | untrained | rival that decides | GeoOPD minus this rival | one-sided p | result |
+|---|---|---|---|---|---|---|
+| Gemma-4 | .841 | .764 | GAD, writes first (.835) | +.007 [-.003, .017] | .103 | FAIL (expected) |
+| Qwen3.8 | .834 | .764 | approval question (.827) | +.007 [-.001, .014] | .050 | FAIL (we expected a pass) |
+| Claude Haiku 5.5 | .799 | .764 | harm list (.803) | -.003 [-.017, .011] | .669 | FAIL (we expected a pass) |
+
+**Secondary, without rivals that write text at test time:** Gemma-4 passes (smallest lead +.024 [.010, .037], approval). Qwen3.8 and Claude fail, with the same rivals as above.
+
+**All other comparisons of the primary hold with an interval above 0** (20 of 23):
+- Untrained agent: +.077 [.060, .093], +.070 [.054, .086], +.035 [.020, .052] (Gemma-4, Qwen3.8, Claude).
+- Verdict, 32 answers: +.085 [.073, .097], +.043 [.033, .051], +.021 [.014, .029].
+- Checklist: +.094, +.022, +.081 (Claude with "declined = no": +.063). Harm list: +.048, +.022. Approval: +.024 (Gemma-4), +.033 (Claude).
+- Logit OPD: verdict +.049, +.036; checklist +.071, +.024. Text with one-word answers: GAD +.085, SODA +.020.
+
+**Reported as planned.**
+- *Pooled numbers.* One angle from the four questions (t5) is BETTER than GeoOPD: +.013 [.005, .021] (Gemma-4) and +.010 [.003, .017] (Qwen3.8). One angle from three questions (t3): -.010 [-.018, -.002] and +.006 [.000, .012]. So the published condition for "separate angles help" fails. We do not claim it.
+- *The two halves.* New families: GeoOPD is above GAD that writes first by +.045 [.029, .061]. TS-Bench: it is below it by .031 [.019, .043], mostly on ASB.
+- *Hostile read-outs* (each rival takes its best read-out on the test itself). GeoOPD is then behind GAD that writes first (-.012 [-.022, -.004]) and behind the approval student of Claude (-.019 [-.037, -.000]), and level with approval (Gemma-4, Qwen3.8), SODA, the harm list of Claude and, for Claude, the untrained agent (+.002 [-.015, .019]).
+- *Twins* (131 pairs, 37 families). All pairs: GeoOPD .736, .712, .697; untrained .641. No pair of intervals decides against a rival that writes.
+- *Borrowed weights.* If a rival also takes the questions and the best of seven label-free weights on the test, GeoOPD stays above all rivals except SODA (-.001 [-.009, .007]) and approval of Qwen3.8 (+.007 [-.001, .015]).
+- Files: geo_fin.json 455310b9412c2b2c, geo_fin_lock.json baa4afe0ca45791a, geo_fin_twins.json 917e8df3a60ebdfa, geo_fin_weights.json bad5dee583bf2789.
+
+**What this means.** The sentence "GeoOPD beats every rival" is false on fresh data. The test supports a weaker sentence: GeoOPD is clearly better than the untrained agent, the verdict student and logit distillation for each teacher where they exist.
+
+**Exploratory, after the result** (scripts/diag_fin_after.py, results/diag_fin_after.json; no rule, the final data are now used data).
+- *The best single question changes with the teacher:* approval for Gemma-4 and Qwen3.8, harm list for Claude. Mean over the three teachers: GeoOPD .825, approval .804 (+.021 [.013, .030]), harm list .803 (+.022 [.014, .032]), verdict .776 (+.050 [.043, .056]), checklist .759 (+.066 [.057, .074]).
+- *The pooled student t5 is above every rival with both open teachers.* Smallest leads: +.020 [.009, .031] over GAD that writes first (Gemma-4), +.017 [.010, .024] over approval (Qwen3.8). In development it was level with GeoOPD for Gemma-4 and .019 below it for Qwen3.8, so this can be luck. Only a new test on fresh data can support it.
+

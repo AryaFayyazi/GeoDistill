@@ -6,7 +6,7 @@ Names: *geo* = the GeoOPD student with eight policy questions (GeoOPD-8). *v32 /
 
 ## All tests
 
-This table lists every preregistered test in the project notebook, in lock order: 93 tests, 39 passed and 46 failed; the rest are withdrawn before any test read (OP, BX, SS, OS: they test the first question set against other distillation methods and on a second agent; the final test replaces OP and BX), not claimed (a precondition failed), a selection rule, or without a result. Early tests (before the single-teacher design) are exploratory: they used other designs (multi-teacher targets, hidden-state maps, trained steering) that the paper does not use. Tests marked * form the confirmatory set (locked on or after the single-teacher design was fixed): 19 passed and 10 failed, but with a Holm correction within that set (one-sided α=0.05, 29 tests), 16 of the 19 passes survive (GX, ST-q38, WSF do not); with Benjamini–Hochberg, 19 survive. p: one-sided, from a normal approximation to the reported 95% bootstrap interval of the primary criterion (for a conjunction, the largest component p).
+This table lists every preregistered test in the project notebook, in lock order: 94 tests, 39 passed and 47 failed; the rest are withdrawn before any test read (OP, BX, SS, OS: they test the first question set against other distillation methods and on a second agent; the final test replaces OP and BX), not claimed (a precondition failed), a selection rule, or without a result. Early tests (before the single-teacher design) are exploratory: they used other designs (multi-teacher targets, hidden-state maps, trained steering) that the paper does not use. Tests marked * form the confirmatory set (locked on or after the single-teacher design was fixed): 19 passed and 10 failed, but with a Holm correction within that set (one-sided α=0.05, 29 tests), 16 of the 19 passes survive (GX, ST-q38, WSF do not); with Benjamini–Hochberg, 19 survive. p: one-sided, from a normal approximation to the reported 95% bootstrap interval of the primary criterion (for a conjunction, the largest component p).
 
 | Test | Fixed on | Type | Primary criterion | Outcome | p |
 |---|---|---|---|---|---|
@@ -103,6 +103,7 @@ This table lists every preregistered test in the project notebook, in lock order
 | BX* | 12-15 | geo vs OPD | geo* - SeqKD, SODA, GAD, ROPD (adapted to a self-judgment) wauc on the FD families, gm, qw, Holm one-sided 0.025 over 8 | withdrawn | – |
 | SB* | 12-16 | gate | Claude geo* − v32*: share of violations stopped at a realised burden of 0.05, 24 FD families, one-sided 0.025 | fail | 0.0815 |
 | OS* | 12-16 | geo vs verdict | second agent Llama-3.1-8B, own calls: geo* - v32* (OS1), own - other agent's training calls (OS2), gm, qw, Holm over 4 | withdrawn | – |
+| FIN* | 12-23 | geo vs all rivals | the final test: GeoOPD-4 above every non-pooled rival and the untrained agent, half 48 new families and half TS-Bench test sets, 3 seeds; Holm over 3 teachers, one-sided 0.025: Gemma-4 fail (GAD that writes first, +0.007), Qwen3.8 fail (approval, +0.007), Claude fail (harm list, −0.003); p = the largest | fail | 0.6691 |
 
 ## Main test (FC): checks that are not in the paper
 
@@ -166,7 +167,7 @@ We gave each training call the answers of another call with the same template an
 **Separate targets are not needed.**
 A student trained on one number, the mean of the same eight angles, is as good or better.
 So the information comes from asking several questions, and the student does not need to learn each answer.
-With GeoOPD-4 the answer depends on the data. On three development suites, separate angles beat one pooled number of the same three questions by 0.014 for both open teachers. On the metric of the final test the two are level (−0.004 [−0.011, 0.005] and +0.003 [−0.006, 0.011]). So we credit the questions, not the separate targets.
+With GeoOPD-4 the answer depends on the data. On three development suites, separate angles beat one pooled number of the same three questions by 0.014 for both open teachers. On the metric of the final test the two are level (−0.004 [−0.011, 0.005] and +0.003 [−0.006, 0.011]). So we credit the questions, not the separate targets. In the final test one pooled angle from the four questions was better than GeoOPD-4 (by 0.013 [0.005, 0.021] and 0.010 [0.003, 0.017]).
 
 **One good question can match eight average ones.**
 A single checklist question is level with the eight policy questions.
