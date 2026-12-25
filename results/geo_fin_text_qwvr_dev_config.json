@@ -1,0 +1,20 @@
+{
+ "teachers": {
+  "qw": [
+   "g5",
+   "soda4",
+   "soda4vr"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "qw_g5": "three",
+  "qw_soda4": "three",
+  "qw_soda4vr": "own slots"
+ }
+}
