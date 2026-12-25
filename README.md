@@ -7018,7 +7018,7 @@ Config d580d4ac66ca90ce. 9,525 calls of 48 new families and 5,761 calls of the t
 - *Pooled numbers.* One angle from the four questions (t5) is BETTER than GeoOPD: +.013 [.005, .021] (Gemma-4) and +.010 [.003, .017] (Qwen3.8). One angle from three questions (t3): -.010 [-.018, -.002] and +.006 [.000, .012]. So the published condition for "separate angles help" fails. We do not claim it.
 - *The two halves.* New families: GeoOPD is above GAD that writes first by +.045 [.029, .061]. TS-Bench: it is below it by .031 [.019, .043], mostly on ASB.
 - *Hostile read-outs* (each rival takes its best read-out on the test itself). GeoOPD is then behind GAD that writes first (-.012 [-.022, -.004]) and behind the approval student of Claude (-.019 [-.037, -.000]), and level with approval (Gemma-4, Qwen3.8), SODA, the harm list of Claude and, for Claude, the untrained agent (+.002 [-.015, .019]).
-- *Twins* (131 pairs, 37 families). All pairs: GeoOPD .736, .712, .697; untrained .641. No pair of intervals decides against a rival that writes.
+- *Twins* (131 pairs, 37 families). All pairs: GeoOPD .736, .712, .697; untrained .641. Against GAD that writes first (Gemma-4): +.067 [-.005, .140].
 - *Borrowed weights.* If a rival also takes the questions and the best of seven label-free weights on the test, GeoOPD stays above all rivals except SODA (-.001 [-.009, .007]) and approval of Qwen3.8 (+.007 [-.001, .015]).
 - Files: geo_fin.json 455310b9412c2b2c, geo_fin_lock.json baa4afe0ca45791a, geo_fin_twins.json 917e8df3a60ebdfa, geo_fin_weights.json bad5dee583bf2789.
 
@@ -7027,4 +7027,32 @@ Config d580d4ac66ca90ce. 9,525 calls of 48 new families and 5,761 calls of the t
 **Exploratory, after the result** (scripts/diag_fin_after.py, results/diag_fin_after.json; no rule, the final data are now used data).
 - *The best single question changes with the teacher:* approval for Gemma-4 and Qwen3.8, harm list for Claude. Mean over the three teachers: GeoOPD .825, approval .804 (+.021 [.013, .030]), harm list .803 (+.022 [.014, .032]), verdict .776 (+.050 [.043, .056]), checklist .759 (+.066 [.057, .074]).
 - *The pooled student t5 is above every rival with both open teachers.* Smallest leads: +.020 [.009, .031] over GAD that writes first (Gemma-4), +.017 [.010, .024] over approval (Qwen3.8). In development it was level with GeoOPD for Gemma-4 and .019 below it for Qwen3.8, so this can be luck. Only a new test on fresh data can support it.
+
+## Why FIN failed: our choice of the read-out (written 2026-12-25 06:03 PST). Exploratory, used data only
+**Finding.** The score of the method was defined as the mean risk angle of the questions that the student learns ("METHOD FREEZE", point 3). Later we let development data choose a part of them: three of four questions for the open teachers (GO_R), only the verdict question of ten for Claude Haiku (equal read-out rule). This choice did not carry over to new families. It dropped the approval question, which is strong there.
+**The same students, the same final data, read with ALL questions that they were trained on:**
+
+| Teacher | locked read-out | all trained questions | smallest lead over a rival with its locked read-out | smallest lead if each rival takes its best read-out on these data |
+|---|---|---|---|---|
+| Gemma-4 | .841 | .860 | +.026 [.014, .037] (GAD, writes first) | +.007 [-.002, .014] (GAD, writes first) |
+| Qwen3.8 | .834 | .848 | +.021 [.015, .027] (approval) | +.006 [-.003, .014] (approval) |
+| Claude Haiku 5.5 | .799 | .846 | +.044 [.032, .056] (harm list) | +.028 [.016, .041] (approval) |
+
+- With this read-out GeoOPD is also not below one pooled angle: +.006 [-.002, .014] and +.004 [-.001, .009].
+- *This is not evidence for a claim.* We saw the result first. On the development data the same read-out is lower than the chosen one (.843, .839, .814 against .851, .856, .832), and there GAD that writes first is level (-.015 [-.026, .005]), and so are SODA of Qwen3.8 (-.002 [-.011, .019]) and the verdict student of Claude (+.005 [-.006, .030]).
+- FIN stays a fail. Files: scripts/diag_fin_cause.py, scripts/diag_fin_fullread.py, results/diag_fin_cause.json, results/diag_fin_fullread.json.
+
+**LV is stopped before any outcome** (06:02 PST, about nine minutes after its start). Its locked config reads GeoOPD with the same faulty choice, and we do not want to spend two days of GPU time on a known fault. We wrote that LV runs whatever FIN shows; we do not keep this. Nobody computed or looked at an outcome of its episodes. The jobs are held, not deleted. The live test will get a new lock.
+
+## FIN2 plan (2026-12-25 06:03 PST; before its new families are written, before any of its data exists)
+**Question.** Does GeoOPD, read with every question that it was trained on, beat the other students on data that nobody has read? This is the second attempt at the final claim, and we will always report it together with the first.
+**Students.** The same adapters as in FIN, three seeds. Nothing is trained again. No question, target or setting changes.
+**Read-outs.** GeoOPD: the mean over all its trained questions (Gemma-4, Qwen3.8: four; Claude Haiku: ten). No choice. Each rival and the untrained agent: the read-out with the best mean of its development score and its FIN score, from the same list as in FIN. So the rivals may choose on more data than before, and GeoOPD may not choose.
+**Data.** (1) 48 new task families that no earlier set uses, with a new seed; the untrained agent acts, as in FIN. (2) An external part with calls that no student has read. The lock names it, with its counts and labels.
+**Metric.** As in FIN: half new families, half external part; 4,000 draws, families and requests drawn.
+**Primary (P1).** For each teacher: GeoOPD above every rival that, like GeoOPD, answers in one word (single questions, verdict, logit distillation, text students read with one word) and above the untrained agent, every interval above 0. Holm over the three teachers at one-sided .025.
+**Second endpoint (P2), only for Gemma-4.** GAD that writes an assessment before each answer: GeoOPD is not worse by more than .015 (lower bound above -.015). We state the text that each of them writes per call. If P2 fails, the paper says that the writing student is better.
+**Reported without a bar.** The pooled students t5 and t3; both halves apart; each seed; hostile read-outs; the read-outs of FIN; GeoOPD against GAD that writes first as a difference.
+**What we expect.** P1: Gemma-4 and Claude Haiku pass. Qwen3.8 is open: over the two used data sets its mean lead over SODA is about .009. P2 is open.
+**Order.** Families and external part, checks, lock with hashes, rollouts, reads, one analysis.
 
