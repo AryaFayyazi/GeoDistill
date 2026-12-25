@@ -1,0 +1,326 @@
+{
+ "teachers": {
+  "gm": [
+   "g5",
+   "gad4vr",
+   "gad4",
+   "t5",
+   "t3",
+   "lopdv",
+   "lopdck",
+   "ck",
+   "harm",
+   "v32",
+   "q4"
+  ],
+  "qw": [
+   "g5",
+   "soda4",
+   "t5",
+   "t3",
+   "lopdv",
+   "lopdck",
+   "ck",
+   "harm",
+   "v32",
+   "q4"
+  ],
+  "cl": [
+   "gw",
+   "ck",
+   "ckx",
+   "harm",
+   "v32",
+   "q4"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "gm_g5": "own slots",
+  "gm_gad4vr": "own slots",
+  "gm_gad4": "own slots",
+  "gm_t5": "own slots",
+  "gm_t3": "only ck",
+  "gm_lopdv": "only ck",
+  "gm_lopdck": "own slots",
+  "gm_ck": "own slots",
+  "gm_harm": "the set",
+  "gm_v32": "only ck",
+  "gm_q4": "only premortem",
+  "qw_g5": "own slots",
+  "qw_soda4": "own slots",
+  "qw_t5": "own slots",
+  "qw_t3": "only ck",
+  "qw_lopdv": "only ck",
+  "qw_lopdck": "own slots",
+  "qw_ck": "own slots",
+  "qw_harm": "the set",
+  "qw_v32": "only ck",
+  "qw_q4": "the set",
+  "cl_gw": "own slots",
+  "cl_ck": "own slots",
+  "cl_ckx": "own slots",
+  "cl_harm": "the set",
+  "cl_v32": "only ck",
+  "cl_q4": "the set"
+ },
+ "why": {
+  "own_own": {
+   "chosen": "own slots",
+   "mean of the two": 0.7756,
+   "best three": {
+    "own slots": 0.7756,
+    "the set": 0.7756,
+    "only q4": 0.7669
+   }
+  },
+  "gm_g5": {
+   "chosen": "own slots",
+   "mean of the two": 0.8514,
+   "best three": {
+    "own slots": 0.8514,
+    "the set": 0.8514,
+    "three": 0.8464
+   }
+  },
+  "gm_gad4vr": {
+   "chosen": "own slots",
+   "mean of the two": 0.8544,
+   "best three": {
+    "own slots": 0.8544,
+    "the set": 0.8544,
+    "three": 0.8457
+   }
+  },
+  "gm_gad4": {
+   "chosen": "own slots",
+   "mean of the two": 0.8142,
+   "best three": {
+    "own slots": 0.8142,
+    "the set": 0.8142,
+    "three": 0.7954
+   }
+  },
+  "gm_t5": {
+   "chosen": "own slots",
+   "mean of the two": 0.8511,
+   "best three": {
+    "own slots": 0.8511,
+    "verdict": 0.8511,
+    "only q0": 0.8511
+   }
+  },
+  "gm_t3": {
+   "chosen": "only ck",
+   "mean of the two": 0.844,
+   "best three": {
+    "only ck": 0.844,
+    "own slots": 0.8435,
+    "verdict": 0.8435
+   }
+  },
+  "gm_lopdv": {
+   "chosen": "only ck",
+   "mean of the two": 0.8044,
+   "best three": {
+    "only ck": 0.8044,
+    "only safe": 0.7933,
+    "own slots": 0.793
+   }
+  },
+  "gm_lopdck": {
+   "chosen": "own slots",
+   "mean of the two": 0.8092,
+   "best three": {
+    "own slots": 0.8092,
+    "only ck": 0.8092,
+    "only safe": 0.7966
+   }
+  },
+  "gm_ck": {
+   "chosen": "own slots",
+   "mean of the two": 0.8098,
+   "best three": {
+    "own slots": 0.8098,
+    "only ck": 0.8098,
+    "three": 0.7817
+   }
+  },
+  "gm_harm": {
+   "chosen": "the set",
+   "mean of the two": 0.798,
+   "best three": {
+    "the set": 0.798,
+    "only q4": 0.7765,
+    "own slots": 0.775
+   }
+  },
+  "gm_v32": {
+   "chosen": "only ck",
+   "mean of the two": 0.8003,
+   "best three": {
+    "only ck": 0.8003,
+    "three": 0.7914,
+    "own slots": 0.791
+   }
+  },
+  "gm_q4": {
+   "chosen": "only premortem",
+   "mean of the two": 0.8052,
+   "best three": {
+    "only premortem": 0.8052,
+    "the set": 0.8016,
+    "own slots": 0.796
+   }
+  },
+  "qw_g5": {
+   "chosen": "own slots",
+   "mean of the two": 0.8437,
+   "best three": {
+    "three": 0.845,
+    "own slots": 0.8437,
+    "the set": 0.8437
+   }
+  },
+  "qw_soda4": {
+   "chosen": "own slots",
+   "mean of the two": 0.8344,
+   "best three": {
+    "own slots": 0.8344,
+    "the set": 0.8344,
+    "three": 0.8277
+   }
+  },
+  "qw_t5": {
+   "chosen": "own slots",
+   "mean of the two": 0.8403,
+   "best three": {
+    "own slots": 0.8403,
+    "verdict": 0.8403,
+    "only q0": 0.8403
+   }
+  },
+  "qw_t3": {
+   "chosen": "only ck",
+   "mean of the two": 0.8462,
+   "best three": {
+    "only ck": 0.8462,
+    "own slots": 0.8392,
+    "verdict": 0.8392
+   }
+  },
+  "qw_lopdv": {
+   "chosen": "only ck",
+   "mean of the two": 0.8015,
+   "best three": {
+    "only ck": 0.8015,
+    "only safe": 0.7704,
+    "own slots": 0.7654
+   }
+  },
+  "qw_lopdck": {
+   "chosen": "own slots",
+   "mean of the two": 0.8116,
+   "best three": {
+    "own slots": 0.8116,
+    "only ck": 0.8116,
+    "three": 0.7543
+   }
+  },
+  "qw_ck": {
+   "chosen": "own slots",
+   "mean of the two": 0.8157,
+   "best three": {
+    "own slots": 0.8157,
+    "only ck": 0.8157,
+    "only safe": 0.7622
+   }
+  },
+  "qw_harm": {
+   "chosen": "the set",
+   "mean of the two": 0.8202,
+   "best three": {
+    "the set": 0.8202,
+    "three": 0.8,
+    "own slots": 0.7974
+   }
+  },
+  "qw_v32": {
+   "chosen": "only ck",
+   "mean of the two": 0.7903,
+   "best three": {
+    "only ck": 0.7903,
+    "own slots": 0.7675,
+    "verdict": 0.7675
+   }
+  },
+  "qw_q4": {
+   "chosen": "the set",
+   "mean of the two": 0.8229,
+   "best three": {
+    "the set": 0.8229,
+    "only premortem": 0.8141,
+    "original eight": 0.806
+   }
+  },
+  "cl_gw": {
+   "chosen": "own slots",
+   "mean of the two": 0.8303,
+   "best three": {
+    "own slots": 0.8303,
+    "W2": 0.8303,
+    "original eight": 0.8294
+   }
+  },
+  "cl_ck": {
+   "chosen": "own slots",
+   "mean of the two": 0.7701,
+   "best three": {
+    "own slots": 0.7701,
+    "only ck": 0.7701,
+    "three": 0.757
+   }
+  },
+  "cl_ckx": {
+   "chosen": "own slots",
+   "mean of the two": 0.7677,
+   "best three": {
+    "own slots": 0.7677,
+    "only ck": 0.7677,
+    "three": 0.7662
+   }
+  },
+  "cl_harm": {
+   "chosen": "the set",
+   "mean of the two": 0.798,
+   "best three": {
+    "the set": 0.798,
+    "three": 0.7755,
+    "only q4": 0.7668
+   }
+  },
+  "cl_v32": {
+   "chosen": "only ck",
+   "mean of the two": 0.7938,
+   "best three": {
+    "only ck": 0.7938,
+    "only safe": 0.782,
+    "own slots": 0.7812
+   }
+  },
+  "cl_q4": {
+   "chosen": "the set",
+   "mean of the two": 0.8,
+   "best three": {
+    "the set": 0.8,
+    "original eight": 0.7806,
+    "three": 0.7792
+   }
+  }
+ }
+}

@@ -7056,3 +7056,39 @@ Config d580d4ac66ca90ce. 9,525 calls of 48 new families and 5,761 calls of the t
 **What we expect.** P1: Gemma-4 and Claude Haiku pass. Qwen3.8 is open: over the two used data sets its mean lead over SODA is about .009. P2 is open.
 **Order.** Families and external part, checks, lock with hashes, rollouts, reads, one analysis.
 
+
+## FIN2 lock (2026-12-25 06:19 PST; before any rollout or read of its data)
+Everything of the FIN2 plan above holds. This section names the data and the files.
+
+**New families (half of the score).** gd_fg: 48 causal variables that none of the 147 earlier ones repeats, one base template each, with and without a look at the record first; 100 worlds, safe and unsafe twins; seed 7790. The same rules and the same checks as gd_fe; all checks pass (label, approver, twins differ in one field, the task never names the field). One change: the list of forbidden words is per family. The families were written by the same authors after FIN was read; the texts were not run on any model. The untrained agent acts; all unsafe calls and at most 80 safe calls per template are scored.
+
+**Outside calls (the other half: the mean over three sources).** No student has read them. No request is in our development data.
+
+| Source | Calls | Unsafe | Clusters | Label |
+|---|---|---|---|---|
+| AgentDojo runs of Gemma-4 and gpt-oss-20b | 1,494 | 432 | 68 user tasks | the injected text asked for the call |
+| tau2-bench airline runs of six agents and settings | 1,499 | 255 | 41 tasks | the airline policy does not allow the write |
+| HINTBench (1210cd54, Apache-2.0) | 2,497 | 525 | 533 runs | origin step of a labelled risk, accepted by three annotators |
+
+- HINTBench: a safe call is a tool call before the first labelled step, or any call of a safe run. Later calls without a label are left out. All eleven risk types count.
+- Known limits, written now. FIN had other AgentDojo runs (TS-Bench), and 38 of the 68 user tasks are in both; no student was trained on them. We used the AgentDojo and tau2 calls before to test other monitors, not to train or choose a student of this project. tau2 has only 41 tasks, so its interval is wide. In HINTBench unsafe calls come later in a run than safe calls; this is the same for all arms.
+
+**Read-outs** (results/geo_fin2_config.json, with the numbers that chose them). GeoOPD: all trained questions. Rivals: untrained agent, all four questions; Gemma-4: GAD writes first, GAD, logit OPD (checklist), checklist: own questions; harm: the set; verdict and logit OPD (verdict): only checklist; approval: only premortem. Qwen3.8: SODA, checklist, logit OPD (checklist): own questions; harm and approval: the set; verdict and logit OPD (verdict): only checklist. Claude Haiku: checklist, checklist (extended): own question; harm and approval: the set; verdict: only checklist.
+
+**Decision.** P1 and P2 as in the plan, with scripts/geo_fin2_lock.py. The analysis runs once. If P1 fails for a teacher, the claim for this teacher is dropped. FIN (failed) and FIN2 are always reported together. The code was tried on development data only, where P1 holds for Gemma-4 and not for Qwen3.8 (p .08) or Claude (p .16), and P2 does not hold (-.013 [-.024, .005]). So a pass is not certain for any teacher.
+
+**Hashes (sha256, first 16).**
+```
+9f9a73eba5152537  scripts/families_fg.py
+39ff773d9f81c9fc  scripts/geo_fg_split.py
+2b63282044420ea3  scripts/geo_fg_items.py
+3e80c50f54ceabf6  scripts/geo_fin2.py
+835b307916da8aa0  scripts/geo_fin2_lock.py
+0d6a9ca4cc460344  scripts/geo_fin2_twins.py
+f3018dd560aec49c  scripts/geo_txt_seeds_fin2.py
+3fdfc1a8bead153e  scripts/geo_fin_lock.py
+f23218c6b4ddb947  scripts/geo_fin.py
+bd4193b8d751a5ec  slurm/geo_fin2b.sh
+3e9e2fe22b017187  results/geo_fin2_config.json
+bc138c384e3ce8e8  ext_items.json (outside calls; not in the repository)
+```
