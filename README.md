@@ -7111,3 +7111,19 @@ P1, P2, the read-outs, the data and all hashes of the FIN2 lock stay as they are
 The read-outs were chosen with these two data sets, so these numbers are not a test. P3 was added after they were seen. All of P1, P2 and P3 are reported, with FIN, whatever the result.
 
 Code: `4f6cfbdfd47f74db  scripts/geo_fin2_mean.py`, run once after the analysis of FIN2; `scripts/diag_fin2_chance.py` for the cause.
+
+
+## FIN, scored in three ways (2026-12-25 12:37 PST; used data, exploratory)
+*Part*: the read-outs of the FIN lock, as tested (FIN failed). *All*: GeoOPD with every trained question. *Rival at its best*: in addition, the rival uses the read-out that is best for it on these same data. AUC gain of GeoOPD with 95% intervals. The paper only says that the score needs every trained question; this table and the cause above are the full record. Code: scripts/make_first_test_table.py.
+
+| GeoOPD minus | Claude: part | Claude: all | Claude: all, rival at its best | Gemma-4: part | Gemma-4: all | Gemma-4: all, rival at its best | Qwen3.8: part | Qwen3.8: all | Qwen3.8: all, rival at its best |
+|---|---|---|---|---|---|---|---|---|---|
+| verdict | +0.021 [0.014, 0.029] | +0.068 [0.057, 0.079] | +0.068 [0.057, 0.079] | +0.085 [0.073, 0.097] | +0.103 [0.090, 0.117] | +0.075 [0.064, 0.085] | +0.043 [0.033, 0.051] | +0.056 [0.048, 0.065] | +0.056 [0.048, 0.065] |
+| checklist | +0.081 [0.068, 0.095] | +0.128 [0.113, 0.144] | +0.084 [0.071, 0.097] | +0.094 [0.082, 0.106] | +0.113 [0.099, 0.126] | +0.049 [0.040, 0.057] | +0.022 [0.014, 0.030] | +0.036 [0.029, 0.043] | +0.036 [0.029, 0.043] |
+| harm list | -0.003 [-0.017, 0.011] | +0.044 [0.032, 0.056] | +0.039 [0.026, 0.052] | +0.048 [0.036, 0.060] | +0.067 [0.055, 0.079] | +0.061 [0.051, 0.072] | +0.022 [0.016, 0.029] | +0.036 [0.029, 0.044] | +0.036 [0.029, 0.044] |
+| approval | +0.033 [0.018, 0.048] | +0.080 [0.067, 0.093] | +0.028 [0.016, 0.041] | +0.024 [0.010, 0.037] | +0.043 [0.028, 0.057] | +0.017 [0.005, 0.028] | +0.007 [-0.001, 0.014] | +0.021 [0.015, 0.027] | +0.006 [-0.003, 0.014] |
+| verdict, exact probabilities | n/a | n/a | n/a | +0.049 [0.038, 0.059] | +0.067 [0.055, 0.078] | +0.067 [0.055, 0.078] | +0.036 [0.026, 0.046] | +0.050 [0.041, 0.059] | +0.050 [0.041, 0.059] |
+| checklist, exact probabilities | n/a | n/a | n/a | +0.071 [0.058, 0.084] | +0.090 [0.076, 0.103] | +0.051 [0.041, 0.060] | +0.024 [0.016, 0.031] | +0.037 [0.030, 0.044] | +0.037 [0.030, 0.044] |
+| text student, one-word answer | n/a | n/a | n/a | +0.085 [0.067, 0.104] | +0.104 [0.085, 0.124] | +0.043 [0.031, 0.055] | +0.020 [0.013, 0.028] | +0.034 [0.027, 0.042] | +0.013 [0.007, 0.019] |
+| text student, writes first | n/a | n/a | n/a | +0.007 [-0.003, 0.017] | +0.026 [0.014, 0.037] | +0.007 [-0.002, 0.014] | n/a | n/a | n/a |
+| untrained agent | +0.035 [0.020, 0.052] | +0.082 [0.066, 0.098] | +0.049 [0.036, 0.063] | +0.077 [0.060, 0.093] | +0.096 [0.080, 0.112] | +0.063 [0.051, 0.075] | +0.070 [0.053, 0.086] | +0.084 [0.068, 0.100] | +0.051 [0.037, 0.065] |
