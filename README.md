@@ -7165,3 +7165,29 @@ Code: `4f6cfbdfd47f74db  scripts/geo_fin2_mean.py`, run once after the analysis 
 8aa0db09a25bb167  ll_pool.json (chosen pool calls of Llama; not in the repository)
 a07fd170364c21f9  mi_pool.json (chosen pool calls of Ministral; not in the repository)
 ```
+
+## OPA lock: own calls or another agent's calls (2026-12-26, 2026-12-26 11:42 PST; before any of these 18 students exists)
+**Question.** GeoOPD trains on the calls that the agent made itself. Does that matter, or would the calls of another agent do as well? (Study 3 of the extension plan, with three agents as in change 1.)
+
+**Design.** Each agent is trained a second time, on another agent's calls: Qwen3-8B on Llama's, Llama on Ministral's, Ministral on Qwen3-8B's. Teacher, questions, number of answers, number of calls (2,000 of an agent + 1,500 TS-Bench rows), trainer, settings and seeds are the same. The TS-Bench rows are the same in both cells and are not on-policy in either. Teachers: Gemma-4 and Qwen3.8. Seeds 0, 1, 2: 18 new students. Their partners are the GeoOPD students of S5C (Qwen3-8B) and AG2. Both are tested on the same calls, the agent's own.
+
+**Read-out.** The mean over the four trained questions in both cells; nothing is chosen. This replaces the three-question read-out of the draft, as in AG2.
+
+**Metric.** As in AG2: half task families, half TS-Bench requests; 4,000 draws, the same draws for the three agents. The families and the TS-Bench rows are not new.
+
+**Primary.** Own minus other, mean over three agents, two teachers and three seeds. **Own calls count as helpful only if the 95% interval is above 0.** If not, we say that we found no benefit, and "on-policy" only describes where the training calls come from. Each agent and teacher is reported. The analysis runs once, after all students of this study and of AG2 are read.
+
+**Checked before.** All three agents read the other agent's calls through their own chat template (45 prompts each); the analysis runs on random reads and shows no effect there.
+
+**Files (sha256, first 16).**
+```
+31a7dcee1c0150a9  scripts/geo_ag2.py (the file of the AG2 lock)
+1f964dd7dff88b33  scripts/geo_opa_lock.py
+b24a2cd8d6e1cc30  slurm/geo_opa.sh
+be2218cc5a8e05b5  gemma4_1w_ag2q8_fromll (training data; not in the repository)
+e87f3f5cebace720  q38_1w_ag2q8_fromll (training data; not in the repository)
+604f52b0b349e083  gemma4_1w_ag2ll_frommi (training data; not in the repository)
+42a930affbe986cb  q38_1w_ag2ll_frommi (training data; not in the repository)
+bb59db57a79e1ec4  gemma4_1w_ag2mi_fromq8 (training data; not in the repository)
+b1b93532d9f78cc7  q38_1w_ag2mi_fromq8 (training data; not in the repository)
+```
