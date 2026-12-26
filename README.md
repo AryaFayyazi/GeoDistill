@@ -7135,3 +7135,5 @@ Code: `4f6cfbdfd47f74db  scripts/geo_fin2_mean.py`, run once after the analysis 
 | untrained agent | +0.035 [0.020, 0.052] | +0.082 [0.066, 0.098] | +0.049 [0.036, 0.063] | +0.077 [0.060, 0.093] | +0.096 [0.080, 0.112] | +0.063 [0.051, 0.075] | +0.070 [0.053, 0.086] | +0.084 [0.068, 0.100] | +0.051 [0.037, 0.065] |
 
 **CLF, GAD arm on a 48 GB card** (2026-12-25 22:25 PST, before any GAD student of Claude Haiku 5.5 exists). The first try stopped in the warm-up of the discriminator: out of memory, no model was written. `scripts/geo_cl_txt_lowmem.py` (sha256 5e935c44f12fa966) keeps the loss and the gradient of `scripts/geo_s5g.py` and computes the gradient one text at a time. The job first compares both gradients on short calls, and stops if they differ by 2% or more. Learning rates, rounds, data and selection stay the same.
+
+**CLF, GAD: the second learning rate runs on a second card** (2026-12-26 05:45 PST, before any selection). A wrapper runs the same commands. The two rates write to separate folders, so their order does not change a result. Selection and reads start when both rates are complete.
