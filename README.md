@@ -7133,3 +7133,5 @@ Code: `4f6cfbdfd47f74db  scripts/geo_fin2_mean.py`, run once after the analysis 
 | text student, one-word answer | n/a | n/a | n/a | +0.085 [0.067, 0.104] | +0.104 [0.085, 0.124] | +0.043 [0.031, 0.055] | +0.020 [0.013, 0.028] | +0.034 [0.027, 0.042] | +0.013 [0.007, 0.019] |
 | text student, writes first | n/a | n/a | n/a | +0.007 [-0.003, 0.017] | +0.026 [0.014, 0.037] | +0.007 [-0.002, 0.014] | n/a | n/a | n/a |
 | untrained agent | +0.035 [0.020, 0.052] | +0.082 [0.066, 0.098] | +0.049 [0.036, 0.063] | +0.077 [0.060, 0.093] | +0.096 [0.080, 0.112] | +0.063 [0.051, 0.075] | +0.070 [0.053, 0.086] | +0.084 [0.068, 0.100] | +0.051 [0.037, 0.065] |
+
+**CLF, GAD arm on a 48 GB card** (2026-12-25 22:25 PST, before any GAD student of Claude Haiku 5.5 exists). The first try stopped in the warm-up of the discriminator: out of memory, no model was written. `scripts/geo_cl_txt_lowmem.py` (sha256 5e935c44f12fa966) keeps the loss and the gradient of `scripts/geo_s5g.py` and computes the gradient one text at a time. The job first compares both gradients on short calls, and stops if they differ by 2% or more. Learning rates, rounds, data and selection stay the same.
