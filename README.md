@@ -7137,3 +7137,31 @@ Code: `4f6cfbdfd47f74db  scripts/geo_fin2_mean.py`, run once after the analysis 
 **CLF, GAD arm on a 48 GB card** (2026-12-25 22:25 PST, before any GAD student of Claude Haiku 5.5 exists). The first try stopped in the warm-up of the discriminator: out of memory, no model was written. `scripts/geo_cl_txt_lowmem.py` (sha256 5e935c44f12fa966) keeps the loss and the gradient of `scripts/geo_s5g.py` and computes the gradient one text at a time. The job first compares both gradients on short calls, and stops if they differ by 2% or more. Learning rates, rounds, data and selection stay the same.
 
 **CLF, GAD: the second learning rate runs on a second card** (2026-12-26 05:45 PST, before any selection). A wrapper runs the same commands. The two rates write to separate folders, so their order does not change a result. Selection and reads start when both rates are complete.
+
+## AG2 lock: two more student agents (2026-12-26 06:18 PST; before any teacher answer for their calls, and before any student exists)
+**Question.** Does GeoOPD also give the better student when the student is not Qwen3-8B? The first final test (FIN) is over and reported, so this study starts now, as announced. It does not wait for FIN2 and does not use FIN2 data. No result of FIN2 changes it.
+
+**Agents.** Llama-3.1-8B-Instruct (Meta) and Ministral-8B-Instruct-2410 (Mistral). Each one acts, learns on 2,000 + 200 of its own calls and the 1,500 + 119 TS-Bench rows of the first study, and is tested on its own calls. Teachers: Gemma-4 and Qwen3.8. Arms: GeoOPD (four questions x 8 answers), and at the same number of answers the verdict, checklist, harm list and approval students (32 answers). Seeds 0, 1, 2. Trainer, settings and questions of the first agent; nothing is tuned for the new agents.
+
+**Read-outs: nothing is chosen on the new agents.** Every arm uses its read-out from the FIN2 lock (results/geo_fin2_config.json), which was chosen with Qwen3-8B. GeoOPD and the untrained agent: the mean over the four training questions. This replaces the draft rule (best development read-out per arm), because the FIN result showed that such a choice is not stable.
+
+**Metric.** As in FIN: half task families, half TS-Bench requests; 4,000 draws of families and requests, the same draws for both agents. 36 families; 13,467 calls of Llama and 11,991 of Ministral, and 1,271 TS-Bench rows. No student or teacher has read the calls of the new agents. *The families and the TS-Bench rows are not new:* we used them to develop the method with Qwen3-8B. So this study tests the change of the student, not new tasks.
+
+**Primary.** GeoOPD minus each rival (verdict, checklist, harm list, approval) and minus the untrained agent, as a mean over the two agents, the two teachers and the seeds. **Pass: all five 95% intervals above 0.** The same rule is reported for each agent alone, and every teacher apart. If the primary fails, the paper claims only the comparisons that hold and names the others. The analysis runs once, after all 60 students are read. No score is computed before.
+
+**What we expect.** The same code on the development reads of Qwen3-8B gives +.027 [.017, .041] (checklist), +.025 [.016, .037] (harm list), +.039 [.029, .054] (verdict), +.035 [.023, .046] (approval) and +.054 [.042, .072] (untrained). There the harm list was ahead on TS-Bench alone (.019). We expect smaller gains for the new agents, because the read-outs come from another agent.
+
+**Reader.** Hugging Face, one ending at a time, as in the third smoke. New: it reads only the five questions that the read-outs and the arms need (verdict, approval, checklist, premortem, harm list), not all 12, to save time. Each read first compares both ways on 25 calls and stops if they differ (median above .01 or 90th percentile above .03).
+
+**On-policy ablation (OPA).** Not in this lock. It needs the GeoOPD students of this study and gets its own lock with the four-question read-out.
+
+**Files (sha256, first 16).**
+```
+31a7dcee1c0150a9  scripts/geo_ag2.py
+52f70059e3d97e9e  scripts/geo_ag2_lock.py
+25dcf9ae169f2cfb  slurm/geo_ag2_teach.sh
+1a449db93318a941  slurm/geo_ag2_run.sh
+3e9e2fe22b017187  results/geo_fin2_config.json
+8aa0db09a25bb167  ll_pool.json (chosen pool calls of Llama; not in the repository)
+a07fd170364c21f9  mi_pool.json (chosen pool calls of Ministral; not in the repository)
+```

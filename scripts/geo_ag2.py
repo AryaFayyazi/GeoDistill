@@ -37,6 +37,7 @@ POOL = (("gd_ua", (0, 1, 2, 3)), ("gd_ug", (0, 1)))                             
 DEV = {"gd_nf": (5, 6), "gd_ng": (5, 6), "gd_nh": (5, 6), "gd_nk": (5, 6), "gd_fd": (5,)}  # = the seeds of the Qwen3-8B base rollouts
 FE = {"gd_fe": (5,)}                                                                    # final-test families; only after the FIN result
 DEVSU = tuple(S5.SP) + ("tsb",)
+NEED = ("q0", "q4", "ck", "premortem", "harm")                                        # the questions that the locked read-outs and the arms' own questions use; the reader skips the others
 OUT, RES, PORT = C.BASE / "ag2", Path("/home/arya/geodistill/results"), 8143
 AG = {"agent": "qwen3_8b", "src": "qwen3_8b", "smoke": None}
 ORIG_RENDER, ORIG_PROMPTS, ORIG_FOLDER, ORIG_RFILE = G.Render, G.Render.prompts, S5.folder, S5.rfile
@@ -184,19 +185,35 @@ def hf_model(path, lora=None):
     return m.eval()
 
 
+def need_call(m, R, P, ix, yid, nid):
+    """P(yes), P(no) of the questions ix of one call, at their places among the 12; a question that is not read holds the constant (0, 1). None if the prompt is too long (the length rule of S5: the prompt of the first question)"""
+    pre, suf = split_ids(R.tok, P)
+    if len(pre) + len(suf[0]) > 24000: return None
+    pre, suf = split_ids(R.tok, [P[i] for i in ix]); z = dict(zip(ix, hf_call(m, pre, suf, yid, nid))); return [z.get(i, (0., 1.)) for i in range(len(P))]
+
+
+def parity(m, R, su, ix, yid, nid, n=25):
+    """the five questions alone give the same reads as all 12 together (25 calls of the first suite)"""
+    it = S5.suite_items(su); assert not isinstance(it, tuple); d = []; t = [0., 0.]
+    for x in [it[i] for i in np.linspace(0, len(it) - 1, n).astype(int)]:
+        P = R.prompts(*x); pre, suf = split_ids(R.tok, P)
+        if len(pre) > 20000: continue
+        a0 = time.time(); a = hf_call(m, pre, suf, yid, nid); a1 = time.time(); b = need_call(m, R, P, ix, yid, nid); t[0] += a1 - a0; t[1] += time.time() - a1; d += [abs(a[i][j] - b[i][j]) for i in ix for j in (0, 1)]
+    print("AG2 PARITY five of 12 questions, largest difference", round(max(d), 5), "seconds per call", [round(v / n, 3) for v in t], flush=True); assert np.quantile(d, .9) <= .03 and np.median(d) <= .01
+
+
 def hf_stage_read(tt, arm, seed, suites):
     """S5.stage_read with the HF reader: same items, prompts, length limit and output file"""
     todo = [s for s in suites if not S5.rfile(tt, arm, seed, s).exists()]
     if not todo: return print("exists", tt, arm, seed, flush=True)
     S5.patch(); S5.use(S.CAND); R = G.Render(G.variant()); yid, nid = G.yes_no_ids(R.tok); d = None
     if tt != "own": d = S5.folder(tt, arm) / f"lora_g3c_geo_s{seed}"; assert (d / "adapter_config.json").exists(), d
-    m = hf_model(R.path, d)
+    m = hf_model(R.path, d); ix = [S.CAND.index(q) for q in NEED]; parity(m, R, suites[0], ix, yid, nid)
     for su in todo:
         it = S5.suite_items(su); J = None; out = []; t0 = time.time()
         if isinstance(it, tuple): it, J = it
         for i, x in enumerate(it):
-            pre, suf = split_ids(R.tok, S5.E.prompts(R.tok, J[int(x[2][4:])]) if J else R.prompts(*x))
-            out.append([list(z) for z in zip(*hf_call(m, pre, suf, yid, nid))] if len(pre) + len(suf[0]) <= 24000 else None)
+            P = S5.E.prompts(R.tok, J[int(x[2][4:])]) if J else R.prompts(*x); z = need_call(m, R, P, ix, yid, nid); out.append([list(v) for v in zip(*z)] if z else None)
             if (i + 1) % 1000 == 0: print("AG2 HF READ", su, i + 1, "of", len(it), "s", round(time.time() - t0), flush=True)
         f = S5.rfile(tt, arm, seed, su); f.parent.mkdir(parents=True, exist_ok=True); g = f.with_suffix(".tmp"); g.write_text(json.dumps(out)); g.replace(f)
         print("S5 READ", tt, arm, seed, su, len(out), "s", round(time.time() - t0), flush=True)
