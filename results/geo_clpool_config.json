@@ -1,0 +1,24 @@
+{
+ "teachers": {
+  "cl": [
+   "gw",
+   "tp"
+  ],
+  "sn": [
+   "gs",
+   "tp"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "cl_gw": "verdict",
+  "cl_tp": "own slots",
+  "sn_gs": "three",
+  "sn_tp": "own slots"
+ }
+}

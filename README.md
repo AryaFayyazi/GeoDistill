@@ -6986,6 +6986,12 @@ The validation table has empty cells. We fill those that can have a value. This 
 - **Filled from stored scores (descriptive, not in the family of XG).** 24 families of FC, GeoOPD against the two agent guards for the two teachers added later (scripts/geo_xg_more.py): Llama-3.3 70B +.111 [.064, .161] over TS-Guard and +.067 [.032, .094] over AgentDoG; gpt-oss 120B +.043 [-.025, .111] and -.002 [-.040, .032]. So the student of gpt-oss 120B is only level with the guards.
 - **Cells that cannot have a value.** Exact probabilities for Claude (its API gives none). Text students of Claude (they need written assessments from Claude, which we did not buy). Checklist student of Haiku on the second 24 families (Haiku did not answer the checklist for that training set).
 
+## CLP result (2026-12-25 16:56 PST)
+- Six students, seeds 0, 1 and 2, trained and read on the second machine; the scoring code gives the published GeoOPD scores again (0.8510, 0.8319).
+- **Claude Haiku 5.5:** pooled student .8125, GeoOPD .8319, difference +.019 [.010, .030]. The gain is on the public part (+.034 [.022, .046]); on the new families the two are level (+.005 [-.011, .021]).
+- **Claude Sonnet 5.5:** pooled student .8449, GeoOPD .8510, difference +.006 [-.002, .015]: **no clear difference**.
+- Both values are in the validation table. Files: results/geo_clpool_dev.json, results/geo_clpool_config.json. Development data; descriptive.
+
 ## CLF plan: the last cells of Claude Haiku 5.5 (2026-12-25 00:03 PST; before any of these answers). Descriptive, no rule
 The tables of the paper have no value for three students of Claude Haiku 5.5, because the teacher was not asked. There is a little credit left, so we ask now. All numbers go into the tables whichever way they come out. No decision depends on them, and the locked final test does not change.
 - **Checklist student on the policy set** (ablation table, 24 further families, gd_fd). Teacher: the checklist question, 32 one-word answers, for all 8,453 pool calls; 2,200 calls have them from S5H. Code of the CK lock, unchanged: trainer, lists, seeds 0, 1, 2, read-out chosen on the four old splits. Reported: this student minus the verdict student, as for Gemma-4 and Qwen3.8.
