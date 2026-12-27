@@ -7272,3 +7272,6 @@ The rule asked for a lead of .010 over the best text student. The better design 
 **Limits.** These development rows have now been used for four designs of ours on this teacher, so a GO supports no claim without new data. Both designs need written teacher answers.
 **Dry run.** The score code ran with earlier students in the place of the new ones and gave the published numbers.
 **Files.** scripts/geo_tf.py 2e2c9c44928ec4b6, slurm/geo_tf.sh 3f90a640641ea695, scripts/geo_tw.py 5abae5792fd386e8.
+
+**TF, the rule of the test on new data, fixed before any TF score** (2026-12-26 20:51 PST; no TF student exists yet). It runs only after a GO. Data: FIN2 (48 new families, three public benchmarks), which no model has read. Three seeds. **PASS:** the kept design is above fs, fs writes first, GAD and GAD writes first, every 95% interval above 0. Reported without a bar: GeoOPD on one-word teacher answers, the untrained agent, each half, each source, each seed, and the best read-out of each rival on the new data. The read-out of each rival is chosen on development data with three seeds; that config gets its own hash here before the first FIN2 analysis. The extra seeds train by a job that ends at once without a GO.
+**Files.** scripts/geo_tf_lock.py 3f55d25e8698e667, slurm/geo_tf_seeds.sh 70a3853d5f3f570f.
