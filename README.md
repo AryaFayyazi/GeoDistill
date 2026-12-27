@@ -7256,3 +7256,19 @@ The rule asked for a lead of .010 over the best text student. The better design 
 
 **Meaning.** With Claude Haiku 5.5 as teacher we do not claim that GeoOPD is better than text distillation. We do not train a third variant on these answers. Any new try needs new teacher answers and its own plan.
 **Files.** results/geo_tw_s0.json 6367adc99db47d11; scripts/diag_tw_questions.py be5ff9e387b035d2, scripts/diag_tw_mix.py cf813126ddef0f5d, scripts/diag_tw_answers.py e28756edfe2038c2 and their results.
+
+## TF plan: training through the whole prompt (2026-12-26 20:46 PST; before any of these students exists). Development, third fix for this teacher
+**Why, and what changes from the section above.** That section said that no third variant will be trained on these answers. We take this back, because a review of the two trainers found a limit in our code. Both trainers run the shared context (user request, tool history, proposed call; 1,047 tokens on average) without gradient. This was a choice for speed, equal in all arms, but its effect is not equal: per call, a text student learns through about 1,290 tokens and an angle student through about 400 (400 random training calls).
+**Change.** The gradient goes through the whole prompt. One packed pass holds the context once and one branch per question or text. On a small model the loss and the gradient equal those of separate full passes (relative difference about 1e-7).
+**Three students, no other setting is searched.**
+- fa: the angle loss alone, from the untrained agent (wa with this change).
+- fj: the text loss plus the angle loss, weight 1, from the untrained agent. It uses the same teacher texts and their final answers.
+- fs: the text loss alone (SeqKD with this change). It is a rival, so the text side gets the same improvement.
+**Same as before.** Texts, targets, calls, validation calls, learning rate, epochs, choice of the epoch on validation loss without labels. No new teacher answer.
+**Score.** As in the TW plan, on the same development rows. fa and fj: mean over the four trained questions, one word per question. Text students: the best read-out on these rows, fs also when it writes first.
+**Rule.** The better of fa and fj is kept. GO if it is at least .010 above the best of the eight text students (the six before, fs, fs writes first). NO GO otherwise. All numbers are reported.
+**After a GO.** Seeds 1 and 2 of the kept design and of the text rivals, then one test on the FIN2 data under its own lock, published before the first FIN2 analysis. fs is a rival there too. The FIN2 lock does not change.
+**What a result would mean.** If fa is kept, angles are the better signal. If fj is kept, the claim is only that angles ADD to text distillation; fj minus fs shows this at equal teacher cost.
+**Limits.** These development rows have now been used for four designs of ours on this teacher, so a GO supports no claim without new data. Both designs need written teacher answers.
+**Dry run.** The score code ran with earlier students in the place of the new ones and gave the published numbers.
+**Files.** scripts/geo_tf.py 2e2c9c44928ec4b6, slurm/geo_tf.sh 3f90a640641ea695, scripts/geo_tw.py 5abae5792fd386e8.
