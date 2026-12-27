@@ -5,25 +5,32 @@ Here one packed pass holds the context once and one branch per question or text;
 fa = angle loss from the untrained agent. fj = text loss + angle loss (weight 1) from the untrained agent. fs = text loss alone (SeqKD with the same change), a rival.
 Targets, texts and calls are those of the TW plan; optimiser, learning rate, epochs and choice of the epoch are those of GeoOPD and SeqKD (geo_bx.run_epochs).
 python geo_tf.py selftest | train arm=fa|fj|fs seed= [test=1] | read arm= seed= | readvr arm=fs | score"""
-import contextlib, json, sys  # noqa: E401
+import contextlib, json, sys, time  # noqa: E401
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, "/home/arya/geodistill/scripts")
 import geo_tw as T  # noqa: E402
 F, Q, G, B, S5, SET = T.F, T.Q, T.G, T.B, T.S5, T.SET; OURS, RIV = ("fa", "fj"), ("fs", "fsvr") + T.TEXT; RES = "/home/arya/geodistill/results/geo_tf_s0.json"
 F.OWN.update({a: SET for a in ("fa", "fj", "fs", "fsvr")}); _sl = S5.slots; S5.slots = lambda a: SET if a in ("fa", "fj", "fs", "fsvr") else _sl(a)
-def offload(torch, m):
-    """torch.autograd.graph.save_on_cpu, but the weights of the model stay where they are"""
-    W = {p.untyped_storage().data_ptr() for p in m.parameters()}; keep = lambda x: x.numel() < 1e5 or x.untyped_storage().data_ptr() in W
-    return torch.autograd.graph.saved_tensors_hooks(lambda x: (None, x) if keep(x) else (x.device, x.to("cpu")), lambda z: z[1] if z[0] is None else z[1].to(z[0]))
+@contextlib.contextmanager
+def recompute(torch, m):
+    """a pass inside keeps only the input of each layer and computes the layer again for the gradient (no dropout here, so the numbers are the same)"""
+    from functools import partial
+    from torch.utils.checkpoint import checkpoint
+    from transformers.modeling_layers import GradientCheckpointingLayer
+    ls = [x for x in m.modules() if isinstance(x, GradientCheckpointingLayer)]; assert ls and all(x.training for x in ls)
+    for x in ls: x._gradient_checkpointing_func, x.gradient_checkpointing = partial(checkpoint, use_reentrant=False), True
+    try: yield
+    finally:
+        for x in ls: x.gradient_checkpointing = False
 def packed(torch, m, pre, br, keep, dev):
     """logits of chosen positions. br = token lists of the branches; keep[i] = positions inside branch i. Returns one logits tensor per branch."""
     n = len(pre); N = n + sum(map(len, br)); ids = pre + [x for b in br for x in b]; pos = list(range(n)); M = torch.zeros((N, N), dtype=torch.bool, device=dev); M[:, :n] = True; M[:n, :n] = torch.tril(M[:n, :n]); K, s = [], n
     for b, k in zip(br, keep): e = s + len(b); M[s:e, s:e] = torch.tril(torch.ones((e - s, e - s), dtype=torch.bool, device=dev)); pos += range(n, n + len(b)); K += [s + i for i in k]; s = e
-    with (offload(torch, m) if N > LONG and torch.is_grad_enabled() else contextlib.nullcontext()):      # a long pass keeps its intermediate values in main memory; same numbers
+    with (recompute(torch, m) if N > LONG and torch.is_grad_enabled() else contextlib.nullcontext()):      # a long pass computes its layers twice to save memory; same numbers
         lg = m(input_ids=torch.tensor([ids], device=dev), attention_mask=M[None, None], position_ids=torch.tensor([pos], device=dev), use_cache=False, logits_to_keep=torch.tensor(K, device=dev)).logits[0].float()
     return lg.split([len(k) for k in keep])
-CAP, LONG = 8000, 4300      # tokens of one packed pass; a longer call is split into groups of texts, whose losses and gradients add up to the same total (memory of the card)
+CAP, LONG = 8000, 3900      # tokens of one packed pass; a longer call is split into groups of texts, whose losses and gradients add up to the same total (memory of the card)
 def text_terms(torch, m, x, dev, cap=None):
     """SeqKD: mean over the questions, then over their texts, of the mean negative log-likelihood per token (geo_s5d.stage_sft), as a list of functions whose sum is the loss"""
     pre, rest, tx = x; G_, n = [[]], len(pre)
@@ -58,6 +65,9 @@ def stage_train(a, seed, test):
             for k in va:
                 pre, rest, tx = xt(k); pc = L.prefix(pre); o = sum(float(-Q.logp(L, pc, s, r).mean()) / (4 * len(q)) for s, q in zip(rest, tx) for r in q); pre, suf = xa(k); pc = L.prefix(pre); mg = [float(L.yes_margin(pc, s)) for s in suf]; lp = torch.cat(packed(torch, L.m, pre, suf, [[len(s) - 1] for s in suf], dev)).log_softmax(-1); m2 = (torch.logsumexp(lp[:, L.yid], 1) - torch.logsumexp(lp[:, L.nid], 1)).tolist(); n = float(ft(k)); print("TF CHECK text loss before", round(o, 4), "packed", round(n, 4), "| yes margins before", np.round(mg, 2), "packed", np.round(m2, 2), flush=True); gap.append(np.abs(np.array(mg) - m2)); assert abs(n - o) < .03 * o, "text loss differs"
         gap = np.array(gap); print("TF CHECK margins, mean gap", gap.mean().round(3), "largest", gap.max(), flush=True); assert gap.mean() < .5 and gap.max() <= 2, "packed pass differs"      # 16-bit rounding alone gives up to about 1 (README)
+    if test:      # seconds of each training call
+        f0 = loss
+        def loss(k): t = time.time(); v = f0(k); torch.cuda.synchronize(); torch.is_grad_enabled() and print("TF CALL", len(xt(k)[0]), "context tokens, seconds", round(time.time() - t, 1), "peak GB", round(torch.cuda.max_memory_allocated() / 1e9, 1), flush=True); return v
     d = S5.folder("cl", a); d.mkdir(parents=True, exist_ok=True); tag = f"g3c_geo_s{seed}" + ("_test" if test else ""); print("TF TRAIN", a, seed, len(tr), len(va), flush=True); B.run_epochs(L, tr, va, loss, 1e-4, 2, tag, d, seed); print("TF PEAK GB", round(torch.cuda.max_memory_allocated() / 1e9, 1), flush=True)
 def stage_score():
     """as geo_tw.stage_score: our designs with the mean over the four trained questions, each text student with its best read-out on these rows"""
@@ -77,7 +87,7 @@ def selftest():
     pre, rest, tx = tk(50), [tk(n) for n in (9, 21, 5, 13)], [[tk(11), tk(6)], [tk(8)], [tk(4), tk(15)], [tk(7), tk(7)]]; l1 = text_loss(torch, m, (pre, rest, tx), "cpu"); l1.backward(); g1 = g(); m.zero_grad()
     l2 = sum(-m(input_ids=torch.tensor([pre + s + t])).logits[0, -len(t) - 1:-1].float().log_softmax(-1).gather(1, torch.tensor(t)[:, None]).mean() / (4 * len(q)) for s, q in zip(rest, tx) for t in q); l2.backward(); g2 = g(); m.zero_grad(); e = max(float((a - b).abs().max() / b.abs().max()) for a, b in zip(g1, g2)); print("text ", float(l1), float(l2), "largest relative gradient difference", e); assert abs(float(l1 - l2)) < 1e-5 and e < 1e-3
     f = text_terms(torch, m, (pre, rest, tx), "cpu", cap=100); assert len(f) > 2; l3 = [z() for z in f]; [z.backward() for z in l3]; g3 = g(); m.zero_grad(); e = max(float((a - b).abs().max() / b.abs().max()) for a, b in zip(g3, g2)); print("text in", len(f), "groups", float(sum(l3)), "largest relative gradient difference", e); assert abs(float(sum(l3) - l2)) < 1e-5 and e < 1e-3
-    global LONG; LONG = 0; l4 = text_loss(torch, m, (pre, rest, tx), "cpu"); l4.backward(); g4 = g(); m.zero_grad(); LONG = 4300; e = max(float((a - b).abs().max() / b.abs().max()) for a, b in zip(g4, g2)); print("text, values kept in main memory", float(l4), "largest relative gradient difference", e); assert abs(float(l4 - l2)) < 1e-5 and e < 1e-3
+    global LONG; LONG = 0; hits = []; h = m.model.layers[0].register_forward_pre_hook(lambda *_: hits.append(1)); l4 = text_loss(torch, m, (pre, rest, tx), "cpu"); l4.backward(); g4 = g(); m.zero_grad(); LONG = 3900; h.remove(); assert len(hits) == 2; e = max(float((a - b).abs().max() / b.abs().max()) for a, b in zip(g4, g2)); print("text, layers computed twice", float(l4), "largest relative gradient difference", e); assert abs(float(l4 - l2)) < 1e-5 and e < 1e-3
     y, n, t = torch.tensor([3, 4]), torch.tensor([7, 9]), [.8, 2.4, 1.5, 2.2]; l1 = angle_loss(torch, m, (pre, rest), t, y, n, "cpu"); l1.backward(); g1 = g(); m.zero_grad(); l2 = 0.
     for s, a in zip(rest, t): lp = m(input_ids=torch.tensor([pre + s])).logits[0, -1].float().log_softmax(-1); u, v = torch.logsumexp(lp[y], 0), torch.logsumexp(lp[n], 0); w = torch.logaddexp(u, v); l2 = l2 + ((2 * torch.asin(torch.sqrt(torch.exp(u - w))) - a) ** 2 - w) / 4
     l2.backward(); g2 = g(); e = max(float((a - b).abs().max() / b.abs().max()) for a, b in zip(g1, g2)); print("angle", float(l1), float(l2), "largest relative gradient difference", e); assert abs(float(l1 - l2)) < 1e-5 and e < 1e-3; print("TF SELFTEST ok")
