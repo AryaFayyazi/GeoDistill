@@ -7193,7 +7193,7 @@ b1b93532d9f78cc7  q38_1w_ag2mi_fromq8 (training data; not in the repository)
 ```
 
 ## CLF result, text students of Claude Haiku 5.5, seed 0 (2026-12-26 16:17 PST; before seeds 1 and 2). GeoOPD is BELOW all of them. Development
-Same training calls, policy questions, reader and metric as for GeoOPD. Each arm takes its best read-out on these rows. Seed 0 for every arm.
+Same training calls, policy, reader and metric as for GeoOPD. Seed 0 for every arm. GeoOPD uses its fixed read-out (the mean over its ten questions); each text student takes its best read-out on these rows. With its own best read-out (the verdict question alone) GeoOPD has .835, and the text students are still above it by .023 to .031.
 
 | Student of Claude Haiku 5.5 | score | families | TS-Bench rows | GeoOPD minus this student |
 |---|---|---|---|---|
