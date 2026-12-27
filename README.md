@@ -7212,3 +7212,18 @@ Same training calls, policy, reader and metric as for GeoOPD. Seed 0 for every a
 - **Selection.** The published rule takes the highest development score: GAD, by .0002 over SeqKD. GAD gets seeds 1 and 2. They use the settings that seed 0 selected (learning rate 5e-6, round 1).
 - **Low-memory seeds.** scripts/geo_txt_seeds_lowmem.py runs geo_txt_seeds.py unchanged, with the published low-memory discriminator step. slurm/geo_clf_seeds_low.sh runs the same steps as geo_clf.sh. The three-seed scores go into the validation table whichever way they come out.
 - **Files.** scripts/geo_txt_seeds_lowmem.py 3a94f4c18e79e4a6, slurm/geo_clf_seeds_low.sh 740f617f5a228735, scripts/geo_clf_text_dev.py b7348cf71f12181f, scripts/diag_clf_text_signal.py 89daf77783015c95, results/geo_clf_text_dev.json f228d0cbfe4471e2.
+
+## TW plan: GeoOPD on the answers that Claude Haiku 5.5 gives after writing (2026-12-26 17:03 PST; before any of these students exists). Development, second fix for this teacher
+**Why.** The text students of this teacher are above GeoOPD (section above). The diagnosis: with one word, Claude Haiku 5.5 gives weaker answers than after a short written assessment.
+**Change.** Only the source of the teacher answers. Each written assessment ends with "Answer: yes" or "Answer: no". These final answers become the angles: four policy questions, two texts each. These are the same texts that the text students learn from, so the teacher cost is equal and no new answer is bought. The student still answers with one word and writes nothing.
+**Two designs, no other setting is searched.**
+- wa: the angle training of GeoOPD, from the untrained agent.
+- wb: the same training, from the SeqKD student of the same seed. SODA and GAD start from it too.
+**Same for all arms.** The calls and lists of the text students (3,349 training calls, 305 for validation), the trainer settings of GeoOPD, the epoch chosen on validation targets without labels.
+**Tuning.** Two students here. The text rivals had one SeqKD, four SODA and eight GAD settings.
+**Score.** The metric of the final test on development rows. GeoOPD, wa and wb use the mean over the questions that they were trained on. Each text student takes its best read-out on these rows, also with writing at run time.
+**Rule.** The design with the higher score is kept. GO if it is above the best of the six text students by at least .010 at seed 0. NO GO otherwise. Both numbers are reported.
+**After a GO.** Seeds 1 and 2 of the kept design and of the best text student. Then one test on the FIN2 data (48 new families and three public benchmarks) under its own lock. That lock is published before the first FIN2 analysis. The FIN2 lock and its three primary tests do not change.
+**Limits.** The idea came from a loss on these same development rows, and they have been used often. A GO supports no claim. This variant needs written teacher answers, so the statement "one word per answer" does not hold for it.
+**Dry run.** The scoring code ran with the reads of two text students in the place of wa and wb. It gives the published scores of the text students again.
+**Files.** scripts/geo_tw.py 5abae5792fd386e8, slurm/geo_tw.sh d83b87cc4980ef61, training data (not in the repository) wa 1933e9dc0e249074, wb f06b4430ed1e000d.
