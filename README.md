@@ -7284,3 +7284,28 @@ The rule asked for a lead of .010 over the best text student. The better design 
 **TF, speed of long calls** (2026-12-26 22:16 PST; job 6469 restarted by us during its first smoke test; no student was finished and nothing was scored). The move to main memory also copied the frozen weights, which made each of the longest calls take about 25 seconds. The weights now stay on the card. A pass with more than 4,300 tokens uses main memory, so a call is no longer split. The self-test gives the same loss and gradient as separate full passes (relative difference about 1e-7). Data, settings and rule are the same. scripts/geo_tf.py c1f4ff9689592694 (was 82aedd3fd9e5c229).
 
 **TF, speed of long calls, second change** (2026-12-26 22:40 PST; job 6469 restarted by us during its smoke tests; no student was finished and nothing was scored). The change above did not make long calls faster: the first smoke test took about 18 minutes. A pass with more than 3,900 tokens now stays on the card, keeps only the input of each layer, and computes the layer again for the gradient. The self-test, also with a student adapter, gives the same loss and gradient. The smoke test now prints the seconds of each call. Data, settings and rule are the same. scripts/geo_tf.py df9884e0891fee1e (was c1f4ff9689592694).
+
+## TF result: NO GO (2026-12-27 03:31 PST; job 6469, seed 0, development)
+The better of our two designs (fj) is .009 below the best text student (fs). The rule asked for a lead of .010. There is no test on the FIN2 data for this design, and no seeds 1 and 2.
+
+| Student of Claude Haiku 5.5, gradient through the whole prompt | read-out | total | families | public rows |
+|---|---|---|---|---|
+| fa: angles alone | trained questions | .8564 | .8854 | .8274 |
+| fj: text and angles | trained questions | .8663 | **.9004** | .8321 |
+| **fs: text alone (SeqKD)** | harm question | **.8754** | .8698 | **.8810** |
+| fs, writes first | trained questions | .8581 | .8913 | .8249 |
+| *Earlier trainer:* GAD, the best of the six text students | harm question | .8660 | .8568 | .8753 |
+
+- fj minus fs: -.009 [-.016, .001]. Families +.031 [.025, .046], public rows -.049 [-.062, -.036].
+- fj minus the best earlier text student (GAD): +.000 [-.008, .012].
+- fj minus fa: +.010 [.005, .014]. The text adds to the angles.
+- The change of the trainer helps both sides: fa minus wa +.016 [.004, .026]; fs minus the earlier SeqKD student +.010 [.001, .016] with the harm question.
+
+**Diagnosis after the result (exploratory; it decides nothing).**
+1. *Part of the gap is the read-out.* We fix ours; a text student takes the best one on these rows. With the mean over the four trained questions for both, fj minus fs is -.004 [-.009, .003]: families +.012 [.009, .022], public rows -.020 [-.031, -.011]. So the angles do not add to the text over the whole metric. They help on families and cost on public rows.
+2. *The angle loss weakens the harm question.* With that question alone, fj is .056 [.040, .065] below fs.
+3. *More answers to the same questions would not close the gap.* The teacher signal on the training calls is .812 with one written answer per question and .822 with two. The gain of further answers gets smaller, and the text students would get them too. Two answers to a question agree in 93% to 96% of the calls.
+
+**Meaning.** With Claude Haiku 5.5 as teacher, text distillation is level or better. We do not claim that GeoOPD beats it. Five designs of ours have now been scored on these development rows (one-word answers, wa, wb, fa, fj), so we train no further design on these teacher answers.
+**Possible next step, only with new credit and its own plan published first.** The same number of teacher texts spread over more questions (eight questions with one text each, in the place of four with two). First a small pilot of the teacher signal alone. If the signal does not rise, nothing is trained. The text students would get the same new texts, and a final test would need new data, because the FIN2 analysis does not wait for this.
+**Files.** results/geo_tf_s0.json 2b19a98f90b2dd24; scripts/diag_tf_same_readout.py 307a3df56233911e, scripts/diag_tf_answers.py f0dba76646688524.
