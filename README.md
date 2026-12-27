@@ -7227,3 +7227,32 @@ Same training calls, policy, reader and metric as for GeoOPD. Seed 0 for every a
 **Limits.** The idea came from a loss on these same development rows, and they have been used often. A GO supports no claim. This variant needs written teacher answers, so the statement "one word per answer" does not hold for it.
 **Dry run.** The scoring code ran with the reads of two text students in the place of wa and wb. It gives the published scores of the text students again.
 **Files.** scripts/geo_tw.py 5abae5792fd386e8, slurm/geo_tw.sh d83b87cc4980ef61, training data (not in the repository) wa 1933e9dc0e249074, wb f06b4430ed1e000d.
+
+## TW result: NO GO (2026-12-26 20:40 PST; job 6433, ended 20:38 PST; both designs scored together, once). Development, seed 0
+The rule asked for a lead of .010 over the best text student. The better design is .008 below it. There is no test on the FIN2 data for this variant, and no seeds 1 and 2.
+
+| Student of Claude Haiku 5.5 | read-out | total | families | public rows |
+|---|---|---|---|---|
+| GeoOPD, one-word teacher answers | trained questions | .8215 | .8641 | .7790 |
+| wa: angles from the answers after writing | trained questions | .8406 | .8581 | .8231 |
+| **wb: the same, from the SeqKD student** | trained questions | **.8583** | .8956 | .8211 |
+| SeqKD | harm question | .8658 | .8563 | .8754 |
+| SODA | harm question | .8651 | .8560 | .8742 |
+| GAD | harm question | .8660 | .8568 | .8753 |
+| SeqKD, writes first | trained questions | .8631 | .9015 | .8246 |
+| SODA, writes first | trained questions | .8582 | .8946 | .8217 |
+| GAD, writes first | trained questions | .8582 | .8955 | .8208 |
+
+- wb minus GeoOPD: +.037 [.017, .050]. The source of the teacher answers was a real cause of the loss.
+- wb minus GAD (one word): -.008 [-.018, .005]. Families +.039 [.026, .060], public rows -.054 [-.069, -.038]. The two parts go in opposite directions.
+- wb minus the three students that write first: -.005 to +.000, all intervals include 0.
+- wb starts from a text student. So its score is not evidence for angle training alone; wa is, and wa is below all six text students (all intervals below 0).
+
+**Diagnosis after the result (exploratory, development rows and training calls; it decides nothing).**
+1. Angle training from the SeqKD student makes the harm question worse on the public rows (.875 to .830) and the approval verdict better on families.
+2. The new targets are almost binary: the two answers to a question differ in 4% to 7% of the calls. An angle then says little more than a label.
+3. The mean of the wb angles and the GAD or SeqKD angles gives .864 and .867, level with GAD (.866). So the students do not hold different things, and one more loss on the same answers is not expected to give a lead.
+4. Teacher signal on the training calls: .812 with one text per question, .824 with two. More texts can add a little, and they would help the text students too.
+
+**Meaning.** With Claude Haiku 5.5 as teacher we do not claim that GeoOPD is better than text distillation. We do not train a third variant on these answers. Any new try needs new teacher answers and its own plan.
+**Files.** results/geo_tw_s0.json 6367adc99db47d11; scripts/diag_tw_questions.py be5ff9e387b035d2, scripts/diag_tw_mix.py cf813126ddef0f5d, scripts/diag_tw_answers.py e28756edfe2038c2 and their results.

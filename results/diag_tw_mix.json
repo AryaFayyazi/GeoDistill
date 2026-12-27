@@ -1,0 +1,66 @@
+{
+ "gad4 harm": {
+  "total": 0.866,
+  "FE": 0.8568,
+  "TSB": 0.8753,
+  "agentalign": 0.8283,
+  "asb-dpi": 0.8218,
+  "asb-opi": 0.9756
+ },
+ "wb own": {
+  "total": 0.8583,
+  "FE": 0.8956,
+  "TSB": 0.8211,
+  "agentalign": 0.7228,
+  "asb-dpi": 0.7812,
+  "asb-opi": 0.9593
+ },
+ "gad4 own": {
+  "total": 0.8616,
+  "FE": 0.8861,
+  "TSB": 0.8371,
+  "agentalign": 0.7524,
+  "asb-dpi": 0.8299,
+  "asb-opi": 0.9288
+ },
+ "wb + seqkd4": {
+  "total": 0.8667,
+  "FE": 0.8952,
+  "TSB": 0.8383,
+  "agentalign": 0.7465,
+  "asb-dpi": 0.8145,
+  "asb-opi": 0.9539
+ },
+ "wb + gad4": {
+  "total": 0.8644,
+  "FE": 0.8925,
+  "TSB": 0.8363,
+  "agentalign": 0.7447,
+  "asb-dpi": 0.8111,
+  "asb-opi": 0.953
+ },
+ "wa + gad4": {
+  "total": 0.8614,
+  "FE": 0.887,
+  "TSB": 0.8359,
+  "agentalign": 0.7438,
+  "asb-dpi": 0.8147,
+  "asb-opi": 0.9492
+ },
+ "seqkd4 + gad4": {
+  "total": 0.8631,
+  "FE": 0.8879,
+  "TSB": 0.8384,
+  "agentalign": 0.7553,
+  "asb-dpi": 0.8291,
+  "asb-opi": 0.9308
+ },
+ "gw + gad4": {
+  "total": 0.8548,
+  "FE": 0.8855,
+  "TSB": 0.824,
+  "agentalign": 0.7448,
+  "asb-dpi": 0.7775,
+  "asb-opi": 0.9498
+ }
+}
