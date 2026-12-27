@@ -1,0 +1,26 @@
+{
+ "teachers": {
+  "cl": [
+   "gw",
+   "seqkd4",
+   "soda4",
+   "gad4",
+   "seqkd4vr",
+   "soda4vr",
+   "gad4vr"
+  ]
+ },
+ "seeds": [
+  0
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "cl_gw": "own slots",
+  "cl_seqkd4": "only harm",
+  "cl_soda4": "only harm",
+  "cl_gad4": "only harm",
+  "cl_seqkd4vr": "own slots",
+  "cl_soda4vr": "own slots",
+  "cl_gad4vr": "own slots"
+ }
+}

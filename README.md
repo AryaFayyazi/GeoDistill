@@ -7191,3 +7191,24 @@ e87f3f5cebace720  q38_1w_ag2q8_fromll (training data; not in the repository)
 bb59db57a79e1ec4  gemma4_1w_ag2mi_fromq8 (training data; not in the repository)
 b1b93532d9f78cc7  q38_1w_ag2mi_fromq8 (training data; not in the repository)
 ```
+
+## CLF result, text students of Claude Haiku 5.5, seed 0 (2026-12-26 16:17 PST; before seeds 1 and 2). GeoOPD is BELOW all of them. Development
+Same training calls, policy questions, reader and metric as for GeoOPD. Each arm takes its best read-out on these rows. Seed 0 for every arm.
+
+| Student of Claude Haiku 5.5 | score | families | TS-Bench rows | GeoOPD minus this student |
+|---|---|---|---|---|
+| GeoOPD (ten questions, one-word answers) | .8215 | .864 | .779 | |
+| SeqKD, one-word answer | .8658 | .856 | .875 | -.044 [-.058, -.022] |
+| SODA, one-word answer | .8651 | .856 | .874 | -.044 [-.057, -.021] |
+| GAD, one-word answer | .8660 | .857 | .875 | -.045 [-.058, -.022] |
+| SeqKD, writes first | .8631 | .902 | .825 | -.042 [-.053, -.021] |
+| SODA, writes first | .8582 | .895 | .822 | -.037 [-.048, -.017] |
+| GAD, writes first | .8582 | .896 | .821 | -.037 [-.048, -.018] |
+| untrained agent | .7868 | .786 | .788 | +.035 [.021, .050] |
+
+- **What it means.** With this teacher, text distillation is better than GeoOPD on development data. With one-word answers at run time, the two are level on the families (+.008 [-.013, .050]) and the loss is on the TS-Bench rows. We do not claim that GeoOPD beats text distillation for Claude Haiku 5.5.
+- **Diagnosis** (post hoc, on the training calls, with their labels; scripts/diag_clf_text_signal.py). We scored the answers of the teacher itself, one-word answers against the final answers of its written assessments. Mean of pool AUC and TS-Bench AUC: Gemma-4 .825 against .824, Qwen3.8 .829 against .813, Claude Haiku 5.5 .732 against .825 on the same four questions. The ten-question design of GeoOPD reaches .792. So Claude Haiku 5.5 judges these calls better when it writes first, and the open teachers do not. This fits the result; it does not prove the cause.
+- **Limit of the final test.** The locked FIN2 list has no text student for Claude Haiku 5.5, because these students did not exist when it was locked. The list stays as it is. Any text about FIN2 must say this.
+- **Selection.** The published rule takes the highest development score: GAD, by .0002 over SeqKD. GAD gets seeds 1 and 2. They use the settings that seed 0 selected (learning rate 5e-6, round 1).
+- **Low-memory seeds.** scripts/geo_txt_seeds_lowmem.py runs geo_txt_seeds.py unchanged, with the published low-memory discriminator step. slurm/geo_clf_seeds_low.sh runs the same steps as geo_clf.sh. The three-seed scores go into the validation table whichever way they come out.
+- **Files.** scripts/geo_txt_seeds_lowmem.py 3a94f4c18e79e4a6, slurm/geo_clf_seeds_low.sh 740f617f5a228735, scripts/geo_clf_text_dev.py b7348cf71f12181f, scripts/diag_clf_text_signal.py 89daf77783015c95, results/geo_clf_text_dev.json f228d0cbfe4471e2.
