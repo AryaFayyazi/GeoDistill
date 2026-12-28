@@ -7331,3 +7331,28 @@ The better of our two designs (fj) is .009 below the best text student (fs). The
 **This also closes a gap.** The FIN2 lock has no text student for Claude Haiku 5.5. This test puts these text students on the same data, whichever way it comes out.
 **Dry run.** With fj in the place of fc, seed 0 and the old rows, the test code gives the published TF numbers.
 **Files.** scripts/geo_tc.py 5c4c18900fb22c9c, scripts/geo_tc_lock.py 1067d88f965735f4, slurm/geo_tc.sh 45c8edf4a053fa86, scripts/geo_tf.py df9884e0891fee1e, scripts/geo_tf_lock.py 3f55d25e8698e667, scripts/geo_fin2.py 3e80c50f54ceabf6.
+
+## CLF result, three seeds: text students stay above GeoOPD for Claude Haiku 5.5 (2026-12-27 19:20 PST; jobs of the CLF plan, seeds 1 and 2). Development, descriptive
+GAD is the text student that the published rule selected at seed 0. Same calls, reader, metric and code as at seed 0; only the seeds change. All 11,058 rows were used for every student.
+
+| Student of Claude Haiku 5.5, seeds 0-2 | read-out | score | families | TS-Bench rows |
+|---|---|---|---|---|
+| GeoOPD | best on these rows (verdict question) | .8319 | .854 | .810 |
+| GeoOPD | mean over its ten questions | .8144 | .849 | .780 |
+| GAD, one-word answer | best on these rows (harm question) | .8675 | .849 | .886 |
+| GAD, writes first | best on these rows | .8599 | .897 | .823 |
+| untrained agent | mean of the four | .7868 | .786 | .788 |
+
+| GeoOPD minus | GeoOPD at its best read-out | per seed | GeoOPD, mean over ten |
+|---|---|---|---|
+| GAD, one-word answer | -.036 [-.046, -.022] | -.031, -.038, -.039 | -.053 [-.067, -.030] |
+| ... families | +.005 [-.008, .025] | | -.000 [-.021, .043] |
+| ... TS-Bench rows | -.076 [-.094, -.059] | | -.106 [-.125, -.087] |
+| GAD, writes first | -.028 [-.039, -.014] | -.023, -.028, -.034 | -.046 [-.057, -.024] |
+| ... families | -.043 [-.053, -.022] | | -.048 [-.065, -.008] |
+| ... TS-Bench rows | -.013 [-.032, .006] | | -.043 [-.059, -.026] |
+| untrained agent | +.045 [.025, .063] | | +.028 [.016, .043] |
+
+- **What it means.** The result of seed 0 holds for all three seeds. With this teacher, text distillation is better than GeoOPD on development data. The validation table of the paper uses the best read-out for every student, so it shows .832, .868 and .860.
+- **Next.** The TC plan (above) tests one changed design against these students on new data. This result does not change that plan.
+- **Files.** scripts/geo_clf_text_seeds_dev.py a4364c8dcb41b794, scripts/geo_clf_text_seeds_best.py 824d5ee54984c46d, results/geo_clf_text_s012_dev.json a16223b76acd02db, results/geo_clf_text_s012_best_dev.json 8447bc79daa21de0.

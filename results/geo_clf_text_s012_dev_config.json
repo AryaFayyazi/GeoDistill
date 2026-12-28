@@ -1,0 +1,20 @@
+{
+ "teachers": {
+  "cl": [
+   "gw",
+   "gad4",
+   "gad4vr"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "cl_gw": "own slots",
+  "cl_gad4": "only harm",
+  "cl_gad4vr": "own slots"
+ }
+}
