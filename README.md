@@ -7418,3 +7418,16 @@ The rule asks for .010 for both teachers. For Gemma-4 the lead is .0093, and fs 
 **After it.** A teacher that passes goes to one test on the FIN2 data, with its own lock, published before the first analysis of these data. For a teacher that does not pass, we report that and look for the cause first. The locked FIN2 test stays as it is and is reported.
 **Limits.** The development rows are used many times, and we chose this step after a missed rule. So a PASS here is only a reason to test; the claim comes from the test on new data.
 **Files.** scripts/geo_wp2.py 217b9ac5fd6a390d, slurm/geo_wp2.sh 8892125aa1a83d2b, scripts/geo_wp2_score.py 448019e864560d99, scripts/geo_wp.py 4a96417f899b4589.
+
+**WP result: NO GO** (2026-12-28 09:03 PST; development, seed 0; results/geo_wp_rule_dev.json). With the same change, the text students improve as much as GeoOPD or more. The lead of GeoOPD over text distillation is gone.
+
+| Teacher | GeoOPD (ga) | SeqKD, one word (fs) | SeqKD, writes first | ga minus fs | ga minus writes first | SeqKD before the change (one word) |
+|---|---|---|---|---|---|---|
+| Gemma-4 | .8633 | .8565 | .8617 | +.0067 [.0003, .0186] | +.0016 [-.0115, .0161] | .8350 |
+| Qwen3.8 | .8605 | .8633 | .8338 | -.0028 [-.0082, .0042] | +.0266 [.0135, .0408] | .8221 |
+
+- **What this means for our earlier comparisons.** The published text students of these teachers (SeqKD, SODA, GAD) were trained with the shared context outside the gradient. That made them too weak, for Qwen3.8 by about .04. Our earlier leads over them come in part, and for Qwen3.8 one-word SeqKD fully, from our trainer. We do not use those leads as evidence any more. The locked FIN2 test holds the same old text students; we will report it with this note.
+- **By part (exploratory).** On the families ga is above fs: Gemma-4 +.0188 [.0103, .0393], Qwen3.8 +.0094 [.0044, .0181]. On the public rows it is below: -.0053 [-.0163, .0052] and -.0150 [-.0249, -.0051].
+- **Both together (exploratory, scripts/diag_wp_ga_plus_fs.py).** The mean of the two students' standardized scores is above ga by +.0043 [-.0034, .0077] (Gemma-4) and +.0059 [.0021, .0083] (Qwen3.8), and above fs by +.0110 [.0065, .0168] and +.0031 [-.0002, .0067]. So they carry only little separate information.
+- **Teacher output.** The texts have about 480 (Gemma-4) and 620 (Qwen3.8) written tokens per call, the angles 32. This counts written tokens only; it is not a price.
+- **Next.** WP2 goes on without a change: three seeds of both methods show if there is a lead or a tie.
