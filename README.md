@@ -7449,3 +7449,12 @@ The rule asks for .010 for both teachers. For Gemma-4 the lead is .0093, and fs 
 **Also read, no rule.** The teachers on all 9,787 development calls, to compare each student with its own teacher.
 **Limits.** The development rows are used many times. One seed is noisy. WP2 goes on without a change.
 **Files.** scripts/geo_wd.py 3f939c0dfaa16c38, scripts/geo_wd_score.py b3b4a9a1643d6a19, slurm/geo_wd.sh 8de8afb321e247b4; pool file 669381b5395ce832.
+
+## WE plan: the fair text rival of gx (2026-12-28 12:51 PST; before any teacher answer for the added calls and before any gx student exists). Development
+This is the step that the WD plan names after a GO. The job starts by itself after the WD job and stops at once if the WD rule says NO GO.
+- **fx.** SeqKD (arm fs: two written assessments for each of the four questions, gradient through the whole prompt) on 3,500 calls drawn at random from the same 7,500 calls as gx. 1,832 of them come from the 48 added families. The draw is one list for both teachers and all seeds. **fxvr** is the same student when it writes before it answers.
+- **Teacher time.** The texts of fx cost more teacher time than all one-word answers of gx (WD plan: gx uses about 40% and 70% of it). So the comparison is in favour of the text rival on cost. It is not a comparison at equal calls; that one is WP2.
+- **Rule, seed 0.** Metric of the final test, every student at its best read-out. GO if, for BOTH teachers, gx is at least .010 above the best of fx, fxvr and all rivals of the WD plan. NO GO otherwise.
+- **After a GO.** Seeds 1 and 2 of gx and fx. A teacher passes if the mean of three seeds of gx is above fx and above fxvr, each with a 95% interval above 0. If both teachers pass, one test on new data with its own lock. **After a NO GO.** No further variant.
+- **Limits.** Seed 0 is one seed; the development rows are used many times. gx takes more training steps than fx, because it has more calls.
+- **Files.** scripts/geo_we.py e3755182e2feff35, scripts/geo_we_score.py 4314e584aa30e0fd, slurm/geo_we.sh 8f566f120eb3ed5f. Tested without a GPU with invented answers: list, prompts of old and added calls, text preparation for the student, teacher prompts, and the scorer on published students.
