@@ -7398,3 +7398,12 @@ AG2 (Llama and Ministral students) and OPA use the trainer that WP questions, so
 After a GO we also save runs: at seeds 1 and 2 we train ga, fs and only the strongest single-question student of each teacher at seed 0 (the rule used for the text students).
 
 **WP, score script** (2026-12-27 21:31 PST, before any WP student is scored). scripts/geo_wp_score.py ed843bf4ccc431c0 applies the rule above: `first` compares ga with GeoOPD before the change and with the published rivals and decides nothing; `rule` needs ga, fs and fs writes first for both teachers and decides once. A dry run on published students gives the known scores (best published rival .8540 for Gemma-4, .8262 for Qwen3.8).
+
+**WP, first scores** (2026-12-27 23:29 PST; development, seed 0; results/geo_wp_first_dev.json). The change helps GeoOPD with both teachers. It does not reach the margin of the rule for Gemma-4.
+
+| Teacher | GeoOPD before | GeoOPD, changed (ga) | ga minus before | Best published rival | ga minus that rival |
+|---|---|---|---|---|---|
+| Gemma-4 | .8493 | .8633 | +.0139 [.0045, .0188] | .8540 (GAD, writes first) | +.0093 [-.0036, .0225] |
+| Qwen3.8 | .8552 | .8605 | +.0053 [.0019, .0080] | .8262 (harm list) | +.0343 [.0203, .0473] |
+
+The rule asks for .010 for both teachers. For Gemma-4 the lead is .0093, and fs can only make the best rival stronger. So the rule can no longer give a GO: the outcome is NO GO. The students fs are still trained and read, because the plan reports all scores.
