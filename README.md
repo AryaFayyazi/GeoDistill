@@ -7392,3 +7392,7 @@ We scored the answers of each teacher, before any student. Same four questions, 
 **After a GO.** Seeds 1 and 2; the single-question students get the same change; then one test on the FIN2 data, with its own lock. That lock must be published before the first analysis of the FIN2 data, and those analyses wait until the rule above is applied. The FIN2 lock itself does not change, and its result is reported whichever way it comes out.
 **Limits.** The development rows have been used many times, so a GO is only a reason to test. One seed is noisy.
 **Files.** scripts/geo_wp.py 4a96417f899b4589, slurm/geo_wp.sh 02deb22f42c170b3, scripts/geo_tf.py df9884e0891fee1e.
+
+**WP, two cards, and a pause of AG2 and OPA** (2026-12-27 19:55 PST, before any WP student is scored). The two teachers now run at the same time, one per card (slurm/geo_wp1.sh 3d2a362b58dbb1f5: the same commands as slurm/geo_wp.sh). The first job stopped after its smoke tests; it trained no student.
+AG2 (Llama and Ministral students) and OPA use the trainer that WP questions, so they wait. At this time 8 Llama students are trained and no AG2 or OPA score has been computed. After a NO GO, both continue as locked. After a GO, a new plan with the changed trainer replaces them, and we say so where we report the result.
+After a GO we also save runs: at seeds 1 and 2 we train ga, fs and only the strongest single-question student of each teacher at seed 0 (the rule used for the text students).
