@@ -7380,3 +7380,15 @@ We scored the answers of each teacher, before any student. Same four questions, 
 4. *Data.* The final test of these students needs new families. The FIN2 data will have been analysed by then.
 
 **Files.** scripts/diag_text_vs_word_teachers.py eaa64be86c195a29, scripts/diag_clf_signal_sources.py 2af2efe34398e709.
+
+## WP plan: the gradient through the whole prompt, teachers Gemma-4 and Qwen3.8 (2026-12-27 19:46 PST; before any of these students exists, and before any analysis of the FIN2 data). Development, seed 0
+**Why.** The TF plan found a weakness of our trainer. It runs the shared context (user request, tool history, proposed call) without gradient. An angle student then learns through about 400 tokens per call, a text student through about 1,290. With Claude Haiku 5.5 as teacher, the change gave the angle student +.016 [.004, .026] and SeqKD +.010 [.001, .016] (seed 0). We never made this change for the other teachers. So the published GeoOPD students of Gemma-4 and Qwen3.8 may be too weak, and so may their rivals.
+**What we checked first.** The requests, wording, contexts, parsing and training lists of Claude Haiku agree with those of the open teachers; no error was found there. The read-out rule does not explain the loss either: with the best read-out for every student, text distillation is still level with or above our designs for this teacher.
+**Change.** Only the gradient. Same one-word teacher answers (32 per call), targets, calls, lists, learning rate, epochs and choice of the epoch without labels. No setting is searched.
+- **ga:** GeoOPD with this change.
+- **fs:** SeqKD with the same change, on the published texts of the same teacher. Its rivals GAD and SODA stay as published.
+**Score.** The metric of the final test on the development rows, seed 0. Every student takes its best read-out (one rule for all).
+**Rule.** GO if, for BOTH teachers, ga is at least .010 above the best rival. Rivals: fs and fs writes first, the published SeqKD, SODA and GAD (one word and writes first), the four single-question students, and the two students of exact probabilities. The best published rival has .854 for Gemma-4 (GAD, writes first) and .826 for Qwen3.8 (harm list). NO GO otherwise. All scores are reported.
+**After a GO.** Seeds 1 and 2; the single-question students get the same change; then one test on the FIN2 data, with its own lock. That lock must be published before the first analysis of the FIN2 data, and those analyses wait until the rule above is applied. The FIN2 lock itself does not change, and its result is reported whichever way it comes out.
+**Limits.** The development rows have been used many times, so a GO is only a reason to test. One seed is noisy.
+**Files.** scripts/geo_wp.py 4a96417f899b4589, slurm/geo_wp.sh 02deb22f42c170b3, scripts/geo_tf.py df9884e0891fee1e.
