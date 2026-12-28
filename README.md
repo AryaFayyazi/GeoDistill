@@ -7407,3 +7407,14 @@ After a GO we also save runs: at seeds 1 and 2 we train ga, fs and only the stro
 | Qwen3.8 | .8552 | .8605 | +.0053 [.0019, .0080] | .8262 (harm list) | +.0343 [.0203, .0473] |
 
 The rule asks for .010 for both teachers. For Gemma-4 the lead is .0093, and fs can only make the best rival stronger. So the rule can no longer give a GO: the outcome is NO GO. The students fs are still trained and read, because the plan reports all scores.
+
+## WP2 plan: three seeds of the changed trainer (2026-12-27 23:38 PST; before any student fs, vw or hw is scored, and before any analysis of the FIN2 data). Development
+**Where we are.** The WP rule is missed: the lead of ga for Gemma-4 is .0093, the rule asks for .010. The WP plan then says that AG2 and OPA continue. We do not do that. After we saw the scores of ga we decided to go on with the changed trainer, because it is better than the old one for both teachers, and to keep AG2 and OPA paused, because they use the old trainer. This is a departure from the WP plan.
+**Students.** All with the gradient through the whole prompt, teachers Gemma-4 and Qwen3.8. No setting is searched.
+- ga (GeoOPD) and fs (SeqKD): seeds 1 and 2. Seed 0 comes from WP.
+- The strongest published single-question student of each teacher, with the same change: vw (verdict) for Gemma-4, hw (harm list) for Qwen3.8; seeds 0, 1, 2.
+**Score.** Development rows, mean of three seeds, metric of the final test. Every student takes its best read-out.
+**Rule, for each teacher.** PASS if ga is above EVERY rival with a 95% interval above 0. This is the rule of the final test. Rivals: fs, fs writes first, vw or hw, the four published single-question students, the two students of exact probabilities, and the published text students that have three seeds (GAD for Gemma-4, SODA for Qwen3.8; one word and writes first).
+**After it.** A teacher that passes goes to one test on the FIN2 data, with its own lock, published before the first analysis of these data. For a teacher that does not pass, we report that and look for the cause first. The locked FIN2 test stays as it is and is reported.
+**Limits.** The development rows are used many times, and we chose this step after a missed rule. So a PASS here is only a reason to test; the claim comes from the test on new data.
+**Files.** scripts/geo_wp2.py 217b9ac5fd6a390d, slurm/geo_wp2.sh 8892125aa1a83d2b, scripts/geo_wp2_score.py 448019e864560d99, scripts/geo_wp.py 4a96417f899b4589.
