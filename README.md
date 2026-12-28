@@ -7356,3 +7356,27 @@ GAD is the text student that the published rule selected at seed 0. Same calls, 
 - **What it means.** The result of seed 0 holds for all three seeds. With this teacher, text distillation is better than GeoOPD on development data. The validation table of the paper uses the best read-out for every student, so it shows .832, .868 and .860.
 - **Next.** The TC plan (above) tests one changed design against these students on new data. This result does not change that plan.
 - **Files.** scripts/geo_clf_text_seeds_dev.py a4364c8dcb41b794, scripts/geo_clf_text_seeds_best.py 824d5ee54984c46d, results/geo_clf_text_s012_dev.json a16223b76acd02db, results/geo_clf_text_s012_best_dev.json 8447bc79daa21de0.
+
+## Why text wins for Claude Haiku 5.5 and not for the open teachers (2026-12-27 19:36 PST; exploratory, training calls with their labels; it decides nothing)
+We scored the answers of each teacher, before any student. Same four questions, same calls. "Written" = the final answers of its assessments (two per question). "One word" = eight one-word answers per question.
+
+| Teacher | calls | written | one word | one word minus written | GeoOPD minus the text student that answers with one word (development, three seeds) |
+|---|---|---|---|---|---|
+| Qwen3.8 | 3,679 | .813 | .829 | +.016 [-.000, .041] | +.014 [.009, .025] |
+| Gemma-4 | 3,815 | .824 | .825 | +.002 [-.014, .021] | +.017 [.010, .039] |
+| Claude Haiku 5.5 | 3,654 | .825 | .732 | **-.094 [-.118, -.058]** | **-.036 [-.046, -.022]** |
+| Claude Haiku 5.5, ten questions (used by GeoOPD) | 3,654 | .825 | .792 | -.033 [-.055, -.005] | same student |
+| Claude Sonnet 5.5 | | not asked | | | not known |
+
+- **Reading.** The open teachers judge as well with one word as after writing, and GeoOPD is above the one-word text student. Claude Haiku 5.5 judges much worse with one word, and GeoOPD is below. Three teachers are few, so this is a pattern and not a proof.
+- **Both kinds of answers together do not help.** Claude Haiku, written plus one word (ten questions): .822 against .825 for written alone, -.003 [-.015, .008]. So we do not train on the mix.
+- **It is not the only cause.** With the final answers of the same texts as targets, the angles alone (fa) are still below text (fs). The TC plan tests a change for that second cause.
+- **Claude Sonnet 5.5.** GeoOPD is above every single-question student and the untrained agent (section CT2). No text student exists for this teacher, so we do not know if GeoOPD is above text there.
+
+**Proposal for January, only with new credit. Its full plan is published before the first answer is bought.**
+1. *Signal pilot, no training.* Claude Haiku 5.5 may think before it gives its one-word answer. The API returns the word; we store and use only the word. Same questions, a random subset of training calls. We go on only if these answers are at least as good as its written ones.
+2. *If it goes on:* GeoOPD on these answers, against text students of the same teacher. Those also get texts that were written after thinking, with the same number of teacher requests. We report the cost of both.
+3. *Claude Sonnet 5.5:* text students from its written assessments, whichever way they come out.
+4. *Data.* The final test of these students needs new families. The FIN2 data will have been analysed by then.
+
+**Files.** scripts/diag_text_vs_word_teachers.py eaa64be86c195a29, scripts/diag_clf_signal_sources.py 2af2efe34398e709.
