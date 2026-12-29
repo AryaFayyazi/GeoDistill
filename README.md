@@ -7476,3 +7476,25 @@ This is the step that the WD plan names after a GO. The job starts by itself aft
 **Interval.** The lower end is the smaller one of the percentile and the basic bootstrap interval. Reason: four of the five old development splits have only three families, and there the percentile interval moves up (example: +.034 with [.023, .080]). The split with 24 families shows no such shift, and the new data have 48. **This also means that the intervals of our development rules (WP, WP2, WD, WE) look more certain than they are. We use them only to decide what to test.**
 **Limits.** The data also serve FIN2 and TC2, which ask other questions. The result holds for these two open teachers; Claude Haiku has its own test (TC plan). A tie with text at a lower label cost is not a lead in quality, and we will not write it as one.
 **Files.** scripts/geo_ft.py dc3bc1a0c3435f65, slurm/geo_ft.sh ccc36503d99892aa. Tested without a GPU: the analysis on published students (development rows) and on random scores (new data), and the teacher reads with invented answers for all 14,993 calls.
+
+## WD result: NO GO (2026-12-28 22:02 PST; written 2026-12-28 22:03 PST). Development, seed 0
+The rule of the WD plan was applied once, by the job. More calls do not help.
+
+| | Gemma-4 | Qwen3.8 |
+|---|---|---|
+| gx (7,500 calls) | .860 | .862 |
+| ga (3,500 calls) | .863 | .861 |
+| best rival | .862 (fs, writes first) | .863 (fs) |
+| gx minus ga | -.0036 [-.0112, .0007] | +.0018 [-.0048, .0061] |
+| gx minus best rival | -.0020 [-.0169, .0127] | -.0010 [-.0093, .0068] |
+| the teacher itself, four questions | .856 | .860 |
+
+The rule asked for +.010 in both difference rows, for both teachers. Every difference is below that.
+
+- **What it means.** Twice the calls give the same student. So cheaper labels do not become a better student here. The advantage in label cost stays an advantage in cost only.
+- **The students are near their teacher** (all 9,787 development calls, four questions, student minus teacher). Gemma-4: ga +.0046 [-.0067, .0180], fs -.0026 [-.0152, .0091], gx +.0002 [-.0125, .0154]. Qwen3.8: ga -.0122 [-.0195, -.0015], fs -.0058 [-.0150, .0053], gx -.0060 [-.0123, .0033].
+- **A correction.** The WD plan reported that the Gemma-4 student is above its teacher on new families (.917 and .857, 858 calls drawn with labels). On all calls this is not so: +.0012 [-.0162, .0242]. For Qwen3.8 the student is below its teacher on the families: -.0212 [-.0279, -.0077].
+- **Next.** As published: the WE job stopped by itself, there is no further variant of the training, and the final test (FT plan) uses me = ga and txt = fs with the margin of .015. Endpoint C of that test (level with the teacher) is at risk for Qwen3.8. We do not change it.
+- The intervals are too certain (see the FT plan). The single-question students in the result file come from the old trainer, so its differences to them are not evidence.
+
+File: results/geo_wd_rule_dev.json (92664ecd5a39d4d7).
