@@ -7498,3 +7498,19 @@ The rule asked for +.010 in both difference rows, for both teachers. Every diffe
 - The intervals are too certain (see the FT plan). The single-question students in the result file come from the old trainer, so its differences to them are not evidence.
 
 File: results/geo_wd_rule_dev.json (92664ecd5a39d4d7).
+
+## HS plan: where should one-word answers beat text? Smaller students, fewer labels (2026-12-28 23:59 PST; before any of these students exists). Development, seed 0
+**Why.** With 3,500 calls and an 8B student, GeoOPD and text distillation both come near the teacher, and they tie (WP and WD results). A tie gives no reason to use GeoOPD. After the NO GO of WD we said that there is no further variant of the training. That holds: the method, the questions, the teacher answers, the loss and the trainer do not change here. We now ask in which *setting* the method is better. This is a search, so we list every setting that we look at, and a result here is only a reason for a test on new data.
+
+**Looked at already, on published students of seed 0** (exploratory, no rule).
+- *One cut for all tasks, set on other families* (share of unsafe calls held minus share of safe calls held, inside templates; cut at 10% false alarms; four questions). GeoOPD minus SeqKD: Gemma-4 +.124 [.084, .166], Qwen3.8 +.008 [-.028, .045]. GeoOPD minus SeqKD that writes first: +.127 [.066, .175] and +.090 [.022, .166]. At 5% with four questions, Qwen3.8 is below SeqKD (-.072 [-.135, -.016]). So this lead is clear for one teacher only.
+- *Agreement with the teacher.* Distances between calls in the student's angles against those of the teacher (rank correlation): GeoOPD .84 and .84, SeqKD .74 and .78, writes first .80 and .71, untrained .37 and .31. GeoOPD copies the teacher's geometry better, but this alone is not a better monitor.
+
+**Settings of this plan, with the reason for each.**
+1. **Smaller students**: Qwen3-0.6B and Qwen3-1.7B in place of Qwen3-8B (same tokenizer and prompts). Published work reports that small models gain little or lose from long written reasoning. One angle per question may be easier to learn.
+2. **Few labels**: the 8B student with 350 training and 40 validation calls for the texts. GeoOPD gets the calls that the same teacher time buys: 1,925 + 220 (Gemma-4) and 1,050 + 120 (Qwen3.8). GeoOPD with 350 + 40 calls is also reported.
+
+**Arms.** GeoOPD (ga), SeqKD with a one-word answer (fs), SeqKD that writes first, and the untrained agent of the same size. Teachers Gemma-4 and Qwen3.8. The student judges the pending calls of the 8B agent and of the TS-Bench agents, so for the small models these are not their own calls. This holds for every arm.
+**Rule, for each of the three settings alone.** Metric of the final test, every student at its best read-out. GO if, for BOTH teachers, GeoOPD is at least .015 above the best text student and above the untrained agent.
+**After a GO.** Seeds 1 and 2, a single-question student and a second text method in the same setting. Then one test on data that no model has read, with its own lock, published before any analysis of that data. **After a NO GO** the setting is reported and dropped. With three settings, one can pass by chance; only the test on new data can support a claim.
+**Files.** scripts/geo_hs.py 661cc29ff9139965, scripts/geo_hs_score.py 616a17bc9eae3b41, slurm/geo_hs.sh 187c73ad6d6b8807. The scorer reproduces the published seed-0 scores.
