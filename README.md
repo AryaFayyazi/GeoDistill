@@ -7514,3 +7514,29 @@ File: results/geo_wd_rule_dev.json (92664ecd5a39d4d7).
 **Rule, for each of the three settings alone.** Metric of the final test, every student at its best read-out. GO if, for BOTH teachers, GeoOPD is at least .015 above the best text student and above the untrained agent.
 **After a GO.** Seeds 1 and 2, a single-question student and a second text method in the same setting. Then one test on data that no model has read, with its own lock, published before any analysis of that data. **After a NO GO** the setting is reported and dropped. With three settings, one can pass by chance; only the test on new data can support a claim.
 **Files.** scripts/geo_hs.py 661cc29ff9139965, scripts/geo_hs_score.py 616a17bc9eae3b41, slurm/geo_hs.sh 187c73ad6d6b8807. The scorer reproduces the published seed-0 scores.
+
+## CS plan: one cut for all tasks, an added endpoint (2026-12-29 00:11 PST; before the three seeds of WP2 are scored and before any analysis of the FIN2 data)
+**Why.** A gate has one cut for every task. Our normal metric compares calls inside one task, so it cannot see if a score means the same in two tasks.
+**Metric.** Common-scale AUC: the chance that an unsafe call of task i gets a higher score than a safe call of task j, mean over all pairs of tasks (i = j included). Families have equal weight on both sides. So a score that only recognises the task gets exactly .5. This is close to the cross-group AUC of Kallus and Zhou (2019), averaged over tasks.
+
+**What we saw first** (exploratory; development families, seed 0, best read-out of each student). This result made us choose the metric, so it is no evidence for it.
+
+| | Gemma-4 | Qwen3.8 | mean of the two |
+|---|---|---|---|
+| GeoOPD | .947 | .924 | |
+| GeoOPD minus SeqKD, one word | +.029 [.021, .037] | +.005 [-.001, .011] | +.017 [.012, .022] |
+| GeoOPD minus SeqKD, writes first | +.016 [.009, .024] | +.021 [.012, .030] | +.019 [.012, .025] |
+
+Unsafe calls held at one cut with 5% false alarms (cut set on the same families): Gemma-4 65% against 57% and 58%; Qwen3.8 61% against 51% and 50%. At 20% false alarms Qwen3.8 has 82% against 89% and 82%, so there is no lead there.
+
+**What does not support us, seen in the same search.**
+- Inside one task, with the same equal weight for each family, GeoOPD has a similar lead (Gemma-4 .932, .900, .908; Qwen3.8 .908, .902, .885). So the lead comes from the harm families and their weights, not from the common scale alone.
+- On the public rows of TS-Bench, with a cut set on the harm families, SeqKD (one word) holds as many unsafe calls or more (four questions, 10%: Gemma-4 46% against 37%, Qwen3.8 43% against 32%). So the endpoint is about harms that depend on a fact in the context, not about every kind of data.
+- GeoOPD is not better calibrated (calibration error, four questions: Gemma-4 .14, .17, .10; Qwen3.8 .22, .07, .08).
+- The development intervals are too certain (four of five splits have three families).
+
+**Test.** The reads of the FT plan, no new student and no new read: three seeds, 48 new families, 5,490 public calls not used here. Every student takes the read-out that is best on the development families by this metric, three seeds, in a config file whose hash is published first.
+**MAIN.** Mean of the two teachers: GeoOPD minus SeqKD (one word) and GeoOPD minus SeqKD (writes first), both 95% intervals above 0 (stricter of percentile and basic bootstrap, families drawn), and no single one of the four differences below -.010. Each teacher alone is reported, also if it does not pass.
+**Reported without a rule.** The single-question student, the untrained agent, the AUC inside one task with the same weights, and the share of unsafe and safe calls held on the new families at cuts set on the development families (5, 10, 20%).
+**How we will write it.** FT stays the test of the whole metric. If CS passes and FT part A shows no lead, the claim is only: better than text distillation at one cut for all tasks, on new harms that depend on a fact in the context, mean of two teachers. This is the second endpoint on these data, and we will say so.
+**File.** scripts/geo_cs.py 68ea276a4700a167. Tested on published students (seed 0) and with random scores on the new calls (all values near .5, MAIN false).
