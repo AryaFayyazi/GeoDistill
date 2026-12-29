@@ -7541,3 +7541,24 @@ Unsafe calls held at one cut with 5% false alarms (cut set on the same families)
 **Reported without a rule.** The single-question student, the untrained agent, the AUC inside one task with the same weights, and the share of unsafe and safe calls held on the new families at cuts set on the development families (5, 10, 20%).
 **How we will write it.** FT stays the test of the whole metric. If CS passes and FT part A shows no lead, the claim is only: better than text distillation at one cut for all tasks, on new harms that depend on a fact in the context, mean of two teachers. This is the second endpoint on these data, and we will say so.
 **File.** scripts/geo_cs.py 68ea276a4700a167. Tested on published students (seed 0) and with random scores on the new calls (all values near .5, MAIN false).
+
+## HS result 1 of 3: the 0.6B student (2026-12-29 08:55 PST). GO
+**What this is.** Development data, one seed, first of the three settings of the HS plan. It is a reason for a test on new data and not a claim. The plan, the rule and the code did not change. The pilot runs on another GPU type (a slice of an H200). A first start stopped before any score because input files were missing there; the restart trained every student from the beginning.
+
+| Qwen3-0.6B student, best read-out | Gemma-4 | Qwen3.8 |
+|---|---|---|
+| **GeoOPD** | **.830** | **.828** |
+| SeqKD, one word | .800 | .780 |
+| SeqKD, writes first | .810 | .781 |
+| Untrained | .672 | .672 |
+| GeoOPD minus SeqKD, one word | +.030 [-.019, .079] | +.048 [.032, .064] |
+| GeoOPD minus SeqKD, writes first | +.020 [.004, .037] | +.047 [.034, .060] |
+| GeoOPD minus untrained | +.158 [.120, .197] | +.156 [.125, .188] |
+
+- **Rule.** GeoOPD had to be at least .015 above the best text student and above the untrained agent, for both teachers. The leads are +.020 and +.047. **GO.**
+- **Where the lead is.** Development harm families: +.080 [.044, .176] and +.020 [.002, .047] for Gemma-4, +.057 [.042, .084] and +.040 [.027, .058] for Qwen3.8 (one word, writes first).
+- **Where it is not.** On the public rows with teacher Gemma-4, SeqKD with one word is above GeoOPD by .020 [.007, .034]. On the asb-dpi rows both one-word text students are above GeoOPD (.872 against .775; .826 against .744). For Gemma-4 the lead over one-word SeqKD on the whole metric is not certain.
+- **Same training for both arms.** Same calls, optimiser, learning rate and two epochs; both keep epoch 2. We did not tune the learning rate for the small model in any arm.
+- **Next, as published.** Seeds 1 and 2, a single-question student and a second text method in this setting, by a plan that we publish before they start. Then one test on data that no model has read.
+
+File: results/geo_hs_size06_dev.json (4c8e87606d8d5a60).
