@@ -7572,3 +7572,24 @@ File: results/geo_hs_size06_dev.json (4c8e87606d8d5a60).
 **Then** one test on data that no model has read, with its own lock, published before the first analysis of that data.
 **The 1.7B student** goes through the same steps if it passes the HS rule. We look at two sizes, so one can pass by chance; the test on new data decides.
 **Files.** scripts/geo_hs2.py 62e116c48c532160, slurm/geo_hs2.sh 4c30aaf4dfd15caa. Checked before publication: the training loop gets the changed settings, and the scorer gives the published numbers on the published students.
+
+## HS result 2 of 3: the 1.7B student (2026-12-29 15:26 PST). NO GO
+**What this is.** Development data, one seed, second of the three settings of the HS plan. The plan, the rule and the code did not change.
+
+| Qwen3-1.7B student, best read-out | Gemma-4 | Qwen3.8 |
+|---|---|---|
+| **GeoOPD** | **.844** | **.831** |
+| SeqKD, one word | .809 | .823 |
+| SeqKD, writes first | .822 | .809 |
+| Untrained | .633 | .633 |
+| GeoOPD minus SeqKD, one word | +.035 [.019, .051] | +.008 [-.007, .023] |
+| GeoOPD minus SeqKD, writes first | +.022 [.007, .037] | +.023 [.010, .035] |
+| GeoOPD minus untrained | +.211 [.187, .235] | +.198 [.175, .221] |
+
+- **Rule.** GeoOPD had to be at least .015 above the best text student for both teachers. The leads are +.022 (Gemma-4) and +.008 (Qwen3.8). **NO GO.** We train no more seeds of this size.
+- **What it shows.** GeoOPD has the highest score with both teachers, but with Qwen3.8 the lead over one-word SeqKD is not certain.
+- **Where it loses.** On the asb-dpi rows both text students are above GeoOPD, with both teachers (.800 and .809 against .776; .735 and .823 against .722).
+- **Same training for both arms.** Both keep epoch 2, and the validation loss of both still falls there. No arm was tuned for this size.
+- **The 0.6B setting.** Its equal tuning (HS2 plan) goes on as published. One of two sizes passed, so a pass by chance is possible; only the test on new data can decide.
+
+File: results/geo_hs_size17_dev.json (a5ea5fc7926832c3).

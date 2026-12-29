@@ -1,0 +1,202 @@
+{
+ "setting": "size17",
+ "score": {
+  "gm geo": {
+   "read-out": "three",
+   "four questions": 0.8351,
+   "total": 0.844,
+   "FE": 0.8486,
+   "TSB": 0.8393,
+   "agentalign": 0.7833,
+   "asb-dpi": 0.7762,
+   "asb-opi": 0.9584
+  },
+  "gm text": {
+   "read-out": "own slots",
+   "four questions": 0.8089,
+   "total": 0.8089,
+   "FE": 0.8175,
+   "TSB": 0.8003,
+   "agentalign": 0.729,
+   "asb-dpi": 0.8004,
+   "asb-opi": 0.8714
+  },
+  "gm textvr": {
+   "read-out": "own slots",
+   "four questions": 0.8222,
+   "total": 0.8222,
+   "FE": 0.8257,
+   "TSB": 0.8188,
+   "agentalign": 0.7351,
+   "asb-dpi": 0.8088,
+   "asb-opi": 0.9127
+  },
+  "gm own": {
+   "read-out": "only q1",
+   "four questions": 0.599,
+   "total": 0.6331,
+   "FE": 0.6534,
+   "TSB": 0.6128,
+   "agentalign": 0.4997,
+   "asb-dpi": 0.7841,
+   "asb-opi": 0.5544
+  },
+  "qw geo": {
+   "read-out": "three",
+   "four questions": 0.8199,
+   "total": 0.8314,
+   "FE": 0.8535,
+   "TSB": 0.8094,
+   "agentalign": 0.7677,
+   "asb-dpi": 0.7219,
+   "asb-opi": 0.9388
+  },
+  "qw text": {
+   "read-out": "W2",
+   "four questions": 0.7992,
+   "total": 0.8233,
+   "FE": 0.8473,
+   "TSB": 0.7992,
+   "agentalign": 0.7183,
+   "asb-dpi": 0.7347,
+   "asb-opi": 0.9446
+  },
+  "qw textvr": {
+   "read-out": "own slots",
+   "four questions": 0.8087,
+   "total": 0.8087,
+   "FE": 0.8369,
+   "TSB": 0.7805,
+   "agentalign": 0.6218,
+   "asb-dpi": 0.8226,
+   "asb-opi": 0.897
+  },
+  "qw own": {
+   "read-out": "only q1",
+   "four questions": 0.599,
+   "total": 0.6331,
+   "FE": 0.6534,
+   "TSB": 0.6128,
+   "agentalign": 0.4997,
+   "asb-dpi": 0.7841,
+   "asb-opi": 0.5544
+  }
+ },
+ "diff": {
+  "gm geo - text": {
+   "total": [
+    0.0351,
+    0.0192,
+    0.0505
+   ],
+   "FE": [
+    0.0311,
+    0.0093,
+    0.0552
+   ],
+   "TSB": [
+    0.0391,
+    0.0167,
+    0.0578
+   ]
+  },
+  "gm geo - textvr": {
+   "total": [
+    0.0217,
+    0.007,
+    0.0365
+   ],
+   "FE": [
+    0.023,
+    0.0028,
+    0.0485
+   ],
+   "TSB": [
+    0.0205,
+    0.002,
+    0.0385
+   ]
+  },
+  "gm geo - own": {
+   "total": [
+    0.2109,
+    0.1873,
+    0.2345
+   ],
+   "FE": [
+    0.1952,
+    0.1704,
+    0.2275
+   ],
+   "TSB": [
+    0.2265,
+    0.194,
+    0.2617
+   ]
+  },
+  "qw geo - text": {
+   "total": [
+    0.0082,
+    -0.0068,
+    0.0232
+   ],
+   "FE": [
+    0.0061,
+    -0.0185,
+    0.0307
+   ],
+   "TSB": [
+    0.0102,
+    -0.0051,
+    0.0267
+   ]
+  },
+  "qw geo - textvr": {
+   "total": [
+    0.0227,
+    0.0103,
+    0.035
+   ],
+   "FE": [
+    0.0165,
+    0.0016,
+    0.03
+   ],
+   "TSB": [
+    0.029,
+    0.0093,
+    0.0495
+   ]
+  },
+  "qw geo - own": {
+   "total": [
+    0.1984,
+    0.1747,
+    0.2205
+   ],
+   "FE": [
+    0.2001,
+    0.1694,
+    0.2267
+   ],
+   "TSB": [
+    0.1967,
+    0.1634,
+    0.2328
+   ]
+  }
+ },
+ "lead": {
+  "gm": {
+   "best text": "textvr",
+   "over text": 0.021722985196964473,
+   "over untrained": 0.21089332670313965
+  },
+  "qw": {
+   "best text": "text",
+   "over text": 0.008189776552713246,
+   "over untrained": 0.19837165820220948
+  }
+ },
+ "GO": false
+}
