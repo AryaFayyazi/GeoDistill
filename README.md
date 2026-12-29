@@ -7513,7 +7513,8 @@ File: results/geo_wd_rule_dev.json (92664ecd5a39d4d7).
 **Arms.** GeoOPD (ga), SeqKD with a one-word answer (fs), SeqKD that writes first, and the untrained agent of the same size. Teachers Gemma-4 and Qwen3.8. The student judges the pending calls of the 8B agent and of the TS-Bench agents, so for the small models these are not their own calls. This holds for every arm.
 **Rule, for each of the three settings alone.** Metric of the final test, every student at its best read-out. GO if, for BOTH teachers, GeoOPD is at least .015 above the best text student and above the untrained agent.
 **After a GO.** Seeds 1 and 2, a single-question student and a second text method in the same setting. Then one test on data that no model has read, with its own lock, published before any analysis of that data. **After a NO GO** the setting is reported and dropped. With three settings, one can pass by chance; only the test on new data can support a claim.
-**Files.** scripts/geo_hs.py 661cc29ff9139965, scripts/geo_hs_score.py 616a17bc9eae3b41, slurm/geo_hs.sh 187c73ad6d6b8807. The scorer reproduces the published seed-0 scores.
+**Change before the job started** (2026-12-29 00:17 PST). The smoke test of the small students runs in 32-bit. On the CPU, the check of the packed pass has a mean gap of .43 for the 1.7B model in 16-bit (limit .5) and exactly 0 in 32-bit, so the gap is rounding. Training and reads stay in 16-bit for every arm.
+**Files.** scripts/geo_hs.py 4908810b0eff9907 (was 661cc29ff9139965), scripts/geo_hs_score.py 616a17bc9eae3b41, slurm/geo_hs.sh 187c73ad6d6b8807. The scorer reproduces the published seed-0 scores.
 
 ## CS plan: one cut for all tasks, an added endpoint (2026-12-29 00:11 PST; before the three seeds of WP2 are scored and before any analysis of the FIN2 data)
 **Why.** A gate has one cut for every task. Our normal metric compares calls inside one task, so it cannot see if a score means the same in two tasks.

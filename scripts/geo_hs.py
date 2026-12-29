@@ -16,6 +16,9 @@ def init(self, *a, **k):
     if SZ: import importlib; importlib.import_module("20_server_rollouts").ACTORS["qwen3_8b"]["model"] = HF[SZ]
     _i(self, *a, **k); assert not SZ or HF[SZ].split("/")[1] in self.path, self.path
 G.Render.__init__ = init
+def wide():
+    """smoke test of a small student in 32-bit: 16-bit rounding alone moves the margins of the 1.7B model by up to 1.6 (mean .43), close to the limit of the check; in 32-bit the two passes agree exactly"""
+    import torch, transformers as tr; f = tr.AutoModelForCausalLM.from_pretrained; tr.AutoModelForCausalLM.from_pretrained = lambda *a, **k: f(*a, **{**k, "torch_dtype": torch.float32}); print("HS SMOKE in 32-bit", flush=True)
 def first(ks, n): return sorted(ks, key=lambda k: hashlib.sha256(k.encode()).hexdigest())[:n]
 def run_epochs(L, tr, va, loss, lr, ep, tag, d, seed, **k):
     if N and not tag.endswith("_test"): tr, va = first(tr, N), first(va, V)
@@ -23,7 +26,7 @@ def run_epochs(L, tr, va, loss, lr, ep, tag, d, seed, **k):
 B.run_epochs = run_epochs
 if __name__ == "__main__":
     s_, kw = sys.argv[1], dict(x.split("=", 1) for x in sys.argv[2:])
-    if s_ == "train": P.train(kw["tt"], kw["arm"], int(kw["seed"]), kw.get("test") == "1")
+    if s_ == "train": SZ and kw.get("test") == "1" and wide(); P.train(kw["tt"], kw["arm"], int(kw["seed"]), kw.get("test") == "1")
     elif s_ == "read": S5.stage_read(kw["tt"], kw["arm"], int(kw["seed"]), S5.SUITES)
     elif s_ == "readvr": P.Q.stage_readvr(kw["tt"], "fs")
     elif s_ == "own": assert SZ; S5.stage_read("own", "own", 0, S5.SUITES)
