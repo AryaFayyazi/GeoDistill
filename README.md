@@ -7714,3 +7714,18 @@ File: results/geo_wp2_qw_dev.json (ca5beed82829bdb6).
 **How we will write it.** Never cost alone: each cost stands next to the quality of the same student in the final test (MT lock). If MT passes: "better and cheaper". If it does not: we report the cost, and we do not call a tie a win.
 **Limits, known now.** With an API that has no option for several answers to one prompt, GeoOPD sends 32 requests per call and SeqKD 8. For Claude Haiku 5.5 one-word labels are not cheaper at list prices (TF diagnosis). Shorter texts would make SeqKD cheaper; we measure the published setting (at most three sentences).
 **Files.** scripts/geo_ef.py 88e88b9a5a132667, slurm/geo_ef.sh 85d966cfd9e57d1e. The training stage was checked on the CPU with a very small random model.
+
+## HS3 result, step A (2026-12-30 05:46 PST): NO GO. The few-labels lead does not survive equal tuning
+**What this is.** Development data, 8B student, seed 0, the rule of the HS3 plan applied once. SeqKD has 350 + 40 calls, GeoOPD the calls that the same teacher time buys.
+
+| Teacher | Best GeoOPD student | Best text student | Lead (95% interval) | GeoOPD without tuning, minus the same text student |
+|---|---|---|---|---|
+| Gemma-4 | .872 (3e-4, 4 epochs) | .866 (writes first, 1e-4, 8 epochs) | +.006 [-.011, .023] | -.006 [-.022, .011] |
+| Qwen3.8 | .867 (3e-4, 2 epochs) | .852 (one word, 1e-4, 8 epochs) | +.015 [.006, .025] | -.010 [-.025, .006] |
+
+- **Rule.** The lead had to be at least .015 for both teachers. Gemma-4 has .006. **NO GO: we drop this setting. No step B, no test on new data.**
+- **Why the first result was too good.** In HS result 3 (+.028 and +.025) every student had the settings that we use for 3,500 calls. With 350 calls these give the text student too few steps. With more steps the best text student gains .034 (Gemma-4) and .035 (Qwen3.8); GeoOPD gains .012 and .025. **Do not cite the leads of HS result 3.**
+- **What this means for the main comparison.** The students of the final test (3,500 calls) also have one fixed setting for all arms, 1e-4 and 2 epochs, which we did not tune for any of them. The best text student of Gemma-4 with 350 calls (.866) is as good as the one with 3,500 calls and the fixed setting (.862, three seeds). So a tuned text student with 3,500 calls could be better too, and so could GeoOPD. The final test compares the methods at the same fixed setting. It does not answer this question.
+- **Limits.** One seed. The best of 12 text candidates and of 4 GeoOPD candidates was chosen on the same rows that give the score, so both values are too high, the text value probably more.
+
+File: results/geo_hs3_tune_dev.json (8fd732a618754226).
