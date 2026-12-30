@@ -7461,6 +7461,8 @@ This is the step that the WD plan names after a GO. The job starts by itself aft
 
 **TC, change of machine** (2026-12-28 16:57 PST; before any fc student exists). The training stage of the TC plan can run on a second machine with 48 GB cards. scripts/geo_tc_low.py (68526b2227cb2a51) runs the locked files geo_tc.py and geo_tf.py without a change, with the memory settings that geo_wp.py uses on such cards; loss and gradient stay the same. slurm/geo_tc_low.sh (88d8fd515a6b2919) trains fc (seeds 0, 1, 2) and fs (seeds 1, 2) and reads the old development rows. No score is computed there. The final reads and the one analysis stay as planned.
 
+**TC, second change of machine** (2026-12-29 22:19 PST; before any fc student exists). The same training stage (slurm/geo_tc_low.sh, unchanged) can also run on one H200 of our group while we wait for an H100. Each arm (fc, fs) trains and reads all its seeds on one machine. If two machines finish the same arm, the copy that finishes first counts. No FIN2 data goes to that machine and no score is computed there. The final reads and the one analysis stay as planned.
+
 ## FT plan: the final test against fairly trained rivals (2026-12-28 18:55 PST; before the WD rule is applied, before any student of WP2 is scored over three seeds, and before any analysis of the FIN2 data)
 **Why.** The text students in the locked FIN2 test come from the old trainer, which made them too weak (WP result). So FIN2 cannot answer the question "GeoOPD or text distillation?". This test does, with rivals that have the same trainer. The FIN2 lock does not change; its three analyses run first and are reported.
 **Data.** The FIN2 data: 9,503 calls of 48 new families and 5,490 calls of three public sources. No analysis of them exists yet.
