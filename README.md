@@ -7614,3 +7614,7 @@ File: results/geo_hs_size17_dev.json (a5ea5fc7926832c3).
 - **Effect on the final test.** Part B of the FT plan asks for a lead over the single question. This result says that part B can fail for Gemma-4. The plan does not change.
 
 File: results/geo_wp2_gm_dev.json (9e52f51a2a3dca97).
+
+## HS result 3 of 3, note before the score: a repair in the scorer (2026-12-29 18:50 PST; no score of a few-labels student exists)
+All few-labels students of the 8B agent are trained and read. The score step stopped before any score. The two teachers have different equal-time sizes (1,925 and 1,050 calls), but the scorer kept one table of folders for both, so it looked for a Gemma-4 student with 1,050 calls. The repair gives each teacher its own entry. The rule, the metric, the arms and the reads do not change. The repaired scorer gives exactly the published files for the 0.6B and the 1.7B student.
+File: scripts/geo_hs_score_b.py 44964b78cdee0765.
