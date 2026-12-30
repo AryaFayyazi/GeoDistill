@@ -7646,3 +7646,31 @@ File: results/geo_hs_budget_dev.json (65a34f90272de2a8).
 **Then** one test on data that no model has read, with its own lock, published before the first analysis of that data.
 **Two settings go on** (0.6B student, few labels) out of three that we tried, and four that we looked at in all with WD. One can pass by chance; only the test on new data decides.
 **Files.** scripts/geo_hs3.py 40b5b71ac21f05e4, slurm/geo_hs3.sh 0cf188e1a8996eb6. Checked before publication: the scorer gives the published numbers on the published students, and the trainer stops if calls or settings do not fit the arm.
+
+## WP2 result 2 of 2: teacher Qwen3.8, three seeds (2026-12-29 18:58 PST). PASSED on development data
+**What this is.** Development data, 8B student, mean of three seeds, the rule of the WP2 plan applied once.
+
+| Student (teacher Qwen3.8) | Score | GeoOPD minus this student |
+|---|---|---|
+| **GeoOPD (ga)** | **.862** | |
+| SeqKD, one word (fs) | .855 | +.007 [.001, .014] |
+| SeqKD, writes first | .837 | +.026 [.013, .039] |
+| Single question, harm list (hw) | .846 | +.017 [.010, .023] |
+| SODA, one word / writes first (old trainer) | .841 / .816 | +.021 [.016, .030] / +.046 [.033, .059] |
+| Exact probabilities, checklist / verdict (old trainer) | .813 / .805 | +.050 [.033, .062] / +.058 [.039, .072] |
+| Four single questions of the first study (old trainer) | .789 to .828 | +.034 to +.074, all intervals above 0 |
+
+- **Rule.** GeoOPD is above EVERY rival with an interval above 0: **PASSED**. Gemma-4 did not pass (result 1), so the lead holds for one of two teachers.
+- **How strong it is.** The lead over one-word SeqKD is small. Seed 0 alone had the other sign (-.003), seeds 1 and 2 have +.011 and +.012. The intervals on these rows are too certain (see the FT plan).
+- **Where it is.** On the families: +.017 [.009, .025] and +.031 [.017, .049] over the two text read-outs, +.050 [.040, .060] over the single question. On the public rows there is no lead over one-word SeqKD (-.003), and the single question is above GeoOPD by .016 [.008, .023].
+
+File: results/geo_wp2_qw_dev.json (ca5beed82829bdb6).
+
+## FT and CS lock: the settings of the final test (2026-12-29 18:58 PST; before the first read of the new data by any of these students, and before any analysis of the FIN2 data)
+- **Which students.** WD was a NO GO, so by the published rule me = ga and txt = fs, margin .015.
+- **Read-outs**, chosen by the published rule on the development rows. FT: ga three questions (both teachers), fs three questions, fs writes first four questions, vw and hw the set. CS: ga four questions (Gemma-4) and three (Qwen3.8), fs and fs writes first four questions, vw and hw the set.
+- **Development value of the CS metric, three seeds.** Gemma-4: GeoOPD .946, SeqKD .921 and .931, single question .909. Qwen3.8: .919, .917 and .904, .868. This is no evidence, because we chose the metric on these rows (seed 0).
+- **Hashes.** results/geo_ft_config.json 0153e6d6e1067197, results/geo_cs_config.json 55a7b34f8d74d261.
+- **Added test, as the WP2 plan asks for a teacher that passes: Qwen3.8 alone.** PASS if GeoOPD is above SeqKD (one word), SeqKD (writes first), the single question and the untrained agent, each with the interval of the FT plan above 0, in results/geo_ft.json ("minus", total). It uses the same reads and no new code. If it passes, the claim is a lead for this teacher only, and we say that Gemma-4 did not pass on the development data.
+- **Number of endpoints on these data.** FT MAIN, CS MAIN, and this one; also FIN2 (three analyses) and, if they run, TC2 and the settings of HS2 and HS3 with their own locks. We report every one of them, whatever it is.
+- **Expected weak point.** Part B of FT asks for a lead over the single question for both teachers. For Gemma-4 there is none on the development rows (WP2 result 1), so MAIN may fail there. We do not change the rule.

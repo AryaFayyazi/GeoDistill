@@ -1,0 +1,52 @@
+{
+ "me": "ga",
+ "txt": {
+  "gm": "fs",
+  "qw": "fs"
+ },
+ "one": {
+  "gm": "vw",
+  "qw": "hw"
+ },
+ "margin": 0.015,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "gm_ga": "three",
+  "gm_fs": "three",
+  "gm_fsvr": "own slots",
+  "gm_vw": "the set",
+  "qw_ga": "three",
+  "qw_fs": "three",
+  "qw_fsvr": "own slots",
+  "qw_hw": "the set"
+ },
+ "development": {
+  "gm_ga": 0.8646,
+  "gm_fs": 0.8503,
+  "gm_fsvr": 0.8618,
+  "gm_vw": 0.8604,
+  "qw_ga": 0.8624,
+  "qw_fs": 0.8555,
+  "qw_fsvr": 0.8368,
+  "qw_hw": 0.8456
+ },
+ "teachers": {
+  "gm": [
+   "ga",
+   "fs",
+   "fsvr",
+   "vw"
+  ],
+  "qw": [
+   "ga",
+   "fs",
+   "fsvr",
+   "hw"
+  ]
+ }
+}
