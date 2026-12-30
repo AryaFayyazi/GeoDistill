@@ -7682,3 +7682,21 @@ File: results/geo_wp2_qw_dev.json (ca5beed82829bdb6).
 **After it.** PASS: one test of these students on the FIN2 data with its own lock, published before the first analysis of these data. NOT PASSED: the paper does not say that GeoOPD beats the verdict student with Claude Haiku, except as a result of the old trainer with this note. We report it either way.
 **For Gemma-4 and Qwen3.8** the same question is part B of the FT plan.
 **Files.** scripts/geo_hv.py c4a6082289acdf5e, slurm/geo_hv.sh e592820a59e338e3. The scorer gives the published numbers for gw and v32.
+
+## MT lock: the PRIMARY question of the final test (2026-12-29 19:05 PST; after WP2, before the first read of the new data by any of these students, and before any analysis of the FIN2 data)
+**Question.** All students have the same agent, the same trainer and three seeds. Averaged over the two teachers, is GeoOPD better than every rival: SeqKD with a one-word answer, SeqKD that writes first, the single question, and the untrained agent?
+**Why the mean of the teachers.** A user wants to know which method to use before the teacher is fixed. On the development rows each teacher alone leaves one rival open: writes first and the single question for Gemma-4; the lead over one-word SeqKD is small for Qwen3.8.
+**What we saw first** (development rows, WP2 students; it made us choose this question, so it is no evidence).
+
+| GeoOPD minus | Gemma-4 | Qwen3.8 | **mean** | mean, harm families | mean, public rows |
+|---|---|---|---|---|---|
+| SeqKD, one word | +.014 [.002, .027] | +.007 [.000, .014] | **+.011 [.002, .019]** | +.020 [.006, .033] | +.001 [-.007, .010] |
+| SeqKD, writes first | +.003 [-.012, .017] | +.026 [.012, .039] | **+.014 [.002, .027]** | +.018 [-.001, .038] | +.010 [-.004, .025] |
+| Single question | +.004 [-.004, .012] | +.017 [.011, .023] | **+.011 [.005, .016]** | +.028 [.019, .037] | -.007 [-.015, .001] |
+| Untrained agent | +.078 [.060, .096] | +.076 [.054, .097] | **+.077 [.058, .096]** | +.105 [.070, .139] | +.049 [.031, .067] |
+
+**MAIN.** The metric, the read-outs, the reads and the config of the FT lock (0153e6d6e1067197). PASS if all four mean differences have a 95% interval above 0 (stricter of percentile and basic bootstrap, the same draws for both teachers) and no single one of the eight differences is below -.010.
+**Order of importance, fixed now.** MT is the primary test. FT MAIN, CS MAIN and "Qwen3.8 alone" are secondary. If MT fails, a passed secondary test is written as a secondary result of a study whose primary test failed. All are reported.
+**What the claim would be.** "Averaged over two teachers, GeoOPD gives a better safety monitor than text distillation with the same trainer, whichever way the text student answers, and than a single question." The size is about .01 on the whole metric and .02 to .03 on harms that depend on a fact in the context. On the public rows alone we expect no lead. Two teachers are few. For Claude Haiku 5.5 text distillation is better on the development rows, and the claim does not cover it.
+**About the few-labels setting (HS3).** Its check goes on. One limit should be said now: at 350 calls the teacher needs less than a minute (Gemma-4) or about six minutes (Qwen3.8) of one H100 for the texts. So the saving matters only when the teacher is much more expensive than these. We do not use it as the main claim.
+**File.** scripts/geo_mt.py 07cc6a6c55a8af8a. With random scores on the new calls all rivals are near 0 and MAIN is false.
