@@ -7780,3 +7780,5 @@ File: results/geo_hs2_tune06_dev.json (63368526a899894c).
 - **TC on the second machine waits** until SA and TU are done; its plan does not change.
 - **Small difference in prompts:** the Muse-Glimmer system line "Reasoning strength: medium" is in the prompts of our own calls and not in those of the public rows.
 - **Files.** scripts/geo_sa_teach.py 2057104e6b2dcbb9, slurm/geo_sa_teach.sh 588351ba75c85766, scripts/geo_sa.py 156a2297d4dd226a, slurm/geo_sa.sh 750af42e958c7066. The label script first has to give the published one-word answers of Gemma-4; if not, it stops. The scorer follows before any score.
+
+**SA scorer** (2026-12-30 11:44 PST; before any score of the new students). scripts/geo_sa_score.py f1176d832e8cd71d: step 1 on the development rows (writes the read-outs), then the one test. scripts/geo_sa_read.py 0bd8ca9897264d62: the reads of the test, which start only after step 1 is GO. Checks: the seed-0 numbers of HS2 come back; random reads give no pass; a rival equal to GeoOPD gives 0. Rows that one student cannot answer are left out for all students, and the share is reported.
