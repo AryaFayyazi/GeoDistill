@@ -7618,3 +7618,31 @@ File: results/geo_wp2_gm_dev.json (9e52f51a2a3dca97).
 ## HS result 3 of 3, note before the score: a repair in the scorer (2026-12-29 18:50 PST; no score of a few-labels student exists)
 All few-labels students of the 8B agent are trained and read. The score step stopped before any score. The two teachers have different equal-time sizes (1,925 and 1,050 calls), but the scorer kept one table of folders for both, so it looked for a Gemma-4 student with 1,050 calls. The repair gives each teacher its own entry. The rule, the metric, the arms and the reads do not change. The repaired scorer gives exactly the published files for the 0.6B and the 1.7B student.
 File: scripts/geo_hs_score_b.py 44964b78cdee0765.
+
+## HS result 3 of 3: few labels, equal teacher time (2026-12-29 18:52 PST). GO, but the training settings are not checked yet
+**What this is.** Development data, one seed, last of the three settings of the HS plan. 8B student. The texts cover 350 + 40 calls. GeoOPD gets the calls that the same teacher time buys: 1,925 + 220 (Gemma-4) and 1,050 + 120 (Qwen3.8).
+
+| 8B student, best read-out | Gemma-4 | Qwen3.8 |
+|---|---|---|
+| **GeoOPD, equal teacher time** | **.861** | **.843** |
+| SeqKD, one word, 350 calls | .818 | .818 |
+| SeqKD, writes first, 350 calls | .832 | .814 |
+| GeoOPD, 350 calls | .823 | .797 |
+| Untrained | .787 | .787 |
+| GeoOPD (equal time) minus SeqKD, one word | +.043 [.026, .059] | +.025 [.014, .037] |
+| GeoOPD (equal time) minus SeqKD, writes first | +.028 [.011, .043] | +.029 [.013, .045] |
+
+- **Rule.** At least .015 above the best text student and above the untrained agent, for both teachers. The leads are +.028 and +.025. **GO.**
+- **The lead comes from more calls, not from a better label.** With the same 350 calls GeoOPD is not better than text distillation: +.005 and -.009 (Gemma-4), -.020 and -.017 (Qwen3.8), against one word and writes first.
+- **What can still explain it.** GeoOPD has more calls and the same number of epochs, so it also takes 3 to 5.5 times more training steps. The validation loss of the text students still falls in the last epoch (.950 to .888; 1.754 to 1.693). So the text students may be trained too little. The next plan checks this first.
+- **Limits.** Unlabelled calls are free in this comparison; only the teacher's time counts. The time ratios (5.5 and 3) are measured for these two open teachers on one GPU type. They do not hold for Claude Haiku. On the public rows with Qwen3.8, one-word SeqKD is above GeoOPD by .013 [.004, .022].
+
+File: results/geo_hs_budget_dev.json (65a34f90272de2a8).
+
+## HS3 plan: is the few-labels lead real? Training settings first (2026-12-29 18:52 PST; after HS result 3, before any of these students exists, and before any analysis of the FIN2 data). Development
+**Step A.** Seed 0, both teachers. SeqKD with 350 + 40 calls: learning rate 1e-4 or 3e-4, 2, 4 or 8 epochs (six settings, each read with one word and with writing first: 12 candidates). GeoOPD with its equal-time calls: learning rate 1e-4 or 3e-4, 2 or 4 epochs (four candidates). The text students get up to 8 epochs, because they have fewer calls. The epoch with the lowest own validation loss is kept. Everything else stays the same.
+**Rule A.** Metric of the final test, best read-out. For each teacher, the best GeoOPD student against the best text student. GO if the lead is at least .015 for BOTH teachers. NO GO: we report it and drop this setting. The choice uses development labels in the same way for both, and the text method has three times as many candidates. We also report the lead of GeoOPD without any tuning.
+**Step B, only after a GO.** Each method keeps its best setting. Seeds 1 and 2 for both. Rivals with the same teacher time: the single-question student (verdict for Gemma-4, harm list for Qwen3.8; 32 answers per call, so the same calls as GeoOPD), three seeds, and GAD with the gradient through the whole prompt on the 350 calls, three seeds; its code is published before it runs. Rule B: the three-seed mean of GeoOPD is above every rival with an interval above 0, for both teachers. In WP2 the single question ties with GeoOPD at 3,500 calls (Gemma-4), so this is the hardest rival. If only the single question ties, the result supports one-word answers as labels, not the four questions, and we will say so.
+**Then** one test on data that no model has read, with its own lock, published before the first analysis of that data.
+**Two settings go on** (0.6B student, few labels) out of three that we tried, and four that we looked at in all with WD. One can pass by chance; only the test on new data decides.
+**Files.** scripts/geo_hs3.py 40b5b71ac21f05e4, slurm/geo_hs3.sh 0cf188e1a8996eb6. Checked before publication: the scorer gives the published numbers on the published students, and the trainer stops if calls or settings do not fit the arm.
