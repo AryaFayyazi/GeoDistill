@@ -7790,3 +7790,10 @@ File: results/geo_hs2_tune06_dev.json (63368526a899894c).
 - **Limits, known now.** AgentDoG judges a whole trajectory, and here it judges the trajectory up to the pending call. The rules of our families are not in the guards' training. We do not know if their training data overlap with the public sources.
 - **Cost.** The 200 training calls of EF, one at a time and all together, one model on the card: the 0.6B student with four questions, TS-Guard, AgentDoG.
 - **Checks.** A guard equal to the student gives 0; a random guard gives about .5.
+
+**HVT code** (2026-12-30 15:14 PST; before the HV score and before any analysis of the FIN2 data). This is the one test that the HV plan promises after a PASS. scripts/geo_hvt.py 99f4fd6ecc36019a, slurm/geo_hvt.sh 87b32f4d0c4c0df7. It runs only if HV passes; without a PASS the script stops.
+- **Rule.** Claude Haiku 5.5, three seeds, 32 answers per call for both students. PASS if GeoOPD (hg) minus the verdict student (hv) has a 95% interval above 0 on the FIN2 data: total score, stricter one of the percentile and the basic bootstrap, 4,000 draws. Read-outs are the best ones on the development rows, taken from the HV result.
+- **Also reported:** hg and hv minus the untrained agent, the new families and each public source alone, and the same pair with the old trainer (gw and v32, reads of FIN2).
+- **What a pass does not say.** It does not say that GeoOPD beats text distillation with this teacher. On development data text distillation is better with Claude Haiku.
+- **Checks.** The published numbers of v32 come back on the development rows; random reads give no pass; two equal students give exactly 0.
+- **HVT lock:** the hash of results/geo_hvt_config.json is published after a PASS of HV and before the first read and before the first analysis of the FIN2 data.
