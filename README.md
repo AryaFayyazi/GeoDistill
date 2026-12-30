@@ -7593,3 +7593,24 @@ File: results/geo_hs_size06_dev.json (4c8e87606d8d5a60).
 - **The 0.6B setting.** Its equal tuning (HS2 plan) goes on as published. One of two sizes passed, so a pass by chance is possible; only the test on new data can decide.
 
 File: results/geo_hs_size17_dev.json (a5ea5fc7926832c3).
+
+## WP2 result 1 of 2: teacher Gemma-4, three seeds, every rival with the same trainer or published (2026-12-29 18:37 PST). NOT PASSED
+**What this is.** Development data, 8B student, mean of three seeds, the rule of the WP2 plan applied once. The Qwen3.8 half is still running. The FT and CS plans were published before this score.
+
+| Student (teacher Gemma-4) | Score | GeoOPD minus this student |
+|---|---|---|
+| **GeoOPD (ga)** | **.865** | |
+| SeqKD, one word (fs) | .850 | +.014 [.008, .027] |
+| SeqKD, writes first | .862 | +.003 [-.010, .017] |
+| Single question, verdict (vw) | .860 | +.004 [-.003, .012] |
+| GAD, writes first (old trainer) | .855 | +.010 [-.004, .022] |
+| GAD, one word (old trainer) | .835 | +.030 [.020, .047] |
+| Exact probabilities, checklist / verdict (old trainer) | .821 / .816 | +.043 [.031, .058] / +.049 [.036, .062] |
+| Four single questions of the first study (old trainer) | .793 to .826 | +.039 to +.072, all intervals above 0 |
+
+- **Rule.** GeoOPD had to be above EVERY rival with an interval above 0. It has the highest score, but the lead over SeqKD that writes first, over the single question and over GAD that writes first is not certain. **NOT PASSED.**
+- **The single question.** With the old trainer the verdict student was .826 and GeoOPD led it by .039. With the changed trainer the verdict student is .860 and the lead is .004. So most of our earlier lead over one question came from the trainer too, not from the four questions. We do not use the old lead as evidence any more.
+- **What stays.** GeoOPD leads one-word SeqKD with three seeds, most clearly on the families (+.023 [.016, .046]).
+- **Effect on the final test.** Part B of the FT plan asks for a lead over the single question. This result says that part B can fail for Gemma-4. The plan does not change.
+
+File: results/geo_wp2_gm_dev.json (9e52f51a2a3dca97).
