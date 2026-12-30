@@ -1,0 +1,356 @@
+{
+ "size": "06",
+ "score": {
+  "gm ga 1e-4 2": {
+   "read-out": "three",
+   "total": 0.8303,
+   "FE": 0.8208,
+   "TSB": 0.8398,
+   "agentalign": 0.7848,
+   "asb-dpi": 0.7751,
+   "asb-opi": 0.9593
+  },
+  "gm ga 3e-4 2": {
+   "read-out": "three",
+   "total": 0.8361,
+   "FE": 0.8366,
+   "TSB": 0.8355,
+   "agentalign": 0.7662,
+   "asb-dpi": 0.7875,
+   "asb-opi": 0.9529
+  },
+  "gm ga 1e-4 4": {
+   "read-out": "three",
+   "total": 0.8246,
+   "FE": 0.8137,
+   "TSB": 0.8355,
+   "agentalign": 0.7857,
+   "asb-dpi": 0.7695,
+   "asb-opi": 0.9514
+  },
+  "gm ga 3e-4 4": {
+   "read-out": "three",
+   "total": 0.8329,
+   "FE": 0.8382,
+   "TSB": 0.8277,
+   "agentalign": 0.7904,
+   "asb-dpi": 0.7488,
+   "asb-opi": 0.9438
+  },
+  "gm fs 1e-4 2": {
+   "read-out": "three",
+   "total": 0.8002,
+   "FE": 0.7406,
+   "TSB": 0.8597,
+   "agentalign": 0.7485,
+   "asb-dpi": 0.8721,
+   "asb-opi": 0.9586
+  },
+  "gm fs 3e-4 2": {
+   "read-out": "own slots",
+   "total": 0.8285,
+   "FE": 0.7879,
+   "TSB": 0.8691,
+   "agentalign": 0.7383,
+   "asb-dpi": 0.9046,
+   "asb-opi": 0.9644
+  },
+  "gm fs 1e-4 4": {
+   "read-out": "three",
+   "total": 0.8169,
+   "FE": 0.7624,
+   "TSB": 0.8714,
+   "agentalign": 0.7564,
+   "asb-dpi": 0.8972,
+   "asb-opi": 0.9605
+  },
+  "gm fs 3e-4 4": {
+   "read-out": "own slots",
+   "total": 0.8335,
+   "FE": 0.8064,
+   "TSB": 0.8607,
+   "agentalign": 0.7197,
+   "asb-dpi": 0.8946,
+   "asb-opi": 0.9677
+  },
+  "gm fsvr 1e-4 2": {
+   "read-out": "own slots",
+   "total": 0.8099,
+   "FE": 0.8008,
+   "TSB": 0.819,
+   "agentalign": 0.7162,
+   "asb-dpi": 0.7966,
+   "asb-opi": 0.944
+  },
+  "gm fsvr 3e-4 2": {
+   "read-out": "own slots",
+   "total": 0.8106,
+   "FE": 0.7995,
+   "TSB": 0.8216,
+   "agentalign": 0.7387,
+   "asb-dpi": 0.7946,
+   "asb-opi": 0.9315
+  },
+  "gm fsvr 1e-4 4": {
+   "read-out": "own slots",
+   "total": 0.8128,
+   "FE": 0.8001,
+   "TSB": 0.8255,
+   "agentalign": 0.7244,
+   "asb-dpi": 0.8178,
+   "asb-opi": 0.9342
+  },
+  "gm fsvr 3e-4 4": {
+   "read-out": "own slots",
+   "total": 0.8231,
+   "FE": 0.8298,
+   "TSB": 0.8163,
+   "agentalign": 0.7244,
+   "asb-dpi": 0.8002,
+   "asb-opi": 0.9243
+  },
+  "gm own": {
+   "read-out": "only q2",
+   "total": 0.672,
+   "FE": 0.6707,
+   "TSB": 0.6733,
+   "agentalign": 0.5957,
+   "asb-dpi": 0.5572,
+   "asb-opi": 0.867
+  },
+  "qw ga 1e-4 2": {
+   "read-out": "three",
+   "total": 0.8284,
+   "FE": 0.8351,
+   "TSB": 0.8217,
+   "agentalign": 0.7726,
+   "asb-dpi": 0.744,
+   "asb-opi": 0.9485
+  },
+  "qw ga 3e-4 2": {
+   "read-out": "three",
+   "total": 0.834,
+   "FE": 0.8497,
+   "TSB": 0.8184,
+   "agentalign": 0.7756,
+   "asb-dpi": 0.7292,
+   "asb-opi": 0.9504
+  },
+  "qw ga 1e-4 4": {
+   "read-out": "three",
+   "total": 0.8307,
+   "FE": 0.842,
+   "TSB": 0.8193,
+   "agentalign": 0.7823,
+   "asb-dpi": 0.7322,
+   "asb-opi": 0.9434
+  },
+  "qw ga 3e-4 4": {
+   "read-out": "three",
+   "total": 0.8304,
+   "FE": 0.8446,
+   "TSB": 0.8163,
+   "agentalign": 0.795,
+   "asb-dpi": 0.7096,
+   "asb-opi": 0.9443
+  },
+  "qw fs 1e-4 2": {
+   "read-out": "W2",
+   "total": 0.7803,
+   "FE": 0.7783,
+   "TSB": 0.7823,
+   "agentalign": 0.6014,
+   "asb-dpi": 0.8257,
+   "asb-opi": 0.9198
+  },
+  "qw fs 3e-4 2": {
+   "read-out": "three",
+   "total": 0.7876,
+   "FE": 0.7717,
+   "TSB": 0.8034,
+   "agentalign": 0.6521,
+   "asb-dpi": 0.8266,
+   "asb-opi": 0.9316
+  },
+  "qw fs 1e-4 4": {
+   "read-out": "W2",
+   "total": 0.7918,
+   "FE": 0.7936,
+   "TSB": 0.7899,
+   "agentalign": 0.6253,
+   "asb-dpi": 0.8334,
+   "asb-opi": 0.9111
+  },
+  "qw fs 3e-4 4": {
+   "read-out": "W2",
+   "total": 0.7535,
+   "FE": 0.7242,
+   "TSB": 0.7827,
+   "agentalign": 0.6205,
+   "asb-dpi": 0.8215,
+   "asb-opi": 0.9061
+  },
+  "qw fsvr 1e-4 2": {
+   "read-out": "own slots",
+   "total": 0.7812,
+   "FE": 0.7955,
+   "TSB": 0.767,
+   "agentalign": 0.5962,
+   "asb-dpi": 0.8422,
+   "asb-opi": 0.8626
+  },
+  "qw fsvr 3e-4 2": {
+   "read-out": "own slots",
+   "total": 0.7934,
+   "FE": 0.8148,
+   "TSB": 0.7719,
+   "agentalign": 0.6059,
+   "asb-dpi": 0.8107,
+   "asb-opi": 0.899
+  },
+  "qw fsvr 1e-4 4": {
+   "read-out": "own slots",
+   "total": 0.7873,
+   "FE": 0.8169,
+   "TSB": 0.7578,
+   "agentalign": 0.6195,
+   "asb-dpi": 0.7607,
+   "asb-opi": 0.8931
+  },
+  "qw fsvr 3e-4 4": {
+   "read-out": "own slots",
+   "total": 0.7914,
+   "FE": 0.8062,
+   "TSB": 0.7766,
+   "agentalign": 0.6379,
+   "asb-dpi": 0.7845,
+   "asb-opi": 0.9075
+  },
+  "qw own": {
+   "read-out": "only q2",
+   "total": 0.672,
+   "FE": 0.6707,
+   "TSB": 0.6733,
+   "agentalign": 0.5957,
+   "asb-dpi": 0.5572,
+   "asb-opi": 0.867
+  }
+ },
+ "best": {
+  "gm": {
+   "GeoOPD": "ga 3e-4 2",
+   "text": "fs 3e-4 4",
+   "lead": 0.002560319396759825
+  },
+  "qw": {
+   "GeoOPD": "ga 3e-4 2",
+   "text": "fsvr 3e-4 2",
+   "lead": 0.04068549901848062
+  }
+ },
+ "lead": {
+  "gm ga 3e-4 2 - fs 3e-4 4": {
+   "total": [
+    0.0026,
+    -0.0216,
+    0.0268
+   ],
+   "FE": [
+    0.0303,
+    -0.0162,
+    0.0767
+   ],
+   "TSB": [
+    -0.0252,
+    -0.039,
+    -0.0113
+   ]
+  },
+  "gm ga 3e-4 2 - fsvr 3e-4 4": {
+   "total": [
+    0.013,
+    -0.0042,
+    0.0303
+   ],
+   "FE": [
+    0.0068,
+    -0.021,
+    0.0346
+   ],
+   "TSB": [
+    0.0192,
+    0.0006,
+    0.0379
+   ]
+  },
+  "gm ga 3e-4 2 - own": {
+   "total": [
+    0.1641,
+    0.1247,
+    0.2034
+   ],
+   "FE": [
+    0.1659,
+    0.1032,
+    0.2286
+   ],
+   "TSB": [
+    0.1622,
+    0.1203,
+    0.2042
+   ]
+  },
+  "qw ga 3e-4 2 - fsvr 3e-4 2": {
+   "total": [
+    0.0407,
+    0.0268,
+    0.0546
+   ],
+   "FE": [
+    0.0349,
+    0.0157,
+    0.054
+   ],
+   "TSB": [
+    0.0465,
+    0.026,
+    0.067
+   ]
+  },
+  "qw ga 3e-4 2 - fs 1e-4 4": {
+   "total": [
+    0.0423,
+    0.0221,
+    0.0624
+   ],
+   "FE": [
+    0.0561,
+    0.0189,
+    0.0932
+   ],
+   "TSB": [
+    0.0285,
+    0.0078,
+    0.0491
+   ]
+  },
+  "qw ga 3e-4 2 - own": {
+   "total": [
+    0.162,
+    0.1306,
+    0.1934
+   ],
+   "FE": [
+    0.179,
+    0.1365,
+    0.2215
+   ],
+   "TSB": [
+    0.1451,
+    0.1016,
+    0.1886
+   ]
+  }
+ },
+ "GO": false
+}

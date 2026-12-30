@@ -7738,3 +7738,21 @@ File: results/geo_hs3_tune_dev.json (8fd732a618754226).
 **Step B, by this rule only.** If every choice is 1e-4, the final test already has the chosen settings and nothing more runs. If a choice changes, those students get seeds 1 and 2, their read-outs are chosen on the development rows with three seeds, and one more test runs on the FIN2 data: the rule and the metric of MT without a change, every method at its chosen setting. We call it MT-T. No result on the FIN2 data has any part in the choice.
 **How it changes the claim, fixed now.** MT stays the primary test. MT and MT-T pass: the claim of the MT lock, also with tuning. MT passes, MT-T does not: we claim the lead only for one fixed setting and say in the paper that it is not certain with tuning. MT does not pass, MT-T passes: a secondary result of a study whose primary test failed. This makes one more endpoint on the FIN2 data; we report it, whatever it is.
 **Files.** scripts/geo_tu.py f3414c77f614c3ba, slurm/geo_tu.sh aca354c8a79c9ab0. Checked before publication: the scorer gives the published seed-0 numbers on the published students, and the trainer stops if the folder, the epochs or the number of calls do not fit.
+
+## HS2 result, step A (2026-12-30 09:39 PST): NO GO. For the 0.6B student the lead stays with one teacher only
+**What this is.** Development data, Qwen3-0.6B student, 3,500 calls, seed 0, the rule of the HS2 plan applied once.
+
+| Teacher | Best GeoOPD student | Best text student | Lead (95% interval) | Lead before tuning |
+|---|---|---|---|---|
+| Gemma-4 | .836 (3e-4, 2 epochs) | .834 (one word, 3e-4, 4 epochs) | +.003 [-.022, .027] | +.020 |
+| Qwen3.8 | .834 (3e-4, 2 epochs) | .793 (writes first, 3e-4, 2 epochs) | +.041 [.027, .055] | +.047 |
+
+- **Rule.** The lead had to be at least .015 for both teachers. Gemma-4 has .003. **NO GO: we drop this size. No step B, no test on new data.**
+- **What tuning did.** The best text student of Gemma-4 gains .024, GeoOPD .006. With Qwen3.8 the best text student gains .012, GeoOPD .006. **Do not cite the Gemma-4 lead of HS result 1.**
+- **Untrained 0.6B agent.** .672. GeoOPD is .16 above it with both teachers; the best text students gain .16 and .12.
+- **Seen after the fact, no claim.** The four settings change GeoOPD by .012 (Gemma-4) and .006 (Qwen3.8), and SeqKD with one word by .033 and .038.
+- **Limits.** One seed; the best settings were chosen on the rows that give the score. The lead with Qwen3.8 is a result for one of two teachers on development data.
+
+With this, all three settings of the HS plan are closed: 0.6B, 1.7B and few labels. None goes to a test on new data.
+
+File: results/geo_hs2_tune06_dev.json (63368526a899894c).
