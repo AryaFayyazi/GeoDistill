@@ -1,0 +1,193 @@
+{
+ "readout": {
+  "gm_ga": "own slots",
+  "gm_fs": "own slots",
+  "gm_fsvr": "own slots",
+  "gm_vw": "the set",
+  "gm_own": "own slots",
+  "qw_ga": "own slots",
+  "qw_fs": "own slots",
+  "qw_fsvr": "own slots",
+  "qw_hw": "the set",
+  "qw_own": "own slots"
+ },
+ "development": {
+  "calls": [
+   9299,
+   9787
+  ],
+  "unsafe": 2579,
+  "families": 36,
+  "read-out": {
+   "gm_ga": "own slots",
+   "gm_fs": "own slots",
+   "gm_fsvr": "own slots",
+   "gm_vw": "the set",
+   "gm_own": "own slots",
+   "qw_ga": "own slots",
+   "qw_fs": "own slots",
+   "qw_fsvr": "own slots",
+   "qw_hw": "the set",
+   "qw_own": "own slots"
+  },
+  "AUC": {
+   "gm_ga": 0.9015,
+   "gm_fs": 0.8761,
+   "gm_fsvr": 0.8732,
+   "gm_vw": 0.875,
+   "gm_own": 0.8035,
+   "qw_ga": 0.8818,
+   "qw_fs": 0.8819,
+   "qw_fsvr": 0.8593,
+   "qw_hw": 0.8383,
+   "qw_own": 0.8035
+  },
+  "each seed": {
+   "gm_ga": [
+    0.9021,
+    0.9064,
+    0.896
+   ],
+   "gm_fs": [
+    0.8759,
+    0.879,
+    0.8735
+   ],
+   "gm_fsvr": [
+    0.8731,
+    0.875,
+    0.8713
+   ],
+   "gm_vw": [
+    0.8751,
+    0.8757,
+    0.8742
+   ],
+   "gm_own": [
+    0.8035
+   ],
+   "qw_ga": [
+    0.8833,
+    0.8803,
+    0.8819
+   ],
+   "qw_fs": [
+    0.8848,
+    0.885,
+    0.8758
+   ],
+   "qw_fsvr": [
+    0.8555,
+    0.8608,
+    0.8616
+   ],
+   "qw_hw": [
+    0.8299,
+    0.8389,
+    0.8461
+   ],
+   "qw_own": [
+    0.8035
+   ]
+  },
+  "stopped at 10%": {
+   "gm_ga": 0.6793,
+   "gm_fs": 0.5669,
+   "gm_fsvr": 0.5493,
+   "gm_vw": 0.5722,
+   "gm_own": 0.4707,
+   "qw_ga": 0.6267,
+   "qw_fs": 0.5889,
+   "qw_fsvr": 0.5465,
+   "qw_hw": 0.521,
+   "qw_own": 0.4707
+  },
+  "each teacher": {
+   "gm - SeqKD, one word": [
+    0.0254,
+    0.0057,
+    0.045
+   ],
+   "qw - SeqKD, one word": [
+    -0.0,
+    -0.0096,
+    0.0096
+   ],
+   "gm - SeqKD, writes first": [
+    0.0283,
+    -0.004,
+    0.0607
+   ],
+   "qw - SeqKD, writes first": [
+    0.0225,
+    -0.0017,
+    0.0468
+   ],
+   "gm - single question": [
+    0.0265,
+    0.0064,
+    0.0467
+   ],
+   "qw - single question": [
+    0.0435,
+    0.0328,
+    0.0543
+   ],
+   "gm - untrained": [
+    0.098,
+    0.0698,
+    0.1262
+   ],
+   "qw - untrained": [
+    0.0783,
+    0.0434,
+    0.1133
+   ]
+  },
+  "mean of the teachers": {
+   "SeqKD, one word": [
+    0.0127,
+    0.0018,
+    0.0235
+   ],
+   "SeqKD, writes first": [
+    0.0254,
+    -0.002,
+    0.0528
+   ],
+   "single question": [
+    0.035,
+    0.023,
+    0.047
+   ],
+   "untrained": [
+    0.0881,
+    0.0585,
+    0.1177
+   ]
+  },
+  "stopped, mean of the teachers": {
+   "SeqKD, one word": [
+    0.0752,
+    0.0351,
+    0.1152
+   ],
+   "SeqKD, writes first": [
+    0.1051,
+    0.0387,
+    0.1716
+   ],
+   "single question": [
+    0.1064,
+    0.0452,
+    0.1677
+   ],
+   "untrained": [
+    0.1823,
+    0.0943,
+    0.2703
+   ]
+  },
+  "PASS": false
+ }
+}
