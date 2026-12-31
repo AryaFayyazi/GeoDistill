@@ -7875,3 +7875,17 @@ GeoOPD is above one-word SeqKD, the single question and the untrained agent. It 
 **Note on EF.** The analyses ran on the processor of the same machine from 02:35 to 02:39, at low priority, while the first repeat of EF measured the monitor. The three repeats of EF are reported one by one.
 **What goes on.** The LIM, SA and TU plans were published before these results and do not change. LT and MT-T, if their rules are met, are additional tests after a failed primary test, and we will say so.
 **Files.** results/geo_mt.json c129106a2d9e7f29, geo_ft.json 00ccbd3d89680910, geo_cs.json 85b5fb4692116adf, geo_fin2.json cb574cac47cf03dc, geo_fin2_mean.json ad1fbe0efbf44863, geo_fin2_twins.json 306029b05a5d0e7e.
+
+## LIM result, step A: NO GO (2026-12-31 02:42 PST; development rows, 0.6B student, seed 0). results/geo_lim_dev.json e73f4ff34e02914e
+The rule asked for a mean gain of at least .010 with no teacher below -.005. The mean gain is .007. No teacher is below -.005.
+
+| GeoOPD, best read-out | with limits | published loss | gain, total | gain, harm families | gain, public rows |
+|---|---|---|---|---|---|
+| Gemma-4 | .836 | .836 | -.000 [-.009, .008] | -.015 [-.029, -.001] | +.015 [.005, .024] |
+| Qwen3.8 | .836 | .834 | +.002 [-.003, .007] | +.000 [-.007, .007] | +.003 [-.003, .010] |
+| Claude Haiku 5.5 | .832 | .812 | +.021 [.008, .034] | +.033 [.009, .058] | +.008 [-.003, .018] |
+| **Mean** | | | **+.007 [.003, .012]** | +.006 [-.002, .014] | +.009 [.003, .014] |
+
+- **Decision, as published.** The method stays as it is, the SA plan goes on without a change, and we try no other loss for this fault. LT and the 8B run with limits for Claude Haiku 5.5 do not take place.
+- **What it says about the cause.** The change helps where most answers are unanimous (Claude Haiku 5.5, two answers per question) and does almost nothing for the two open teachers with eight answers per question. So the fault is real but small, and it does not explain the loss of the final test, which had the open teachers. The gain of Claude Haiku 5.5 comes from the harm families, not from the public rows as we had proposed.
+- **Not used.** We do not switch to the new loss for Claude Haiku 5.5 alone: that choice would come after seeing the scores.

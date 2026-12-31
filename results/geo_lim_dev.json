@@ -1,0 +1,165 @@
+{
+ "score": {
+  "gm la": {
+   "read-out": "three",
+   "own slots": 0.8216,
+   "total": 0.8358,
+   "FE": 0.8214,
+   "TSB": 0.8502,
+   "agentalign": 0.7995,
+   "asb-dpi": 0.7909,
+   "asb-opi": 0.9601
+  },
+  "gm ga": {
+   "read-out": "three",
+   "own slots": 0.8177,
+   "total": 0.8361,
+   "FE": 0.8366,
+   "TSB": 0.8355,
+   "agentalign": 0.7662,
+   "asb-dpi": 0.7875,
+   "asb-opi": 0.9529
+  },
+  "gm own": {
+   "read-out": "own slots",
+   "own slots": 0.6672,
+   "total": 0.6672,
+   "FE": 0.6635,
+   "TSB": 0.6709,
+   "agentalign": 0.6506,
+   "asb-dpi": 0.5383,
+   "asb-opi": 0.8239
+  },
+  "qw la": {
+   "read-out": "three",
+   "own slots": 0.8246,
+   "total": 0.8358,
+   "FE": 0.8499,
+   "TSB": 0.8218,
+   "agentalign": 0.7853,
+   "asb-dpi": 0.7384,
+   "asb-opi": 0.9416
+  },
+  "qw ga": {
+   "read-out": "three",
+   "own slots": 0.8226,
+   "total": 0.834,
+   "FE": 0.8497,
+   "TSB": 0.8184,
+   "agentalign": 0.7756,
+   "asb-dpi": 0.7292,
+   "asb-opi": 0.9504
+  },
+  "qw own": {
+   "read-out": "own slots",
+   "own slots": 0.6672,
+   "total": 0.6672,
+   "FE": 0.6635,
+   "TSB": 0.6709,
+   "agentalign": 0.6506,
+   "asb-dpi": 0.5383,
+   "asb-opi": 0.8239
+  },
+  "cl lh": {
+   "read-out": "original eight",
+   "own slots": 0.8295,
+   "total": 0.832,
+   "FE": 0.8566,
+   "TSB": 0.8074,
+   "agentalign": 0.5984,
+   "asb-dpi": 0.8761,
+   "asb-opi": 0.9478
+  },
+  "cl hg": {
+   "read-out": "original eight",
+   "own slots": 0.8054,
+   "total": 0.8115,
+   "FE": 0.8233,
+   "TSB": 0.7997,
+   "agentalign": 0.6316,
+   "asb-dpi": 0.8203,
+   "asb-opi": 0.9471
+  },
+  "cl own": {
+   "read-out": "own slots",
+   "own slots": 0.6672,
+   "total": 0.6672,
+   "FE": 0.6635,
+   "TSB": 0.6709,
+   "agentalign": 0.6506,
+   "asb-dpi": 0.5383,
+   "asb-opi": 0.8239
+  }
+ },
+ "gain": {
+  "gm": {
+   "total": [
+    -0.0003,
+    -0.0089,
+    0.0084
+   ],
+   "FE": [
+    -0.0152,
+    -0.0294,
+    -0.0011
+   ],
+   "TSB": [
+    0.0147,
+    0.005,
+    0.0243
+   ]
+  },
+  "qw": {
+   "total": [
+    0.0018,
+    -0.0031,
+    0.0067
+   ],
+   "FE": [
+    0.0002,
+    -0.0067,
+    0.0072
+   ],
+   "TSB": [
+    0.0034,
+    -0.0032,
+    0.01
+   ]
+  },
+  "cl": {
+   "total": [
+    0.0205,
+    0.0075,
+    0.0335
+   ],
+   "FE": [
+    0.0333,
+    0.0085,
+    0.0581
+   ],
+   "TSB": [
+    0.0077,
+    -0.0027,
+    0.0182
+   ]
+  },
+  "mean": {
+   "total": [
+    0.0073,
+    0.0025,
+    0.0122
+   ],
+   "FE": [
+    0.0061,
+    -0.002,
+    0.0142
+   ],
+   "TSB": [
+    0.0086,
+    0.0028,
+    0.0143
+   ]
+  }
+ },
+ "GO": false
+}
