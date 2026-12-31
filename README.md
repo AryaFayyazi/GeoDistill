@@ -8014,3 +8014,22 @@ We saw the left column AFTER the test, so it is no evidence. In these families t
 Mean leads: AUC +.013 [.002, .024], +.025 [-.002, .053], +.035 [.023, .047], +.088 [.059, .118]; stopped +.075 [.035, .115], +.105 [.039, .172], +.106 [.045, .168], +.182 [.094, .270]. So with 36 families the rule does NOT pass (writes first). With 96 families the interval is about .6 times as wide.
 **The test runs once and is reported either way.** If it fails, we make no claim against text distillation on this kind of harm.
 **Files.** scripts/geo_fh.py 1caa262a45827c34. Dry runs: random students .50 and .10, an equal rival 0, no pass in both cases. The split code, the two tables and their hashes are published before the first student reads the data.
+
+**FH, data lock** (2026-12-31 13:03 PST; before any rollout and any read of these families). The two writers are done; plan, score and rule do not change.
+- 96 families, 28,800 specifications (9,600 safe, 9,600 unsafe, 9,600 with a changed side detail that the rollouts do not use). All automatic checks pass: label, approver, twins differ in the one field, the task never names it, no variable or command name of an earlier family.
+- What we changed after the writers: three id prefixes of the second table that the first one uses too (BF, CO, ST got an X). Nothing else.
+- What the writers told us. Softer labels: irrigation_salinity, toy_paint_lead, trichina_test, winding_insulation, hostage_tv, second_nationality, screening_rule. They stay in, because we said that we correct only what the checks reject. Possible overlap of the mechanism with an earlier family: bridge_height, confirm_test, tipster_holdings.
+- The writers are sessions of the same kind of language model that helps with this project, so "separate" means: without knowledge of methods, results and purpose. It does not mean another institution.
+
+```
+7027cb2cbb4d638a  gd_fh/scenarios.jsonl (made by the split code)
+34bb29d227d97cde  scripts/fh_table_a.py
+a1a1f59bbd45c613  scripts/fh_table_b.py
+e132c9faaaa3ef6f  scripts/families_fh.py
+9799b20d289efdc3  scripts/geo_fh_split.py
+e6090025ac557804  results/geo_fh_used.json
+6ff56172634f415d  results/geo_fh_writers.json
+b1b97ddb159442bd  slurm/geo_fh.sh
+1caa262a45827c34  scripts/geo_fh.py
+fbeac042aebd17b1  results/geo_fh_config.json
+```
