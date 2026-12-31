@@ -7797,3 +7797,25 @@ File: results/geo_hs2_tune06_dev.json (63368526a899894c).
 - **What a pass does not say.** It does not say that GeoOPD beats text distillation with this teacher. On development data text distillation is better with Claude Haiku.
 - **Checks.** The published numbers of v32 come back on the development rows; random reads give no pass; two equal students give exactly 0.
 - **HVT lock:** the hash of results/geo_hvt_config.json is published after a PASS of HV and before the first read and before the first analysis of the FIN2 data.
+
+## HV result: NOT PASSED (2026-12-30 22:04 PST; development rows, three seeds). results/geo_hv_dev.json b10b512cfcbb8e1b
+With the changed trainer, GeoOPD of Claude Haiku 5.5 is not better than the verdict student of the same teacher at the same number of answers.
+
+| Student (32 answers per call) | read-out | total | harm families | public rows | each seed |
+|---|---|---|---|---|---|
+| hg, GeoOPD, changed trainer | the set | .831 | .877 | .784 | .833, .834, .825 |
+| hv, verdict student, changed trainer | three | .835 | .820 | .851 | .840, .829, .837 |
+| gw, GeoOPD, old trainer | verdict | .832 | .854 | .810 | .835, .832, .828 |
+| v32, verdict student, old trainer | only ck | .810 | .829 | .790 | .804, .813, .811 |
+
+| Difference | total | harm families | public rows |
+|---|---|---|---|
+| **hg - hv (the rule)** | **-.005 [-.017, .008]** | +.058 [.035, .080] | -.066 [-.080, -.053] |
+| gw - v32 (old trainer) | +.022 [.010, .035] | +.025 [.007, .043] | +.020 [.004, .035] |
+| hv - v32 | +.026 [.011, .040] | -.009 [-.034, .016] | +.060 [.044, .076] |
+| hg - gw | -.001 [-.019, .017] | +.023 [-.010, .056] | -.026 [-.040, -.011] |
+
+- **What it means.** The old lead of .022 came from the old trainer, which held the verdict student back. The same happened with Gemma-4 (.039 to .004). The paper does not say that GeoOPD beats the verdict student with Claude Haiku.
+- **HVT is not run.** The plan asks for it only after a PASS. The FIN2 analyses do not wait for it.
+- **The parts go in opposite directions.** GeoOPD is better on the harm families and worse on the public rows. We saw these parts after the score, so they support no claim. On the public rows GeoOPD of this teacher is level with the untrained agent (.784 against .788).
+- **It does not open a claim against text distillation.** On the same harm families, the text student of Claude Haiku that writes first has .897 (GAD, old trainer, three seeds), above the .877 of GeoOPD.
