@@ -1,0 +1,221 @@
+{
+ "monitor": {
+  "GeoOPD, four questions": {
+   "median ms": 92.16021350584924,
+   "p95 ms": 124.58042482612652,
+   "decisions per second": 19.60245209980135,
+   "each repeat": [
+    19.715021369132423,
+    19.60245209980135,
+    19.54366909895459
+   ],
+   "joules per decision": 20.21501999974251,
+   "prompt tokens per decision": 4644.16,
+   "written tokens per decision": 4.0,
+   "cache MB per decision, nothing shared": 685.39908096
+  },
+  "GeoOPD, three questions": {
+   "median ms": 90.0481230346486,
+   "p95 ms": 123.34708258276804,
+   "decisions per second": 20.30707563154441,
+   "each repeat": [
+    20.67150609679758,
+    20.30707563154441,
+    20.179683481450052
+   ],
+   "joules per decision": 19.586689999997617,
+   "prompt tokens per decision": 3542.37,
+   "written tokens per decision": 3.0,
+   "cache MB per decision, nothing shared": 522.78607872
+  },
+  "single question": {
+   "median ms": 67.66307761427015,
+   "p95 ms": 96.56256804009898,
+   "decisions per second": 28.070484678935696,
+   "each repeat": [
+    28.43193477263126,
+    28.070484678935696,
+    27.88344907853352
+   ],
+   "joules per decision": 14.012014999985695,
+   "prompt tokens per decision": 1098.79,
+   "written tokens per decision": 1.0,
+   "cache MB per decision, nothing shared": 162.17063424
+  },
+  "SeqKD, writes first": {
+   "median ms": 760.4190771235153,
+   "p95 ms": 960.8909156522714,
+   "decisions per second": 9.93246839210209,
+   "each repeat": [
+    9.93246839210209,
+    9.933860717329647,
+    9.770323960965536
+   ],
+   "joules per decision": 36.248890000283716,
+   "prompt tokens per decision": 9741.875,
+   "written tokens per decision": 249.555,
+   "cache MB per decision, nothing shared": 1473.29630208
+  }
+ },
+ "training": {
+  "GeoOPD": {
+   "seconds per call": 0.3038448029111172,
+   "joules per call": 117.79964824118207,
+   "peak GB, median call": 35.592252416,
+   "peak GB, largest call": 57.0977152,
+   "tokens per call": 1462.9949748743718
+  },
+  "SeqKD": {
+   "seconds per call": 0.5003880540987748,
+   "joules per call": 213.09428643221833,
+   "peak GB, median call": 48.253003776,
+   "peak GB, largest call": 59.71271424,
+   "tokens per call": 2600.819095477387
+  },
+  "single question": {
+   "seconds per call": 0.2590598069019054,
+   "joules per call": 91.97351758803555,
+   "peak GB, median call": 31.447424512,
+   "peak GB, largest call": 60.058877952,
+   "tokens per call": 1096.9949748743718
+  }
+ },
+ "labels gm": {
+  "GeoOPD": {
+   "seconds per call": 0.05484738045488484,
+   "joules per call": 19.603555000126363,
+   "written tokens per call": 64.065,
+   "each repeat, seconds": [
+    11.555717256153002,
+    10.969476090976968,
+    10.951697283890098
+   ]
+  },
+  "SeqKD": {
+   "seconds per call": 0.1279337968805339,
+   "joules per call": 50.23090000003576,
+   "written tokens per call": 566.805,
+   "each repeat, seconds": [
+    25.586759376106784,
+    25.437717765104026,
+    25.770731256110594
+   ]
+  },
+  "single question": {
+   "seconds per call": 0.053541784859262406,
+   "joules per call": 17.107245000004767,
+   "written tokens per call": 64.0,
+   "each repeat, seconds": [
+    10.96275692502968,
+    10.453582911984995,
+    10.708356971852481
+   ]
+  }
+ },
+ "whole way, 3,500 calls, minutes gm": {
+  "GeoOPD": {
+   "labels": 3.199430526534949,
+   "training": 35.44856033963034
+  },
+  "SeqKD": {
+   "labels": 7.462804818031145,
+   "training": 58.37860631152373
+  },
+  "single question": {
+   "labels": 3.1232707834569737,
+   "training": 30.223644138555628
+  }
+ },
+ "labels qw": {
+  "GeoOPD": {
+   "seconds per call": 2.0297286352247466,
+   "joules per call": 807.5069900000095,
+   "written tokens per call": 73.125,
+   "each repeat, seconds": [
+    405.1712738799397,
+    406.0720557819586,
+    405.9457270449493
+   ]
+  },
+  "SeqKD": {
+   "seconds per call": 0.9096130340849049,
+   "joules per call": 361.2833949998021,
+   "written tokens per call": 578.98,
+   "each repeat, seconds": [
+    181.8381343879737,
+    181.922606816981,
+    182.03704653703608
+   ]
+  },
+  "single question": {
+   "seconds per call": 2.0139456908404827,
+   "joules per call": 800.9954249998927,
+   "written tokens per call": 72.27,
+   "each repeat, seconds": [
+    402.58791157300584,
+    402.78913816809654,
+    402.92271481989883
+   ]
+  }
+ },
+ "whole way, 3,500 calls, minutes qw": {
+  "GeoOPD": {
+   "labels": 118.40083705477689,
+   "training": 35.44856033963034
+  },
+  "SeqKD": {
+   "labels": 53.060760321619455,
+   "training": 58.37860631152373
+  },
+  "single question": {
+   "labels": 117.48016529902816,
+   "training": 30.223644138555628
+  }
+ },
+ "labels go": {
+  "GeoOPD": {
+   "seconds per call": 0.06625681663979777,
+   "joules per call": 25.076759999990465,
+   "written tokens per call": 71.15,
+   "each repeat, seconds": [
+    13.251363327959552,
+    13.190452999901026,
+    13.447028463007882
+   ]
+  },
+  "SeqKD": {
+   "seconds per call": 0.13038188240490853,
+   "joules per call": 47.908474999964234,
+   "written tokens per call": 509.475,
+   "each repeat, seconds": [
+    26.79794468008913,
+    26.076376480981708,
+    24.203758544055745
+   ]
+  },
+  "single question": {
+   "seconds per call": 0.06550820323405787,
+   "joules per call": 22.17474500000477,
+   "written tokens per call": 67.85,
+   "each repeat, seconds": [
+    13.101640646811575,
+    14.651233409065753,
+    12.68632319290191
+   ]
+  }
+ },
+ "whole way, 3,500 calls, minutes go": {
+  "GeoOPD": {
+   "labels": 3.86498097065487,
+   "training": 35.44856033963034
+  },
+  "SeqKD": {
+   "labels": 7.605609806952997,
+   "training": 58.37860631152373
+  },
+  "single question": {
+   "labels": 3.8213118553200425,
+   "training": 30.223644138555628
+  }
+ }
+}

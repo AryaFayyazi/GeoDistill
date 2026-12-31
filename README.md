@@ -7889,3 +7889,32 @@ The rule asked for a mean gain of at least .010 with no teacher below -.005. The
 - **Decision, as published.** The method stays as it is, the SA plan goes on without a change, and we try no other loss for this fault. LT and the 8B run with limits for Claude Haiku 5.5 do not take place.
 - **What it says about the cause.** The change helps where most answers are unanimous (Claude Haiku 5.5, two answers per question) and does almost nothing for the two open teachers with eight answers per question. So the fault is real but small, and it does not explain the loss of the final test, which had the open teachers. The gain of Claude Haiku 5.5 comes from the harm families, not from the public rows as we had proposed.
 - **Not used.** We do not switch to the new loss for Claude Haiku 5.5 alone: that choice would come after seeing the scores.
+
+## EF result: what each method costs (2026-12-31 03:59 PST). results/geo_ef.json cac9a4462e897cdc
+One H100, 200 training calls, three repeats, medians. All stages ended without an error. Quality is from the final test above, whose primary test did NOT pass: at 8B, GeoOPD is not better than SeqKD that writes first.
+
+**The monitor at work (8B student).**
+
+| Monitor | one decision, median (95th percentile) | decisions per second, 200 together | energy per decision | tokens read / written | total score, Gemma-4 / Qwen3.8 |
+|---|---|---|---|---|---|
+| GeoOPD, four questions (SeqKD with one word has the same cost) | 92 ms (125) | 19.6 | 20 J | 4,644 / 4 | .815 / .788 (SeqKD, one word .792 / .784) |
+| SeqKD, writes first | 760 ms (961) | 9.9 | 36 J | 9,742 / 250 | .820 / .795 |
+| Single question | 68 ms (97) | 28.1 | 14 J | 1,099 / 1 | .793 / .747 |
+
+GeoOPD with three questions: 90 ms, 20.3 per second. Against SeqKD that writes first, GeoOPD is 8.3 times faster for one decision, 2.0 times faster for many together, and uses 1.8 times less energy. The single question is cheaper than GeoOPD.
+
+**Training (forward and backward pass per call).** GeoOPD .304 s and 118 J; SeqKD .500 s and 213 J; single question .259 s and 92 J. Peak memory for the median call 35.6, 48.3 and 31.4 GB; for the largest call 57.1, 59.7 and 60.1 GB, so all three need the same card.
+
+**Labels (seconds of teacher time per call; the answers are sampled, as with an API).**
+
+| Teacher | GeoOPD, 32 words | SeqKD, 8 texts | GeoOPD against SeqKD |
+|---|---|---|---|
+| Gemma-4 26B | .055 | .128 | 2.3 times cheaper |
+| gpt-oss-120B | .066 | .130 | 2.0 times cheaper |
+| Qwen3.8 27B | 2.03 | .91 | **2.2 times dearer** |
+
+- **Correction.** We wrote before that a one-word label costs 1/5.5 (Gemma-4) and 1/3 (Qwen3.8) of a text label. Those times are for ONE pass per question that reads the probabilities, from which we then draw the answers. An API that gives only answers needs sampled answers, and EF measures those. The ratios to use are the ones in this table. The plans that compared the methods at equal teacher time (WD, HS 3 of 3, HS3) used the old times, which favour GeoOPD; none of them led to a claim.
+- **Why Qwen3.8 is slow.** With this model and serving engine every sampled answer seems to read the end of the prompt again: 8 answers cost about 8 times the one pass that we timed before (12.9 prompts per second). We did not test another engine.
+- **Labels and training together, projected to 3,500 calls and two epochs, minutes.** Gemma-4 39 against 66; gpt-oss-120B 39 against 66; Qwen3.8 154 against 111. Optimizer, validation and loading are not counted.
+- **What we may say.** GeoOPD costs far less at run time than a monitor that writes first. It is not always cheaper to label. The final test does not show that its quality is equal, only that no difference is certain.
+- **Limits.** One GPU type, one student size, one engine. The first repeat of the monitor stage ran while the final analyses used the processor of the machine; the three repeats differ by at most 3%.
