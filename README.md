@@ -7959,3 +7959,25 @@ GeoOPD with three questions: 90 ms, 20.3 per second. Against SeqKD that writes f
 **What a pass says, and what not.** It says that GeoOPD is the better way to replace a teacher monitor by a small agent that raises the same alarms. It does NOT say that the agent is safer: the safety test (MT) did not pass. Part of the lead is by design: GeoOPD trains on the teacher's one-word answers, and SeqKD on its written ones, so the target is the teacher that GeoOPD copies. A student is only as good as the answers that it copies.
 **Later, own plan first:** the map of the eight untrained questions on the FIN2 data. It needs new teacher answers.
 **Checks.** Random students agree at chance (.15); a rival equal to GeoOPD gives 0; no pass in both cases.
+
+**TA, result: NOT PASSED** (test run once, 2026-12-31 12:28 PST; written 2026-12-31 12:33 PST). results/geo_ta.json cf685b52548e3df1.
+
+| Agreement of alarms | Gemma-4 | Qwen3.8 |
+|---|---|---|
+| GeoOPD | .655 | .579 |
+| SeqKD, one word | .582 | .659 |
+| SeqKD, writes first | .646 | .596 |
+| Single question | .549 | .519 |
+| Untrained | .376 | .403 |
+
+| Mean of the two teachers, GeoOPD minus | difference | 95% interval |
+|---|---|---|
+| SeqKD, one word | -.004 | [-.024, .017] |
+| SeqKD, writes first | -.004 | [-.027, .018] |
+| Single question | +.083 | [.065, .101] |
+| Untrained | +.227 | [.192, .263] |
+
+- **GeoOPD is not a better copy of the teacher's alarms than text distillation.** Against SeqKD with one word it leads with Gemma-4 (+.073 [.045, .101]) and loses with Qwen3.8 (-.081 [-.112, -.050]), so the clause on single differences fails too.
+- **The development lead did not carry over.** There the mean lead was +.030 and +.072. The warning was visible: on development GeoOPD was already not above SeqKD with Qwen3.8, and we relaxed the rule for that reason.
+- **What holds:** GeoOPD is clearly above the single question and the untrained agent, with each teacher.
+- The test is not repeated, and we claim nothing on alarms against text distillation. The planned map of untrained questions on the FIN2 data is not run: this data has now served several tests, and one more search on it would be weak evidence.
