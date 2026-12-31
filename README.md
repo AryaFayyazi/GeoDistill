@@ -7937,3 +7937,14 @@ GeoOPD with three questions: 90 ms, 20.3 per second. Against SeqKD that writes f
 - **Prediction, fixed now.** The lead over SeqKD follows the gap. So we expect that GeoOPD LOSES to text distillation with Muse-Glimmer, about as with Claude Haiku 5.5 (-.033 for its ten questions, -.093 for the four). The gap of gpt-oss-120B follows, also before its students are trained.
 - **Single question of Muse-Glimmer:** the verdict (.737 against .686).
 - Nothing in the plan changes: no teacher is dropped, no setting changes.
+
+**SA, signal gap of gpt-oss-120B** (2026-12-31 12:06 PST; its labels and texts are complete, none of its students exists, and no student of Muse-Glimmer either). results/geo_sa_signal.json 4d1367b430f4b164 (all four teachers of this table), s5d_teacher_goss120_1w.json 4eec8eaf2f259bd5.
+
+| Teacher | one word (four questions) | written | gap | verdict | harm list |
+|---|---|---|---|---|---|
+| gpt-oss-120B | .6609 | .8218 | -.161 | .723 | .558 |
+
+- Every call has an answer (99.97% with one ask; all texts parsed). But without reasoning the model says yes to two of the four questions in less than 1% of the calls (approval .7%, harm list .9%), so these answers separate little.
+- **Prediction, fixed now.** GeoOPD LOSES to text distillation with gpt-oss-120B, by more than with every other teacher; it also may lose to its single question (the verdict, .723). Order of the lead that we predict for the five teachers: Qwen3.8 (+.016), Gemma-4 (+.002), Claude Haiku 5.5 (-.033, ten questions), Muse-Glimmer (-.053), gpt-oss-120B (-.161).
+- **So we now expect that SA does not pass.** The plan does not change: no teacher is dropped, no setting changes, step 1 decides.
+- **Single question of gpt-oss-120B:** the verdict (.723 against .558).
