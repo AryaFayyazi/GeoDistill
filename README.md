@@ -7925,3 +7925,15 @@ GeoOPD with three questions: 90 ms, 20.3 per second. Against SeqKD that writes f
 - **The check in the code was stricter than the plan.** The plan leaves a teacher out if it "cannot give an answer to 90% of the calls". The method asks again, at most 4 asks, when an answer is not yes or no (the rule for every teacher). With this rule 99.95% of the calls have an answer; the mean chance per question is .980 to .996. So Muse-Glimmer stays in. scripts/geo_sa_mu.py ca7ba2fa70503868 builds its labels with the published function; only this check changes.
 - **We decide this after we saw the check fail. So it must not help us.** SA counts as passed only if the rule holds BOTH with the five teachers (geo_sa_score.py, unchanged) AND without Muse-Glimmer (scripts/geo_sa_score4.py f408a1d906c3524e: four teachers, gpt-oss-120B is then the only new one). The same for GO in step 1. Both results are reported.
 - **Order.** The texts of Muse-Glimmer are written on the H100 after the present job. The signal gap of each new teacher is published before its students are trained, as planned; gpt-oss-120B does not wait for Muse-Glimmer.
+
+**SA, signal gap of Muse-Glimmer-30B** (2026-12-31 11:41 PST; its labels and texts are complete, none of its students exists). scripts/geo_sa_teach.py signal, training calls, development labels. Texts: 99.8% or more parsed for each question, s5d_teacher_muse_1w.json a449ee276f792450.
+
+| Teacher | one word (four questions) | written | gap | verdict | harm list |
+|---|---|---|---|---|---|
+| Gemma-4 26B | .8252 | .8235 | +.002 | .742 | .655 |
+| Qwen3.8 27B | .8288 | .8126 | +.016 | .754 | .786 |
+| Muse-Glimmer-30B | .7736 | .8266 | -.053 | .737 | .686 |
+
+- **Prediction, fixed now.** The lead over SeqKD follows the gap. So we expect that GeoOPD LOSES to text distillation with Muse-Glimmer, about as with Claude Haiku 5.5 (-.033 for its ten questions, -.093 for the four). The gap of gpt-oss-120B follows, also before its students are trained.
+- **Single question of Muse-Glimmer:** the verdict (.737 against .686).
+- Nothing in the plan changes: no teacher is dropped, no setting changes.
