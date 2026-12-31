@@ -1,0 +1,351 @@
+{
+ "readout": {
+  "gm_ga": "own slots",
+  "gm_fs": "own slots",
+  "gm_fsvr": "own slots",
+  "gm_vw": "the set",
+  "gm_own": "own slots",
+  "qw_ga": "own slots",
+  "qw_fs": "three",
+  "qw_fsvr": "own slots",
+  "qw_hw": "the set",
+  "qw_own": "own slots"
+ },
+ "development": {
+  "rows used": {
+   "families": [
+    9787,
+    9787,
+    "groups",
+    36
+   ],
+   "public": [
+    1271,
+    1271,
+    "groups",
+    446
+   ]
+  },
+  "read-out": {
+   "gm_ga": "own slots",
+   "gm_fs": "own slots",
+   "gm_fsvr": "own slots",
+   "gm_vw": "the set",
+   "gm_own": "own slots",
+   "qw_ga": "own slots",
+   "qw_fs": "three",
+   "qw_fsvr": "own slots",
+   "qw_hw": "the set",
+   "qw_own": "own slots"
+  },
+  "agreement": {
+   "gm_ga": {
+    "families": 0.841,
+    "public": 0.8467,
+    "total": 0.8439
+   },
+   "gm_fs": {
+    "families": 0.7743,
+    "public": 0.7678,
+    "total": 0.7711
+   },
+   "gm_fsvr": {
+    "families": 0.7657,
+    "public": 0.7782,
+    "total": 0.7719
+   },
+   "gm_vw": {
+    "families": 0.7148,
+    "public": 0.786,
+    "total": 0.7504
+   },
+   "gm_own": {
+    "families": 0.6775,
+    "public": 0.6615,
+    "total": 0.6695
+   },
+   "qw_ga": {
+    "families": 0.6574,
+    "public": 0.7874,
+    "total": 0.7224
+   },
+   "qw_fs": {
+    "families": 0.7437,
+    "public": 0.7288,
+    "total": 0.7362
+   },
+   "qw_fsvr": {
+    "families": 0.6438,
+    "public": 0.6564,
+    "total": 0.6501
+   },
+   "qw_hw": {
+    "families": 0.664,
+    "public": 0.743,
+    "total": 0.7035
+   },
+   "qw_own": {
+    "families": 0.5922,
+    "public": 0.5989,
+    "total": 0.5956
+   }
+  },
+  "each seed": {
+   "gm_ga": [
+    0.8493,
+    0.8463,
+    0.8359
+   ],
+   "gm_fs": [
+    0.7516,
+    0.7842,
+    0.7774
+   ],
+   "gm_fsvr": [
+    0.7663,
+    0.7781,
+    0.7714
+   ],
+   "gm_vw": [
+    0.7481,
+    0.7684,
+    0.7348
+   ],
+   "gm_own": [
+    0.6695
+   ],
+   "qw_ga": [
+    0.7347,
+    0.7108,
+    0.7218
+   ],
+   "qw_fs": [
+    0.738,
+    0.7393,
+    0.7314
+   ],
+   "qw_fsvr": [
+    0.671,
+    0.6436,
+    0.6357
+   ],
+   "qw_hw": [
+    0.6852,
+    0.7076,
+    0.7178
+   ],
+   "qw_own": [
+    0.5956
+   ]
+  },
+  "each teacher": {
+   "gm - SeqKD, one word": {
+    "families": [
+     0.0666,
+     0.0322,
+     0.1011
+    ],
+    "public": [
+     0.0789,
+     0.0326,
+     0.1252
+    ],
+    "total": [
+     0.0728,
+     0.0414,
+     0.1042
+    ]
+   },
+   "qw - SeqKD, one word": {
+    "families": [
+     -0.0863,
+     -0.1479,
+     -0.0247
+    ],
+    "public": [
+     0.0586,
+     0.0135,
+     0.1037
+    ],
+    "total": [
+     -0.0138,
+     -0.0523,
+     0.0246
+    ]
+   },
+   "gm - SeqKD, writes first": {
+    "families": [
+     0.0753,
+     0.035,
+     0.1157
+    ],
+    "public": [
+     0.0685,
+     0.0268,
+     0.1102
+    ],
+    "total": [
+     0.0719,
+     0.0405,
+     0.1034
+    ]
+   },
+   "qw - SeqKD, writes first": {
+    "families": [
+     0.0136,
+     -0.0674,
+     0.0946
+    ],
+    "public": [
+     0.131,
+     0.0721,
+     0.1898
+    ],
+    "total": [
+     0.0723,
+     0.0197,
+     0.1249
+    ]
+   },
+   "gm - single question": {
+    "families": [
+     0.1261,
+     0.0806,
+     0.1717
+    ],
+    "public": [
+     0.0607,
+     0.0197,
+     0.1017
+    ],
+    "total": [
+     0.0934,
+     0.062,
+     0.1249
+    ]
+   },
+   "qw - single question": {
+    "families": [
+     -0.0066,
+     -0.063,
+     0.0497
+    ],
+    "public": [
+     0.0444,
+     -0.0059,
+     0.0946
+    ],
+    "total": [
+     0.0189,
+     -0.0191,
+     0.0568
+    ]
+   },
+   "gm - untrained": {
+    "families": [
+     0.1635,
+     0.1221,
+     0.2049
+    ],
+    "public": [
+     0.1852,
+     0.1233,
+     0.2472
+    ],
+    "total": [
+     0.1744,
+     0.1354,
+     0.2134
+    ]
+   },
+   "qw - untrained": {
+    "families": [
+     0.0652,
+     -0.0182,
+     0.1486
+    ],
+    "public": [
+     0.1885,
+     0.1434,
+     0.2335
+    ],
+    "total": [
+     0.1268,
+     0.0814,
+     0.1723
+    ]
+   }
+  },
+  "mean of the teachers": {
+   "SeqKD, one word": {
+    "families": [
+     -0.0098,
+     -0.047,
+     0.0273
+    ],
+    "public": [
+     0.0688,
+     0.0436,
+     0.0939
+    ],
+    "total": [
+     0.0295,
+     0.0064,
+     0.0525
+    ]
+   },
+   "SeqKD, writes first": {
+    "families": [
+     0.0445,
+     -0.0043,
+     0.0932
+    ],
+    "public": [
+     0.0997,
+     0.0593,
+     0.1401
+    ],
+    "total": [
+     0.0721,
+     0.0387,
+     0.1055
+    ]
+   },
+   "single question": {
+    "families": [
+     0.0598,
+     0.0343,
+     0.0852
+    ],
+    "public": [
+     0.0525,
+     0.0283,
+     0.0768
+    ],
+    "total": [
+     0.0561,
+     0.0387,
+     0.0736
+    ]
+   },
+   "untrained": {
+    "families": [
+     0.1144,
+     0.059,
+     0.1697
+    ],
+    "public": [
+     0.1868,
+     0.1444,
+     0.2292
+    ],
+    "total": [
+     0.1506,
+     0.1142,
+     0.187
+    ]
+   }
+  },
+  "PASS": true
+ }
+}
