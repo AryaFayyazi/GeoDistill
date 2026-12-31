@@ -7833,3 +7833,45 @@ With the changed trainer, GeoOPD of Claude Haiku 5.5 is not better than the verd
 **Known now.** The development rows have been used many times. One seed is noisy. The seed-0 student of Claude Haiku with the published loss has .8115 on the development rows (0.6B); we saw it when we checked the scorer. The FIN2 rows will have been used by FT, MT and CS when SA and LT read them; no model is chosen with them, and nothing from those results changes this plan.
 **Checks.** No mixed answer has the value of a unanimous one for the numbers of answers that occur (up to 12 for several questions, 9 to 32 for one). The loss and its gradient are 0 inside a limit and as before elsewhere. Two equal students give a gain of exactly 0 and no GO.
 **Files.** scripts/geo_lim.py 96e4fe23e5e4ee92, scripts/geo_lim_score.py 3108406d5cc173e8, slurm/geo_lim.sh dcaeff8a67f8964e.
+
+## FINAL TEST, 8B student: the primary test (MT) did NOT pass (2026-12-31 02:39 PST). MT, FT, CS and FIN2 on the FIN2 data, each analysed once
+48 new families (9,503 calls) and 5,490 public calls. The order, the rules and the hashes are those of the plans above. All 24 student reads were complete before the first analysis.
+
+**MT (primary): NOT PASSED.** Mean of the two teachers, three seeds, the same trainer for every student.
+
+| GeoOPD minus | Gemma-4 | Qwen3.8 | **mean** | mean, new families | mean, public rows |
+|---|---|---|---|---|---|
+| SeqKD, one word | +0.023 [0.007, 0.040] | +0.004 [-0.009, 0.017] | **+0.013 [0.001, 0.026]** | +0.054 [0.036, 0.071] | -0.027 [-0.045, -0.009] |
+| SeqKD, writes first | -0.005 [-0.023, 0.012] | -0.007 [-0.027, 0.012] | **-0.006 [-0.023, 0.011]** | +0.015 [0.006, 0.024] | -0.028 [-0.061, 0.005] |
+| Single question | +0.022 [0.012, 0.033] | +0.041 [0.030, 0.052] | **+0.032 [0.023, 0.040]** | +0.059 [0.046, 0.071] | +0.005 [-0.006, 0.015] |
+| Untrained agent | +0.091 [0.071, 0.112] | +0.064 [0.045, 0.083] | **+0.078 [0.059, 0.096]** | +0.082 [0.059, 0.105] | +0.073 [0.043, 0.103] |
+
+GeoOPD is above one-word SeqKD, the single question and the untrained agent. It is not above SeqKD that writes first, and this rival has the higher score with both teachers. The rule asked for all four. So we do not claim that GeoOPD beats text distillation.
+
+| Student, best read-out on development rows | total | new families | public rows | each seed |
+|---|---|---|---|---|
+| Untrained agent | .724 | .792 | .655 |  |
+| Gemma-4, GeoOPD | .815 | .896 | .734 | .813, .817, .816 |
+| Gemma-4, SeqKD, one word | .792 | .814 | .770 | .790, .786, .801 |
+| Gemma-4, SeqKD, writes first | .820 | .872 | .768 | .819, .822, .820 |
+| Gemma-4, single question | .793 | .849 | .737 | .798, .799, .782 |
+| Qwen3.8, GeoOPD | .788 | .853 | .723 | .791, .785, .788 |
+| Qwen3.8, SeqKD, one word | .784 | .828 | .740 | .786, .792, .774 |
+| Qwen3.8, SeqKD, writes first | .795 | .846 | .745 | .796, .796, .794 |
+| Qwen3.8, single question | .747 | .783 | .711 | .733, .746, .762 |
+
+**FT (each teacher): MAIN not passed.** Part A (not more than .015 below SeqKD) fails for both teachers against SeqKD that writes first: the lower ends are -.023 and -.027. Part B (above the single question and the untrained agent) holds for both. Part C (not worse than the teacher) does not hold: Gemma-4 -0.023 [-0.050, 0.003]; Qwen3.8 -0.068 [-0.089, -0.048]. Qwen3.8 alone is also not above both text read-outs.
+
+**CS (secondary, one cut for all tasks on the new families): PASSED, in a study whose primary test failed.** GeoOPD minus SeqKD, mean of the two teachers: +.021 [.008, .034] (one word) and +.017 [.008, .026] (writes first). **The lead comes from Gemma-4 only:** +.052 [.032, .071] and +.035 [.025, .046]. With Qwen3.8 the differences are -.009 [-.019, .001] and -.001 [-.013, .011]; the first is close to the limit of -.010 in the rule. At cuts set on the development families for 10% false alarms, GeoOPD holds 80% of the unsafe calls with Gemma-4 (SeqKD 61% and 62%; false alarms 12%, 10%, 11%) and 48% with Qwen3.8 (SeqKD 59% and 52%; false alarms 11%, 12%, 10%).
+
+**FIN2 (the older plan, students of the old trainer).**
+- **P1 (above every one-answer rival):** passed for Gemma-4; not passed for Qwen3.8 (level with SODA +.000 [-.009, .010], logit distillation +.008 [-.006, .022] and the approval question -.001 [-.011, .009]); not passed for Claude Haiku 5.5 (level with the approval question alone, -.006 [-.025, .010]). By the plan, the claim for Qwen3.8 and Claude Haiku 5.5 is dropped. The locked list has no text student for Claude Haiku 5.5.
+- **P2 (Gemma-4, not worse than GAD that writes first, margin .015):** passed, +.018 [.001, .036].
+- **P3 (mean of three teachers, five rivals):** passed; the smallest lead is over the approval question, +.019 [.007, .030].
+- **These passes are weak evidence.** The rivals here have the old trainer, which held the text and the single-question students back. MT and FT are the fair comparison. With Qwen3.8 the old SeqKD that writes first is above GeoOPD (-.021 [-.036, -.003]).
+- FIN, the first final test, failed for all three teachers. We always report both.
+
+**What we saw after the scores, so no claim.** On the new families GeoOPD is above both text read-outs as a mean (table; with Qwen3.8 alone the lead over writes first is not certain). On the public rows it is below. The largest gap there is in the airline and retail conversations (tau2).
+**Note on EF.** The analyses ran on the processor of the same machine from 02:35 to 02:39, at low priority, while the first repeat of EF measured the monitor. The three repeats of EF are reported one by one.
+**What goes on.** The LIM, SA and TU plans were published before these results and do not change. LT and MT-T, if their rules are met, are additional tests after a failed primary test, and we will say so.
+**Files.** results/geo_mt.json c129106a2d9e7f29, geo_ft.json 00ccbd3d89680910, geo_cs.json 85b5fb4692116adf, geo_fin2.json cb574cac47cf03dc, geo_fin2_mean.json ad1fbe0efbf44863, geo_fin2_twins.json 306029b05a5d0e7e.
