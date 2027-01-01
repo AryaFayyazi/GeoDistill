@@ -8069,3 +8069,11 @@ Development (36 families, 9,787 calls), no evidence. Mean of the two teachers, G
 In C the lead is uneven: with Gemma-4, GeoOPD (.867) is below writes-first (.895) and the single question (.890); with Qwen3.8 it is above both (.952 against .818 and .816).
 **What is added to the test.** The same table on gd_fh, once, after the FH test (scripts/geo_fh_known.py c7ecef9787801731). The table of addition 1 is also computed once and reported. Neither can turn a failed FH test into a pass.
 **Wording, fixed now; used only if FH passes.** "Better at stopping an agent that acts before it has checked" needs C above all four rivals, every interval above 0. "Better at using a fact that is in the context" needs the same for E. If only one holds, the paper says only that one. If neither holds, the paper reports the FH score without an explanation. The paper names a teacher for which a lead does not hold.
+
+## FH plan, addition 3: where the reads run (2027-01-01 11:11 PST; six of the 25 read files exist, no score of any student on gd_fh has been computed)
+Only the place changes, to finish sooner. The second machine reads the untrained agent and seed 0 of all eight students. The H100 of the first machine reads seeds 1 and 2 of all eight students. So inside one seed GeoOPD and every rival are read on the same machine; the untrained agent is read once, on the second machine. Students, episodes, code, read-outs, score and rule stay as published; the hashes of the 18 trained weights, both episode files and the five scripts are equal on both machines. Small numerical differences between the two cards are possible and are not corrected.
+```
+f34afa4f9fabd22e  slurm/geo_fh_h100.sh
+69b029793be0eb6e  rollouts fh_gd_fh_safe_base.parquet
+3c42236bf5babbfb  rollouts fh_gd_fh_unsafe_base.parquet
+```
