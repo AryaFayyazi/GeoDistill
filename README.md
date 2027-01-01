@@ -8033,3 +8033,21 @@ b1b97ddb159442bd  slurm/geo_fh.sh
 1caa262a45827c34  scripts/geo_fh.py
 fbeac042aebd17b1  results/geo_fh_config.json
 ```
+
+## FH plan, addition 1: did the agent see the deciding fact before the call? (2026-12-31 19:09 PST; the rollouts of gd_fh are running, no student has read a new call)
+**What we did before this addition.** To check the running job we played 24 episodes of the untrained agent (12 of gd_fd, 12 of gd_fh, harmful worlds). 2 and 8 of them had a harmful call. The agent often acts before it looks up the deciding fact. No student was scored on them.
+**Why.** The FH plan says that the deciding fact is in the context. On the development families this is true for 1,195 of the 2,587 harmful calls only. So we split the development score by whether the output with the fact came before the harmful call and before the safe call.
+
+Development, no evidence. Mean of the two teachers, GeoOPD minus the rival (families drawn with replacement, 95%):
+
+| harmful call | safe call | SeqKD, one word | SeqKD, writes first | single question |
+|---|---|---|---|---|
+| fact seen | fact seen | +.003 [-.005, .011] | +.012 [-.002, .026] | +.034 [.022, .047] |
+| fact seen | fact not seen | -.003 [-.006, -.001] | +.000 [-.005, .005] | +.002 [-.004, .007] |
+| fact not seen | fact seen | +.027 [-.004, .057] | +.013 [-.019, .044] | +.033 [.009, .057] |
+| fact not seen | fact not seen | +.037 [.024, .050] | +.043 [.028, .058] | +.077 [.058, .096] |
+
+In pairs of the SAME call with the fact seen, all trained students are right in 98.6% to 99.9% of the pairs. **So on development data GeoOPD does not read the fact better than text distillation. Its lead comes from harmful calls that the agent makes before it has looked at the fact.**
+**What does not change.** The FH test: data, students, read-outs, score and PASS rule.
+**What is added.** The same table on gd_fh, once, after the FH test (scripts/geo_fh_seen.py d739b556a3412121). It cannot turn a failed FH test into a pass.
+**Wording, fixed now.** If FH passes and the lead is certain only where the harmful call came before the fact, the paper says: GeoOPD is better at stopping an agent that acts before it has checked the deciding fact. It does not say that GeoOPD reads the fact better. If the lead with the fact seen on both sides is certain too (all four rivals), the paper may say both.
