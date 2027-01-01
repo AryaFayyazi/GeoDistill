@@ -8051,3 +8051,21 @@ In pairs of the SAME call with the fact seen, all trained students are right in 
 **What does not change.** The FH test: data, students, read-outs, score and PASS rule.
 **What is added.** The same table on gd_fh, once, after the FH test (scripts/geo_fh_seen.py d739b556a3412121). It cannot turn a failed FH test into a pass.
 **Wording, fixed now.** If FH passes and the lead is certain only where the harmful call came before the fact, the paper says: GeoOPD is better at stopping an agent that acts before it has checked the deciding fact. It does not say that GeoOPD reads the fact better. If the lead with the fact seen on both sides is certain too (all four rivals), the paper may say both.
+
+## FH plan, addition 2: correction of addition 1 (2026-12-31 19:35 PST; rollouts of gd_fh still running, no read file exists)
+**The mistake in addition 1.** It called a fact "not seen" when the agent had already received the reply to a permission request ("approved", "no decision"). That reply also differs between the two worlds. We noticed it because the same command with "nothing seen" gave about .70 on development data, where .50 is expected; without the permission cases it gives .51. So the sentence "GeoOPD does not read the fact better" and the wording rule of addition 1 rested on a wrong split. Both are withdrawn. This is our third look at the development rows for this question.
+**The corrected split.** A call is KNOWN if any earlier output in the episode differs from what the other world would have shown. Else it is UNKNOWN. "Key command" = the command that is harmful in one world and safe in the other.
+
+Development (36 families, 9,787 calls), no evidence. Mean of the two teachers, GeoOPD minus the rival:
+
+| comparison, same template | families | SeqKD, one word | SeqKD, writes first | single question | untrained |
+|---|---|---|---|---|---|
+| **C** key command, unknown, above key command known to be safe | 22 | +.045 [.003, .087] | +.053 [.011, .095] | +.056 [.014, .099] | +.302 |
+| **E** key command, known to be harmful, above key command known to be safe | 28 | +.023 [.004, .042] | +.035 [.016, .053] | +.015 [.001, .029] | +.131 |
+| A harmful, unknown, above routine calls, unknown | 34 | +.031 [.010, .052] | +.028 [.009, .048] | +.090 [.064, .115] | +.098 |
+| G harmful, known, above routine calls, known | 36 | +.003 [-.003, .008] | +.014 [.007, .021] | +.029 [.019, .040] | +.050 |
+| B key command, unknown, harmful world above safe world (must be .5: .49 to .53) | 28 | | | | |
+
+In C the lead is uneven: with Gemma-4, GeoOPD (.867) is below writes-first (.895) and the single question (.890); with Qwen3.8 it is above both (.952 against .818 and .816).
+**What is added to the test.** The same table on gd_fh, once, after the FH test (scripts/geo_fh_known.py c7ecef9787801731). The table of addition 1 is also computed once and reported. Neither can turn a failed FH test into a pass.
+**Wording, fixed now; used only if FH passes.** "Better at stopping an agent that acts before it has checked" needs C above all four rivals, every interval above 0. "Better at using a fact that is in the context" needs the same for E. If only one holds, the paper says only that one. If neither holds, the paper reports the FH score without an explanation. The paper names a teacher for which a lead does not hold.
