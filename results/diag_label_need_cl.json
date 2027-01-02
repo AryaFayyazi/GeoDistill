@@ -1,0 +1,53 @@
+{
+ "scores": {
+  "all labels of the half": {
+   "mean": 0.7725,
+   "10th percentile": 0.73
+  },
+  "the published set": {
+   "mean": 0.7958,
+   "10th percentile": 0.7444
+  },
+  "a random set": {
+   "mean": 0.7381,
+   "10th percentile": 0.695
+  },
+  "the best set of the other half": {
+   "mean": 0.7958,
+   "10th percentile": 0.7444
+  },
+  "25": {
+   "mean": 0.7333,
+   "10th percentile": 0.6564
+  },
+  "50": {
+   "mean": 0.7391,
+   "10th percentile": 0.6564
+  },
+  "100": {
+   "mean": 0.7469,
+   "10th percentile": 0.7
+  },
+  "200": {
+   "mean": 0.7654,
+   "10th percentile": 0.7295
+  },
+  "400": {
+   "mean": 0.7717,
+   "10th percentile": 0.7302
+  },
+  "800": {
+   "mean": 0.7769,
+   "10th percentile": 0.7302
+  }
+ },
+ "gain over a random set": {
+  "25": -0.0048,
+  "50": 0.001,
+  "100": 0.0088,
+  "200": 0.0273,
+  "400": 0.0336,
+  "800": 0.0388
+ },
+ "chosen with all labels of both halves": "W2"
+}

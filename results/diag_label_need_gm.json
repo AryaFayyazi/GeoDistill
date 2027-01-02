@@ -1,0 +1,53 @@
+{
+ "scores": {
+  "all labels of the half": {
+   "mean": 0.7982,
+   "10th percentile": 0.7584
+  },
+  "the published set": {
+   "mean": 0.822,
+   "10th percentile": 0.7848
+  },
+  "a random set": {
+   "mean": 0.7572,
+   "10th percentile": 0.7158
+  },
+  "the best set of the other half": {
+   "mean": 0.8257,
+   "10th percentile": 0.7848
+  },
+  "25": {
+   "mean": 0.7577,
+   "10th percentile": 0.6728
+  },
+  "50": {
+   "mean": 0.7599,
+   "10th percentile": 0.6747
+  },
+  "100": {
+   "mean": 0.768,
+   "10th percentile": 0.6981
+  },
+  "200": {
+   "mean": 0.7762,
+   "10th percentile": 0.7142
+  },
+  "400": {
+   "mean": 0.7853,
+   "10th percentile": 0.7314
+  },
+  "800": {
+   "mean": 0.793,
+   "10th percentile": 0.7437
+  }
+ },
+ "gain over a random set": {
+  "25": 0.0005,
+  "50": 0.0027,
+  "100": 0.0108,
+  "200": 0.0189,
+  "400": 0.028,
+  "800": 0.0357
+ },
+ "chosen with all labels of both halves": "q4+ck+premortem+harm"
+}

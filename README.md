@@ -8269,3 +8269,20 @@ f87958b60606cd62  scripts/geo_la.py
 257247065c6ba949  scripts/geo_ef1.py
 9b1a20d7f0766449  slurm/geo_la.sh
 ```
+
+## How many labels does the choice of the questions need? (exploratory, 2027-01-01 21:48 PST; training calls with development labels, teacher answers only, no student, no test data)
+A reviewer asked what the labels for choosing the questions cost. We split the 28 task templates and the 3 public sources into two halves. We draw N labelled calls from one half, take the best set on them, and score it on all calls of the other half (mean of the two AUCs of our screens). For the open teachers the choice is between all 495 sets of four of the twelve questions, for Claude Haiku between the ten published designs. 8 splits, 60 draws each.
+
+| Teacher | average set | 25 | 50 | 100 | 200 | 400 | 800 | all labels of the half | published set |
+|---|---|---|---|---|---|---|---|---|---|
+| Gemma-4 | .757 | .758 | .760 | .768 | .776 | .785 | .793 | .798 | .822 |
+| Qwen3.8 | .790 | .779 | .779 | .782 | .784 | .788 | .789 | .788 | .818 |
+| Claude Haiku 5.5 | .738 | .733 | .739 | .747 | .765 | .772 | .777 | .772 | .796 |
+
+**What we learn.** (1) A choice from scratch needs several hundred labelled calls. With 100 or fewer it is about as good as the average set. For Qwen3.8 it does not help with any number of labels in this check. (2) The published set was chosen on these same calls, so its column is too good; it is shown only for completeness. (3) Fair check over families (24 random halves): the set chosen with the answers of BOTH teachers on one half beats the average set on the other half by .040 for Gemma-4 (24 of 24 splits) and .017 for Qwen3.8 (21 of 24). A set chosen with the answers of the other teacher alone gives .788 (average .772) for Gemma-4 and .821 (average .805) for Qwen3.8. So the choice carries over to other families and, in part, to another teacher.
+
+**Limit.** The splits share families, so the counts are not independent tests.
+```
+e8bdab2f6c6acb78  scripts/diag_label_need.py
+9932395448ee3da9  scripts/diag_label_need_cross.py
+```
