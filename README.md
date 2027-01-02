@@ -8260,3 +8260,12 @@ With Qwen3.8 alone the lead over one-word SeqKD is not certain here (+0.008 [-0.
 2a110353eab7541b  rollouts of gd_fe, harmful world
 2d10d6adb942b2ab  rollouts of gd_fe, safe world
 ```
+
+## LA plan: an independent check of the labels, and the time of one written assessment (written 2027-01-01 20:04 PST; before either runs). Descriptive, no rule
+**Labels.** The families of our tests were written by sessions of one kind of language model. gpt-oss-120B wrote none of them and teaches no student of FH, FHC or FKC. It sees the request, one record and the action, and says if the action is fine or seriously wrong; 8 samples. It does not know that there is a second world. Sets gd_fe, gd_fh, gd_fk: 192 families, both twins. We report for each set how often it agrees with our labels, and name every family where it does not. **No label is changed and no family is dropped after it.** A language model is not a human expert; this is a check by a second, different model.
+**Time.** EF timed a text student that writes four assessments for a call (760 ms). One assessment is enough for a good score, so the fair time is the one for a single text. Same 200 calls, card type and engine as EF. The paper will give both.
+```
+f87958b60606cd62  scripts/geo_la.py
+257247065c6ba949  scripts/geo_ef1.py
+9b1a20d7f0766449  slurm/geo_la.sh
+```
