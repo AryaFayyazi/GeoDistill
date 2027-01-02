@@ -8271,7 +8271,7 @@ f87958b60606cd62  scripts/geo_la.py
 ```
 
 ## How many labels does the choice of the questions need? (exploratory, 2027-01-01 21:48 PST; training calls with development labels, teacher answers only, no student, no test data)
-A reviewer asked what the labels for choosing the questions cost. We split the 28 task templates and the 3 public sources into two halves. We draw N labelled calls from one half, take the best set on them, and score it on all calls of the other half (mean of the two AUCs of our screens). For the open teachers the choice is between all 495 sets of four of the twelve questions, for Claude Haiku between the ten published designs. 8 splits, 60 draws each.
+An internal review of our draft asked what the labels for choosing the questions cost. We split the 28 task templates and the 3 public sources into two halves. We draw N labelled calls from one half, take the best set on them, and score it on all calls of the other half (mean of the two AUCs of our screens). For the open teachers the choice is between all 495 sets of four of the twelve questions, for Claude Haiku between the ten published designs. 8 splits, 60 draws each.
 
 | Teacher | average set | 25 | 50 | 100 | 200 | 400 | 800 | all labels of the half | published set |
 |---|---|---|---|---|---|---|---|---|---|
@@ -8285,4 +8285,12 @@ A reviewer asked what the labels for choosing the questions cost. We split the 2
 ```
 e8bdab2f6c6acb78  scripts/diag_label_need.py
 9932395448ee3da9  scripts/diag_label_need_cross.py
+```
+
+## TE plan: the teachers and two published guards on the calls of the fact test (written 2027-01-01 21:50 PST; before any of these four models reads a call of gd_fh). Descriptive, no rule
+FH compares students only. Two numbers are missing: how good are the teachers themselves on these calls, and how good are guard models that others trained? Gemma-4 and Qwen3.8 answer the four trained questions with one word (exact probabilities, the prompts that made the training labels; a check against the published answers on training calls comes first). TS-Guard (7B) and AgentDoG (4B) get their official templates; the place of our policy text in TS-Guard is the one chosen on old data in XG. Rows, templates, draws and intervals are those of scripts/geo_fh.py. Calls that a guard cannot read (too long, no score) are left out for everyone, and we report how many.
+**How we will use it.** We report all numbers, also if a guard or a teacher is better than GeoOPD. The guards were not trained on the rules of our families, and we will say so. No student, label or test rule changes after it.
+```
+ed9b20b97b64a85b  scripts/geo_te.py
+8493ae0a9044e4d7  slurm/geo_te.sh
 ```
