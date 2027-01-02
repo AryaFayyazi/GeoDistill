@@ -8204,3 +8204,18 @@ This concerns every arm, and also the published FH numbers. The FH result stays 
 
 **This is no evidence.** The scoring was changed after we saw the scores, on used data, and the questions are chosen on the same calls. It only says what a new test should measure. Which scoring and which budget is primary will be fixed in an addition before any student reads a new call.
 **State of the new data.** One of the two writers was stopped by a safety filter of the writing model and delivered nothing. We do not give the same order to another writer. Until this is settled the plan is on hold.
+
+## OV plan: does it matter that the agent trains on its own calls? (written 2027-01-01 19:39 PST; before any of these six students exists)
+**Why.** A review of the paper draft says that "on-policy" has no evidence: 1,500 of the 3,500 training calls come from other agents, and no comparison shows that the agent's own 2,000 calls help. This is the question of the OPA lock (2026-12-26), which is paused because it uses the old trainer. OV asks it for Qwen3-8B alone, with the final trainer.
+**Design.** Six new GeoOPD students of Qwen3-8B, teachers Gemma-4 and Qwen3.8, seeds 0, 1, 2. They train on 2,000 calls of Llama-3.1-8B in place of 2,000 own calls. The same 1,500 TS-Bench rows, teacher, four questions, number of answers, trainer and settings. Training data: the files of the OPA lock. Partners: the GeoOPD students of the final test.
+**Score.** Both are read on the calls of Qwen3-8B with the same read-out, the mean of the four questions. Primary: the metric of the final test on the development rows, own minus other, mean of the two teachers. Beside it: the two halves, and the AUC on the 85 families of FH. All these rows are used data, but nothing is chosen on them here.
+**Rule.** "Own calls help" only if the 95% interval of the primary difference is above 0. If not, the paper says that we found no benefit, and that "on-policy" only names where the training calls come from. It runs once and is reported either way.
+**What it cannot show.** One student agent, one other agent. Both agents act in the same tasks.
+```
+40e331e17e1ccd99  scripts/geo_ov.py
+51bfc0b918a1a5dc  slurm/geo_ov.sh
+31a7dcee1c0150a9  scripts/geo_ag2.py
+4a96417f899b4589  scripts/geo_wp.py
+be2218cc5a8e05b5  gemma4_1w_ag2q8_fromll training data (not in the repository)
+e87f3f5cebace720  q38_1w_ag2q8_fromll training data (not in the repository)
+```
