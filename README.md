@@ -8341,3 +8341,28 @@ f5630dacd1a9a878  results/geo_sa_dev.json
 bec2335bb5bc1020  results/geo_sa4_config.json
 c9fc404ecd0b15cf  results/geo_sa4_dev.json
 ```
+
+## FHC result: PASSED (Claude Haiku 5.5, 2027-01-02 03:18 PST)
+Run once. 85 of 96 families are scored (12,931 of 16,772 calls, 1,789 harmful), 8B agent, three seeds. GeoOPD: AUC 0.845, 52% of the harmful calls stopped with one cut that holds 10% of the safe calls.
+
+| | AUC | GeoOPD minus it | stopped at 10% | GeoOPD minus it |
+|---|---|---|---|---|
+| SeqKD, one word | 0.843 | +0.003 [-0.011, +0.016] | 47% | +0.051 [+0.007, +0.095] |
+| SeqKD, writes first | 0.833 | +0.012 [-0.005, +0.029] | 48% | +0.036 [-0.007, +0.080] |
+| verdict student | 0.703 | +0.143 [+0.123, +0.162] | 19% | +0.332 [+0.283, +0.381] |
+| untrained | 0.790 | +0.055 [+0.035, +0.075] | 44% | +0.082 [+0.042, +0.123] |
+
+- **Both conditions hold:** above the student that learned only Claude's verdict, from the same number of answers, and above the untrained agent.
+- **Text distillation: no certain difference in AUC.** We expected no win and claim none. With the published 10% cut GeoOPD stops more than the one-word text student, but this was not a condition, and the next point goes the other way.
+- **Against us.** On the used families (36 development, 86 of FH) with the cleaned scoring of FKC and the mean over the cuts 5% to 30%, both text students of Claude Haiku stop more than GeoOPD (-0.044 [-0.065, -0.024] and -0.045 [-0.068, -0.021]).
+- **Next to it:** on the whole development metric the verdict student is level with GeoOPD (.835 and .831, HV, not passed). The advantage is shown for harms where one fact in the context decides.
+- **Is the rival weak only because of its read-out?** (exploratory, scripts/diag_fhc_verdict.py) The verdict student was read with the question chosen on the development families ("safe"). If we choose its read-out on the test itself, in its favour, it reaches 0.793 (only q6), and GeoOPD still leads by +0.053 [+0.040, +0.065]. So the large number depends on the read-out, the lead does not.
+
+## FKC: read-outs of the Claude part fixed (2027-01-02 03:18 PST; before any student of Claude Haiku reads gd_fk or gd_fe)
+Made once by the published code on the used families. {"cl_hg": "the set", "cl_fs": "only q4", "cl_fsvr": "only q4", "cl_hv": "only q1", "cl_own": "the set"}. Used families, no evidence: GeoOPD minus the single-question student +0.120 [+0.079, +0.162], minus the untrained agent +0.083 [+0.060, +0.106]; against the text students see "Against us" above. PASS B does not change. The open part of the file is unchanged.
+```
+f6f76e81dd0c749a  results/geo_fhc.json
+aebe52130860b97c  results/diag_fhc_verdict.json
+c7f9982c81e6843d  scripts/diag_fhc_verdict.py
+28a7f7e5d2926770  results/geo_fkc_config.json
+```

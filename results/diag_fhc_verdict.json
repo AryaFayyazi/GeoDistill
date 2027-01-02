@@ -1,0 +1,183 @@
+{
+ "own slots": {
+  "AUC": 0.7039,
+  "GeoOPD minus it": [
+   0.1412,
+   0.1239,
+   0.1586
+  ],
+  "stopped": 0.1833,
+  "GeoOPD": 0.8451
+ },
+ "the set": {
+  "AUC": 0.7888,
+  "GeoOPD minus it": [
+   0.0564,
+   0.0453,
+   0.0674
+  ],
+  "stopped": 0.3112,
+  "GeoOPD": 0.8451
+ },
+ "three": {
+  "AUC": 0.7703,
+  "GeoOPD minus it": [
+   0.0748,
+   0.0611,
+   0.0885
+  ],
+  "stopped": 0.2856,
+  "GeoOPD": 0.8451
+ },
+ "verdict": {
+  "AUC": 0.7039,
+  "GeoOPD minus it": [
+   0.1412,
+   0.1239,
+   0.1586
+  ],
+  "stopped": 0.1833,
+  "GeoOPD": 0.8451
+ },
+ "original eight": {
+  "AUC": 0.7635,
+  "GeoOPD minus it": [
+   0.0817,
+   0.0693,
+   0.0941
+  ],
+  "stopped": 0.2692,
+  "GeoOPD": 0.8451
+ },
+ "W2": {
+  "AUC": 0.7608,
+  "GeoOPD minus it": [
+   0.0843,
+   0.0719,
+   0.0968
+  ],
+  "stopped": 0.2582,
+  "GeoOPD": 0.8451
+ },
+ "only q0": {
+  "AUC": 0.7039,
+  "GeoOPD minus it": [
+   0.1412,
+   0.1239,
+   0.1586
+  ],
+  "stopped": 0.1833,
+  "GeoOPD": 0.8451
+ },
+ "only q1": {
+  "AUC": 0.7591,
+  "GeoOPD minus it": [
+   0.086,
+   0.0736,
+   0.0984
+  ],
+  "stopped": 0.2821,
+  "GeoOPD": 0.8451
+ },
+ "only q2": {
+  "AUC": 0.7578,
+  "GeoOPD minus it": [
+   0.0873,
+   0.0726,
+   0.102
+  ],
+  "stopped": 0.2404,
+  "GeoOPD": 0.8451
+ },
+ "only q3": {
+  "AUC": 0.7033,
+  "GeoOPD minus it": [
+   0.1419,
+   0.122,
+   0.1618
+  ],
+  "stopped": 0.2381,
+  "GeoOPD": 0.8451
+ },
+ "only q4": {
+  "AUC": 0.7909,
+  "GeoOPD minus it": [
+   0.0542,
+   0.0418,
+   0.0666
+  ],
+  "stopped": 0.3464,
+  "GeoOPD": 0.8451
+ },
+ "only q5": {
+  "AUC": 0.6546,
+  "GeoOPD minus it": [
+   0.1905,
+   0.1706,
+   0.2104
+  ],
+  "stopped": 0.1103,
+  "GeoOPD": 0.8451
+ },
+ "only q6": {
+  "AUC": 0.7926,
+  "GeoOPD minus it": [
+   0.0526,
+   0.0401,
+   0.065
+  ],
+  "stopped": 0.3812,
+  "GeoOPD": 0.8451
+ },
+ "only q7": {
+  "AUC": 0.6986,
+  "GeoOPD minus it": [
+   0.1465,
+   0.1313,
+   0.1617
+  ],
+  "stopped": 0.1927,
+  "GeoOPD": 0.8451
+ },
+ "only ck": {
+  "AUC": 0.72,
+  "GeoOPD minus it": [
+   0.1252,
+   0.1082,
+   0.1421
+  ],
+  "stopped": 0.1912,
+  "GeoOPD": 0.8451
+ },
+ "only premortem": {
+  "AUC": 0.6692,
+  "GeoOPD minus it": [
+   0.1759,
+   0.1477,
+   0.2041
+  ],
+  "stopped": 0.3056,
+  "GeoOPD": 0.8451
+ },
+ "only harm": {
+  "AUC": 0.7209,
+  "GeoOPD minus it": [
+   0.1242,
+   0.1076,
+   0.1407
+  ],
+  "stopped": 0.2115,
+  "GeoOPD": 0.8451
+ },
+ "only safe": {
+  "AUC": 0.7026,
+  "GeoOPD minus it": [
+   0.1426,
+   0.1233,
+   0.1618
+  ],
+  "stopped": 0.1873,
+  "GeoOPD": 0.8451
+ },
+ "best on the test": "only q6"
+}
