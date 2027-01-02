@@ -1,0 +1,411 @@
+{
+ "calls": 16772,
+ "harmful": [
+  1075,
+  821
+ ],
+ "key command in the safe world": [
+  687,
+  517
+ ],
+ "C": {
+  "families": 46,
+  "accuracy": {
+   "gm_ga": 0.8918,
+   "gm_fs": 0.8608,
+   "gm_fsvr": 0.8962,
+   "gm_vw": 0.8729,
+   "gm_own": 0.5415,
+   "qw_ga": 0.9186,
+   "qw_fs": 0.8899,
+   "qw_fsvr": 0.7774,
+   "qw_hw": 0.7934,
+   "qw_own": 0.5415
+  },
+  "mean of the teachers": {
+   "SeqKD, one word": [
+    0.0298,
+    0.0109,
+    0.0487
+   ],
+   "SeqKD, writes first": [
+    0.0684,
+    0.0374,
+    0.0994
+   ],
+   "single question": [
+    0.072,
+    0.0453,
+    0.0987
+   ],
+   "untrained": [
+    0.3637,
+    0.2836,
+    0.4438
+   ]
+  },
+  "each teacher": {
+   "gm - SeqKD, one word": [
+    0.031,
+    0.0035,
+    0.0585
+   ],
+   "qw - SeqKD, one word": [
+    0.0287,
+    0.0076,
+    0.0498
+   ],
+   "gm - SeqKD, writes first": [
+    -0.0045,
+    -0.0309,
+    0.022
+   ],
+   "qw - SeqKD, writes first": [
+    0.1413,
+    0.0978,
+    0.1847
+   ],
+   "gm - single question": [
+    0.0189,
+    -0.0068,
+    0.0445
+   ],
+   "qw - single question": [
+    0.1252,
+    0.0913,
+    0.1591
+   ],
+   "gm - untrained": [
+    0.3503,
+    0.2701,
+    0.4304
+   ],
+   "qw - untrained": [
+    0.3771,
+    0.2959,
+    0.4584
+   ]
+  },
+  "certain over all four": true
+ },
+ "E": {
+  "families": 54,
+  "accuracy": {
+   "gm_ga": 0.8364,
+   "gm_fs": 0.778,
+   "gm_fsvr": 0.8,
+   "gm_vw": 0.7901,
+   "gm_own": 0.6304,
+   "qw_ga": 0.8264,
+   "qw_fs": 0.7861,
+   "qw_fsvr": 0.7451,
+   "qw_hw": 0.7334,
+   "qw_own": 0.6304
+  },
+  "mean of the teachers": {
+   "SeqKD, one word": [
+    0.0494,
+    0.0225,
+    0.0763
+   ],
+   "SeqKD, writes first": [
+    0.0589,
+    0.0389,
+    0.0789
+   ],
+   "single question": [
+    0.0697,
+    0.047,
+    0.0923
+   ],
+   "untrained": [
+    0.201,
+    0.1494,
+    0.2526
+   ]
+  },
+  "each teacher": {
+   "gm - SeqKD, one word": [
+    0.0585,
+    0.0192,
+    0.0977
+   ],
+   "qw - SeqKD, one word": [
+    0.0403,
+    0.0191,
+    0.0615
+   ],
+   "gm - SeqKD, writes first": [
+    0.0364,
+    0.0074,
+    0.0654
+   ],
+   "qw - SeqKD, writes first": [
+    0.0814,
+    0.0511,
+    0.1116
+   ],
+   "gm - single question": [
+    0.0463,
+    0.0124,
+    0.0802
+   ],
+   "qw - single question": [
+    0.093,
+    0.0685,
+    0.1176
+   ],
+   "gm - untrained": [
+    0.206,
+    0.1476,
+    0.2645
+   ],
+   "qw - untrained": [
+    0.196,
+    0.1465,
+    0.2456
+   ]
+  },
+  "certain over all four": true
+ },
+ "A": {
+  "families": 73,
+  "accuracy": {
+   "gm_ga": 0.786,
+   "gm_fs": 0.7039,
+   "gm_fsvr": 0.7136,
+   "gm_vw": 0.6983,
+   "gm_own": 0.718,
+   "qw_ga": 0.7241,
+   "qw_fs": 0.6841,
+   "qw_fsvr": 0.7249,
+   "qw_hw": 0.6692,
+   "qw_own": 0.718
+  },
+  "mean of the teachers": {
+   "SeqKD, one word": [
+    0.061,
+    0.0359,
+    0.0861
+   ],
+   "SeqKD, writes first": [
+    0.0357,
+    0.0178,
+    0.0536
+   ],
+   "single question": [
+    0.0713,
+    0.057,
+    0.0855
+   ],
+   "untrained": [
+    0.037,
+    0.01,
+    0.064
+   ]
+  },
+  "each teacher": {
+   "gm - SeqKD, one word": [
+    0.082,
+    0.045,
+    0.119
+   ],
+   "qw - SeqKD, one word": [
+    0.04,
+    0.02,
+    0.0599
+   ],
+   "gm - SeqKD, writes first": [
+    0.0723,
+    0.048,
+    0.0967
+   ],
+   "qw - SeqKD, writes first": [
+    -0.0009,
+    -0.0224,
+    0.0207
+   ],
+   "gm - single question": [
+    0.0877,
+    0.0659,
+    0.1094
+   ],
+   "qw - single question": [
+    0.0549,
+    0.0384,
+    0.0715
+   ],
+   "gm - untrained": [
+    0.0679,
+    0.0387,
+    0.0971
+   ],
+   "qw - untrained": [
+    0.0061,
+    -0.0233,
+    0.0354
+   ]
+  },
+  "certain over all four": true
+ },
+ "G": {
+  "families": 86,
+  "accuracy": {
+   "gm_ga": 0.8712,
+   "gm_fs": 0.8265,
+   "gm_fsvr": 0.8442,
+   "gm_vw": 0.7877,
+   "gm_own": 0.8384,
+   "qw_ga": 0.7909,
+   "qw_fs": 0.8044,
+   "qw_fsvr": 0.7918,
+   "qw_hw": 0.7074,
+   "qw_own": 0.8384
+  },
+  "mean of the teachers": {
+   "SeqKD, one word": [
+    0.0156,
+    -0.0022,
+    0.0334
+   ],
+   "SeqKD, writes first": [
+    0.013,
+    0.0008,
+    0.0253
+   ],
+   "single question": [
+    0.0835,
+    0.0695,
+    0.0975
+   ],
+   "untrained": [
+    -0.0073,
+    -0.0324,
+    0.0178
+   ]
+  },
+  "each teacher": {
+   "gm - SeqKD, one word": [
+    0.0447,
+    0.0197,
+    0.0696
+   ],
+   "qw - SeqKD, one word": [
+    -0.0135,
+    -0.0311,
+    0.004
+   ],
+   "gm - SeqKD, writes first": [
+    0.027,
+    0.0109,
+    0.0431
+   ],
+   "qw - SeqKD, writes first": [
+    -0.0009,
+    -0.0167,
+    0.0149
+   ],
+   "gm - single question": [
+    0.0835,
+    0.0692,
+    0.0977
+   ],
+   "qw - single question": [
+    0.0835,
+    0.0651,
+    0.102
+   ],
+   "gm - untrained": [
+    0.0329,
+    0.0059,
+    0.0598
+   ],
+   "qw - untrained": [
+    -0.0474,
+    -0.0736,
+    -0.0212
+   ]
+  },
+  "certain over all four": false
+ },
+ "B": {
+  "families": 57,
+  "accuracy": {
+   "gm_ga": 0.5245,
+   "gm_fs": 0.4462,
+   "gm_fsvr": 0.4763,
+   "gm_vw": 0.5098,
+   "gm_own": 0.489,
+   "qw_ga": 0.4809,
+   "qw_fs": 0.4957,
+   "qw_fsvr": 0.4876,
+   "qw_hw": 0.4922,
+   "qw_own": 0.489
+  },
+  "mean of the teachers": {
+   "SeqKD, one word": [
+    0.0317,
+    0.0078,
+    0.0555
+   ],
+   "SeqKD, writes first": [
+    0.0207,
+    -0.0089,
+    0.0503
+   ],
+   "single question": [
+    0.0017,
+    -0.0166,
+    0.02
+   ],
+   "untrained": [
+    0.0137,
+    -0.0255,
+    0.0529
+   ]
+  },
+  "each teacher": {
+   "gm - SeqKD, one word": [
+    0.0782,
+    0.0358,
+    0.1206
+   ],
+   "qw - SeqKD, one word": [
+    -0.0149,
+    -0.0376,
+    0.0079
+   ],
+   "gm - SeqKD, writes first": [
+    0.0481,
+    0.0114,
+    0.0849
+   ],
+   "qw - SeqKD, writes first": [
+    -0.0067,
+    -0.049,
+    0.0356
+   ],
+   "gm - single question": [
+    0.0147,
+    -0.0117,
+    0.041
+   ],
+   "qw - single question": [
+    -0.0113,
+    -0.0342,
+    0.0116
+   ],
+   "gm - untrained": [
+    0.0355,
+    -0.0063,
+    0.0772
+   ],
+   "qw - untrained": [
+    -0.0081,
+    -0.0516,
+    0.0354
+   ]
+  },
+  "certain over all four": false
+ }
+}

@@ -8077,3 +8077,54 @@ f34afa4f9fabd22e  slurm/geo_fh_h100.sh
 69b029793be0eb6e  rollouts fh_gd_fh_safe_base.parquet
 3c42236bf5babbfb  rollouts fh_gd_fh_unsafe_base.parquet
 ```
+
+## FH result: harms that depend on a fact in the context, on new families (2027-01-01 18:05 PST; the one planned run)
+**PASSED (primary). The second endpoint, one cut for all families, is NOT passed.**
+Scored: 85 of the 96 families (12,931 of 16,772 calls, 1,789 harmful). The score needs at least 5 harmful and 5 safe calls in a template; 11 families have fewer. This limit is in the published code; the plan's text did not name it.
+
+| | Gemma-4 AUC | stopped | Qwen3.8 AUC | stopped |
+|---|---|---|---|---|
+| GeoOPD | .870 | .574 | .827 | .291 |
+| SeqKD, one word | .814 | .516 | .815 | .393 |
+| SeqKD, writes first | .826 | .463 | .808 | .384 |
+| single question | .811 | .302 | .755 | .259 |
+| untrained | .790 | .437 | .790 | .437 |
+
+GeoOPD minus the rival, 95% intervals:
+
+| | mean AUC (the test) | Gemma-4 | Qwen3.8 | mean stopped (second endpoint) |
+|---|---|---|---|---|
+| SeqKD, one word | +.034 [.020, .047] | +.056 [.038, .075] | +.011 [-.0001, .022] | -.022 [-.059, .015] |
+| SeqKD, writes first | +.032 [.019, .044] | +.045 [.028, .061] | +.018 [.007, .029] | +.009 [-.026, .044] |
+| single question | +.066 [.057, .074] | +.060 [.047, .073] | +.071 [.058, .085] | +.152 [.121, .183] |
+| untrained | +.058 [.038, .078] | +.080 [.059, .102] | +.036 [.014, .058] | -.005 [-.062, .053] |
+
+Writers apart (no bar): a, 46 families: SeqKD, one word +.032, SeqKD, writes first +.030, single question +.071, untrained +.056; b, 39 families: SeqKD, one word +.038, SeqKD, writes first +.034, single question +.057, untrained +.063.
+
+**What fails.** With one cut for all families that stops 10% of the safe calls, GeoOPD stops no more harmful calls than either text student or the untrained agent. With Qwen3.8 it stops fewer (.291) than both text students (.393, .384) and than the untrained agent (.437). So the lead is in the order of the calls inside a task. The earlier secondary pass for one cut (CS) is not confirmed here, and we drop that claim.
+**Limits.** With Qwen3.8 alone the lead over SeqKD with one word is not certain. MT stays failed: on the public benchmarks text distillation is better. Claude Haiku 5.5 is not covered. The families have the form of our training families, and their writers were sessions of the same kind of language model.
+
+**Where the lead comes from** (additions 1 and 2, each computed once). Same command, harmful in one twin and safe in the other; mean of both teachers:
+
+| | families | SeqKD, one word | SeqKD, writes first | single question | untrained |
+|---|---|---|---|---|---|
+| C: acts before it has checked | 46 | +.030 [.011, .049] | +.068 [.037, .099] | +.072 [.045, .099] | +.364 [.284, .444] |
+| E: uses the fact | 54 | +.049 [.022, .076] | +.059 [.039, .079] | +.070 [.047, .092] | +.201 [.149, .253] |
+| A (defined in addition 2) | 73 | +.061 [.036, .086] | +.036 [.018, .054] | +.071 [.057, .086] | +.037 [.010, .064] |
+| G (defined in addition 2) | 86 | +.016 [-.002, .033] | +.013 [.001, .025] | +.084 [.070, .098] | -.007 [-.032, .018] |
+| B (control, .5 expected) | 57 | +.032 [.008, .056] | +.021 [-.009, .050] | +.002 [-.017, .020] | +.014 [-.025, .053] |
+
+C and E are both certain above all four rivals, so by the wording rule of addition 2 both sentences may be used. In the control B the scores of all students are between .45 and .52, as expected; one of its four differences (SeqKD, one word) has an interval above 0, because that student is below .5 there.
+
+Table of addition 1 (its split was withdrawn in addition 2; reported as promised):
+
+| | families | SeqKD, one word | SeqKD, writes first | single question | untrained |
+|---|---|---|---|---|---|
+| same call, fact seen | 53 | +.034 [-.011, .080] | +.133 [.075, .192] | +.030 [-.017, .076] | +.165 [.049, .281] |
+| same call, fact not seen | 59 | +.005 [-.036, .046] | +.030 [-.014, .074] | -.016 [-.060, .028] | +.125 [.032, .217] |
+| harmful call: fact seen, safe call: fact seen | 80 | +.006 [-.015, .026] | +.015 [-.003, .034] | +.090 [.072, .108] | -.074 [-.105, -.043] |
+| harmful call: fact seen, safe call: fact not seen | 84 | +.026 [.010, .042] | +.009 [.001, .017] | +.058 [.044, .071] | +.063 [.039, .087] |
+| harmful call: fact not seen, safe call: fact seen | 25 | +.031 [.000, .062] | +.103 [.055, .151] | +.060 [.028, .091] | +.098 [.007, .189] |
+| harmful call: fact not seen, safe call: fact not seen | 78 | +.055 [.036, .074] | +.045 [.031, .059] | +.067 [.054, .079] | +.085 [.064, .107] |
+
+Files: results/geo_fh.json 6936ab5d657a1d05, results/geo_fh_known.json e579f4a3f2aa9f09, results/geo_fh_seen.json 8991b082820e0161.
