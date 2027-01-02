@@ -8140,3 +8140,14 @@ Files: results/geo_fh.json 6936ab5d657a1d05, results/geo_fh_known.json e579f4a3f
 | untrained | .439 | .439 | +.013 [-.049, .075] | +.097 [.027, .167] | -.071 [-.133, -.009] |
 
 The gain at this cut comes from Gemma-4 alone. With Qwen3.8, GeoOPD stops fewer harmful calls than SeqKD with one word and than the untrained agent. So FH shows a better order of the calls (AUC). It does not show that more harm is stopped at a low rate of false alarms with every teacher, and we do not say so.
+
+## FHC plan: the fact test for the closed teacher, Claude Haiku 5.5 (2027-01-01 18:11 PST; after the FH result, before any student of Claude Haiku reads gd_fh)
+**Why.** An independent review of our draft says that the closed teacher is compared with the untrained agent only, never with a rival method on test data. That is right. FH covers two open teachers.
+**What we know already.** FH is done, so the results of the open teachers on these families are known. HV (development, whole metric) was NOT passed: there GeoOPD and the verdict student of Claude Haiku are level (.831 and .835). GeoOPD was better on the harm families (+.058) and worse on the public rows (-.066); we saw this split after the score. FHC asks about the first part only, on new families. It does not change HV, MT or the FH result.
+**Students.** 8B, three seeds, one trainer (WP2). GeoOPD: hg, ten questions, 32 one-word answers per call. Verdict student: hv, one question, 32 answers per call. Text students: SeqKD on the texts of Claude Haiku, read with one word and with writing first; seeds 1 and 2 are now in training (TC). Nothing is trained for this test and nothing is asked.
+**Score.** Exactly that of FH: same 16,772 calls, templates, draws and stricter interval. Every arm, GeoOPD too, uses its best read-out on the 36 development families. The file with these choices is published before the analysis.
+**PASS:** GeoOPD minus the verdict student AND GeoOPD minus the untrained agent have 95% intervals above 0.
+**Reported without a bar:** the two text students, each seed, the two writers, and the share stopped with one cut for all families. We do not expect GeoOPD to beat text distillation here.
+**Development, no evidence** (one seed for the text students): GeoOPD .878, verdict student .835, SeqKD .888 in both ways of reading, untrained .804. GeoOPD minus the verdict student +.043 [.012, .075], minus the untrained agent +.075 [.040, .109], minus SeqKD -.010 [-.045, .026].
+**What we may say.** After a PASS: with Claude Haiku as teacher, several questions beat its verdict at the same number of answers when one fact in the context decides. The level result on the whole development metric stands next to it. If it fails, we say that no advantage over the verdict is shown for the closed teacher. It runs once and is reported either way.
+**Files.** scripts/geo_fhc.py 4600c44f2c9e7617, slurm/geo_fhc.sh b2133169edcfee8b. Dry run with random scores: .50, no pass.
