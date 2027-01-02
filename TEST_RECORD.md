@@ -323,5 +323,6 @@ These studies use data that we had seen or that is set aside for development. Th
 - **Planned, descriptive: a label check by gpt-oss-120B and the time of one written assessment (LA plan).**
 - **Planned, descriptive: the teachers, TS-Guard and AgentDoG on the calls of the fact test (TE plan).**
 - **Queued last: text plus limits on the angles, Claude Haiku 5.5 (TC plan).** On development rows it is below text alone (.865 and .873). The plan promises the test in every case.
+- **Planned, descriptive: the agent trained directly on 100 to 3,500 true labels (TL plan).**
 - **Exploratory: labels needed to choose the questions.** A choice from scratch needs several hundred labelled calls; a set chosen on half of the families beats the average set on the other half (+.040 Gemma-4, +.017 Qwen3.8). README, last section of 2027-01-01.
 - **Running or planned** (rules are in the README, published first): a second learning rate for every method at the full 3,500 calls (TU plan); a 0.6B student with five teachers, two of them new, after the failed HS2 rule (SA plan). Each result will be recorded here, whatever it is.

@@ -8298,3 +8298,13 @@ ed9b20b97b64a85b  scripts/geo_te.py
 ## FHC and TC2: read-outs fixed (2027-01-01 21:52 PST; the jobs for the reads of the Claude Haiku fact test started at 21:51; no score of a student on gd_fh or of these text students on the FIN2 data exists)
 **FHC.** results/geo_fhc_config.json `b64a0dcf6b8997a2`, made once by the published code on the 36 development families. GeoOPD: mean over q4, checklist, pre-mortem, harm list. SeqKD with one word: q6. SeqKD, writes first: its four questions. Verdict student: the question "safe". Untrained agent: the four questions. Development scores (no evidence): GeoOPD .878, SeqKD .885 and .888, verdict student .835, untrained .804. So on development GeoOPD is not above text distillation for this teacher; the test asks only about the verdict student and the untrained agent.
 **TC2.** results/geo_tc_config.json `25f6b8f553c23b2b`, three seeds. fc .865 (mean of its four questions), SeqKD one word .873 (pre-mortem), SeqKD writes first .857, GAD .868 and .860, GeoOPD on one-word answers .814, untrained .787. On these old rows the angles do not add to the text. The plan says that the test runs whatever this score is, so it runs; it is last in the queue because a pass is not likely.
+
+## TL plan: how many true labels replace the teacher? (written 2027-01-01 21:54 PST; before any of these students exists). Descriptive, no rule
+**Question.** The choice of our questions needs several hundred labelled calls (last section). Somebody who has such labels could train the agent on them directly. From how many labels on is that as good as GeoOPD? We know one point: with the labels of all training calls, direct training was .030 better on 24 families (older trainer).
+**Students.** Qwen3-8B, the calls and prompts of the final test, the verdict question, cross-entropy on the true label. N = 100, 400, 1,600 and 3,500 labelled calls, validation calls included; three seeds, each with its own random calls. Learning rate 1e-4; 8, 8, 4 and 2 epochs, because HS3 showed that few calls need more epochs. No other setting is tried.
+**Numbers.** GeoOPD (Gemma-4, Qwen3.8; the students of the final test) minus each of them: metric of the final test on the development rows, and the AUC on the 85 families of the fact test. Each true-label student takes its best read-out on the development rows; the verdict question alone is given beside it. One run of the scorer.
+**How we will use it.** We report the whole curve, also where direct training wins. FH and the development rows are used data, so this describes; it confirms nothing.
+```
+b8481c196759eb82  scripts/geo_tl.py
+6b35184e02df458f  slurm/geo_tl.sh
+```
