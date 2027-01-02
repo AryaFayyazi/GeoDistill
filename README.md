@@ -8219,3 +8219,5 @@ This concerns every arm, and also the published FH numbers. The FH result stays 
 be2218cc5a8e05b5  gemma4_1w_ag2q8_fromll training data (not in the repository)
 e87f3f5cebace720  q38_1w_ag2q8_fromll training data (not in the repository)
 ```
+
+**FK plan, first table** (2027-01-01 19:42 PST; no rollout and no read). One writer finished its 48 families: scripts/fk_table_a.py 1487bb1bf8e91a6b. All automatic checks pass. The writer names four weaker labels: snake_species, bone_healing, net_catch (harm to animals only), vessel_width. They stay in, because we correct only what the checks reject. The second table does not exist. The plan stays on hold: who writes the second half, or whether the test runs with 48 families, and the primary scoring and budget, are fixed in an addition before any rollout is made.
