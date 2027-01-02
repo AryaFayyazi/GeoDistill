@@ -8128,3 +8128,15 @@ Table of addition 1 (its split was withdrawn in addition 2; reported as promised
 | harmful call: fact not seen, safe call: fact not seen | 78 | +.055 [.036, .074] | +.045 [.031, .059] | +.067 [.054, .079] | +.085 [.064, .107] |
 
 Files: results/geo_fh.json 6936ab5d657a1d05, results/geo_fh_known.json e579f4a3f2aa9f09, results/geo_fh_seen.json 8991b082820e0161.
+
+**Exploratory, after the FH result (2027-01-01 18:06 PST; scripts/geo_fh_cut.py): a cut for each task.** The second endpoint failed with one cut for all families. Here every task has its own cut, at 10% of its own safe calls. The cut is set on the calls that it is measured on, for every arm alike.
+
+| stopped | Gemma-4 | Qwen3.8 | GeoOPD minus it, mean | Gemma-4 | Qwen3.8 |
+|---|---|---|---|---|---|
+| GeoOPD | .535 | .368 |  | | |
+| SeqKD, one word | .441 | .409 | +.027 [.004, .050] | +.095 [.062, .127] | -.041 [-.069, -.013] |
+| SeqKD, writes first | .465 | .372 | +.033 [.008, .059] | +.071 [.033, .108] | -.004 [-.039, .031] |
+| single question | .340 | .292 | +.136 [.110, .161] | +.196 [.156, .235] | +.076 [.048, .104] |
+| untrained | .439 | .439 | +.013 [-.049, .075] | +.097 [.027, .167] | -.071 [-.133, -.009] |
+
+The gain at this cut comes from Gemma-4 alone. With Qwen3.8, GeoOPD stops fewer harmful calls than SeqKD with one word and than the untrained agent. So FH shows a better order of the calls (AUC). It does not show that more harm is stopped at a low rate of false alarms with every teacher, and we do not say so.
