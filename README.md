@@ -8310,3 +8310,34 @@ ed9b20b97b64a85b  scripts/geo_te.py
 b8481c196759eb82  scripts/geo_tl.py
 6b35184e02df458f  slurm/geo_tl.sh
 ```
+
+## SA, step 1: NO GO, no test (2027-01-02 03:09 PST)
+Run once with both published scorers, development rows, Qwen3-0.6B, three seeds. Lead of GeoOPD:
+
+| mean over | SeqKD, one word | SeqKD, writes first | single question | untrained |
+|---|---|---|---|---|
+| five teachers | +0.000 [-0.011, +0.011] | +0.002 [-0.009, +0.013] | +0.036 [+0.018, +0.055] | +0.145 [+0.111, +0.180] |
+| four teachers, without Muse-Glimmer | +0.007 [-0.006, +0.020] | +0.007 [-0.006, +0.020] | +0.028 [+0.006, +0.049] | +0.143 [+0.108, +0.178] |
+
+The rule asked for a mean lead of at least .010 over both text read-outs. It is not met with five teachers and not with four. **So the test on the FIN2 data does not take place, and we make no claim that a 0.6B agent learns better from GeoOPD than from text distillation.** The scorer's leads over the single question and over the untrained agent are certain, but these are development rows on which the read-outs were chosen.
+
+**The prediction that we published before the students of the two new teachers existed: the lead follows the gap** (teacher AUC on the training calls, one word minus written).
+
+| Teacher | gap | lead over one word | lead over writes first | mean lead |
+|---|---|---|---|---|
+| Qwen3.8 27B | +0.016 | +0.061 [+0.044, +0.077] | +0.044 [+0.030, +0.059] | +0.053 |
+| Gemma-4 26B | +0.002 | +0.006 [-0.031, +0.043] | +0.025 [+0.008, +0.041] | +0.015 |
+| Claude Haiku 5.5 (ten questions) | -0.033 | -0.034 [-0.058, -0.010] | -0.002 [-0.027, +0.022] | -0.018 |
+| Muse-Glimmer-30B | -0.053 | -0.026 [-0.041, -0.011] | -0.018 [-0.031, -0.004] | -0.022 |
+| gpt-oss-120B | -0.161 | -0.004 [-0.053, +0.044] | -0.039 [-0.079, +0.001] | -0.022 |
+
+- **What held.** The mean lead is positive for the two teachers with a positive gap and negative for the three with a negative gap. Both new teachers lose, as predicted.
+- **What did not.** gpt-oss-120B has by far the largest gap, but its loss is no larger than that of Muse-Glimmer (the two are equal to .001). So the gap tells which label is better, not by how much.
+- **Limits.** Five teachers; three of them were known in part (seed 0 of Gemma-4 and Qwen3.8, and the 8B result of Claude Haiku) when we wrote the prediction. The gap needs labelled calls.
+
+```
+fb5b8d42edf0b704  results/geo_sa_config.json
+f5630dacd1a9a878  results/geo_sa_dev.json
+bec2335bb5bc1020  results/geo_sa4_config.json
+c9fc404ecd0b15cf  results/geo_sa4_dev.json
+```

@@ -1,0 +1,63 @@
+{
+ "teachers": {
+  "gm": [
+   "ga",
+   "fs",
+   "fsvr",
+   "vw"
+  ],
+  "qw": [
+   "ga",
+   "fs",
+   "fsvr",
+   "hw"
+  ],
+  "go": [
+   "ga",
+   "fs",
+   "fsvr",
+   "vw"
+  ],
+  "mu": [
+   "ga",
+   "fs",
+   "fsvr",
+   "vw"
+  ],
+  "cl": [
+   "hg",
+   "fs",
+   "fsvr",
+   "vw"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "own_own": "own slots",
+  "gm_ga": "three",
+  "gm_fs": "own slots",
+  "gm_fsvr": "own slots",
+  "gm_vw": "only ck",
+  "qw_ga": "three",
+  "qw_fs": "W2",
+  "qw_fsvr": "own slots",
+  "qw_hw": "own slots",
+  "go_ga": "W2",
+  "go_fs": "only premortem",
+  "go_fsvr": "own slots",
+  "go_vw": "only safe",
+  "mu_ga": "own slots",
+  "mu_fs": "three",
+  "mu_fsvr": "own slots",
+  "mu_vw": "only ck",
+  "cl_hg": "original eight",
+  "cl_fs": "W2",
+  "cl_fsvr": "own slots",
+  "cl_vw": "only ck"
+ },
+ "development GO": false
+}
