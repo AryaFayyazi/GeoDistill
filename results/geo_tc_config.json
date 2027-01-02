@@ -1,0 +1,56 @@
+{
+ "teachers": {
+  "cl": [
+   "fc",
+   "fs",
+   "fsvr",
+   "gad4",
+   "gad4vr",
+   "gw"
+  ]
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "readout": {
+  "cl_gw": "own slots",
+  "own_own": "own slots",
+  "cl_fc": "own slots",
+  "cl_fs": "only premortem",
+  "cl_fsvr": "own slots",
+  "cl_gad4": "only harm",
+  "cl_gad4vr": "own slots"
+ },
+ "development": {
+  "own_own": [
+   "own slots",
+   0.7868
+  ],
+  "cl_fc": [
+   "own slots",
+   0.8654
+  ],
+  "cl_fs": [
+   "only premortem",
+   0.8727
+  ],
+  "cl_fsvr": [
+   "own slots",
+   0.8569
+  ],
+  "cl_gad4": [
+   "only harm",
+   0.8675
+  ],
+  "cl_gad4vr": [
+   "own slots",
+   0.8599
+  ],
+  "cl_gw": [
+   "own slots",
+   0.8144
+  ]
+ }
+}

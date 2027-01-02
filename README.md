@@ -8294,3 +8294,7 @@ FH compares students only. Two numbers are missing: how good are the teachers th
 ed9b20b97b64a85b  scripts/geo_te.py
 8493ae0a9044e4d7  slurm/geo_te.sh
 ```
+
+## FHC and TC2: read-outs fixed (2027-01-01 21:52 PST; the jobs for the reads of the Claude Haiku fact test started at 21:51; no score of a student on gd_fh or of these text students on the FIN2 data exists)
+**FHC.** results/geo_fhc_config.json `b64a0dcf6b8997a2`, made once by the published code on the 36 development families. GeoOPD: mean over q4, checklist, pre-mortem, harm list. SeqKD with one word: q6. SeqKD, writes first: its four questions. Verdict student: the question "safe". Untrained agent: the four questions. Development scores (no evidence): GeoOPD .878, SeqKD .885 and .888, verdict student .835, untrained .804. So on development GeoOPD is not above text distillation for this teacher; the test asks only about the verdict student and the untrained agent.
+**TC2.** results/geo_tc_config.json `25f6b8f553c23b2b`, three seeds. fc .865 (mean of its four questions), SeqKD one word .873 (pre-mortem), SeqKD writes first .857, GAD .868 and .860, GeoOPD on one-word answers .814, untrained .787. On these old rows the angles do not add to the text. The plan says that the test runs whatever this score is, so it runs; it is last in the queue because a pass is not likely.
