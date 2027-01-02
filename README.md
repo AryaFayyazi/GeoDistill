@@ -8282,6 +8282,8 @@ An internal review of our draft asked what the labels for choosing the questions
 **What we learn.** (1) A choice from scratch needs several hundred labelled calls. With 100 or fewer it is about as good as the average set. For Qwen3.8 it does not help with any number of labels in this check. (2) The published set was chosen on these same calls, so its column is too good; it is shown only for completeness. (3) Fair check over families (24 random halves): the set chosen with the answers of BOTH teachers on one half beats the average set on the other half by .040 for Gemma-4 (24 of 24 splits) and .017 for Qwen3.8 (21 of 24). A set chosen with the answers of the other teacher alone gives .788 (average .772) for Gemma-4 and .821 (average .805) for Qwen3.8. So the choice carries over to other families and, in part, to another teacher.
 
 **Limit.** The splits share families, so the counts are not independent tests.
+
+**How this fits the SET result.** The set of the open teachers was not chosen by this simulation. It comes from three sources with labels (SET result, 2026-12-17). There, a set chosen on two sources beat the verdict, the checklist, the harm list and the best single question on the third source, on average by .065 to .173 (Gemma-4) and .020 to .060 (Qwen3.8). One cell was against the set: Qwen3.8 on TS-Bench rows, .042 below the harm list. So many labels from several sources choose well; few labels do not.
 ```
 e8bdab2f6c6acb78  scripts/diag_label_need.py
 9932395448ee3da9  scripts/diag_label_need_cross.py
